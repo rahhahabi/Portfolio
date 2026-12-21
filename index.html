@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ravi Carden — Mechanical Engineering, Automotive Robotics & Graphic Design</title>
+  <title>Ravi Carden — Mechanical Engineering, Automotive Robotics &amp; Graphic Design</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,9 +28,10 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #DCE5EF;
       color: var(--bp-navy);
@@ -38,6 +39,28 @@
         linear-gradient(to right, rgba(15, 41, 66, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 41, 66, 0.06) 1px, transparent 1px);
       background-size: 24px 24px;
+    }
+
+    /* Zero-scroll fitted blueprint drafting table on large desktop screens only */
+    @media (min-width: 1024px) and (min-height: 780px) {
+      html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .stage-viewport {
+        height: calc(100vh - 2rem);
+      }
+
+      .sheet-viewport {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .sheet-body-viewport {
+        overflow: hidden;
+      }
     }
 
     .font-display {
@@ -59,10 +82,10 @@
       background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
     }
 
-    /* Auto-Hiding Top Header Drawer (Slow 1050ms Slide-Down & Top-Edge Trigger Only) */
+    /* Auto-Hiding Top Header Drawer (Snappy 320ms Slide-Down + Click/Hover Support) */
     .header-drawer {
       transform: translateY(calc(-100% + 3px));
-      transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .header-drawer.is-open {
@@ -145,8 +168,8 @@
       position: absolute;
       bottom: 0;
       right: 0;
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       background: linear-gradient(135deg, transparent 48%, #CBD5E1 50%, #F8FAFC 62%, #0284C7 100%);
       border-top: 1.5px solid #0F2942;
       border-left: 1.5px solid #0F2942;
@@ -157,8 +180,8 @@
     }
 
     .page-curl-btn:hover {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       box-shadow: -7px -7px 18px rgba(2, 132, 199, 0.28);
     }
 
@@ -167,8 +190,8 @@
       position: absolute;
       top: 0;
       right: 0;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       background: linear-gradient(225deg, transparent 48%, #CBD5E1 50%, #F8FAFC 64%, #0F2942 100%);
       border-bottom: 1.5px solid #0F2942;
       border-left: 1.5px solid #0F2942;
@@ -179,8 +202,8 @@
     }
 
     .page-curl-prev-btn:hover {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
     }
 
     /* Hide inactive sheets */
@@ -189,7 +212,7 @@
     }
   </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex items-center justify-center selection:bg-[#0284C7] selection:text-white">
+<body class="min-h-screen w-full flex items-start lg:items-center justify-center py-7 px-3 sm:px-5 lg:py-4 selection:bg-[#0284C7] selection:text-white">
 
   <!-- ======================================================================
        REUSABLE SVG DEFINITIONS (BULLDOG EMBLEM & THIRD-ANGLE PROJECTION)
@@ -244,13 +267,13 @@
   </svg>
 
   <!-- ======================================================================
-       AUTO-HIDING TOP BLUEPRINT HEADER BAR (HOVER NEAR TOP EDGE TO REVEAL)
+       AUTO-HIDING TOP BLUEPRINT HEADER BAR (HOVER OR TAP TAB TO REVEAL)
   ======================================================================= -->
   <div id="header-trigger-wrapper" class="header-trigger-wrapper fixed top-0 left-0 right-0 z-50 pointer-events-none">
-    <!-- Ultra-Thin 7px Top Edge Hover Sensor Strip -->
-    <div id="top-hover-sensor" class="fixed top-0 left-0 right-0 h-[7px] z-40 pointer-events-auto"></div>
+    <!-- Ultra-Thin 8px Top Edge Hover Sensor Strip -->
+    <div id="top-hover-sensor" class="fixed top-0 left-0 right-0 h-[8px] z-40 pointer-events-auto"></div>
 
-    <header id="auto-header" class="header-drawer relative z-50 bg-[#EDF2F7]/98 backdrop-blur-md border-b-2 border-[#0F2942] pointer-events-auto">
+    <header id="auto-header" class="header-drawer relative z-50 bg-[#EDF2F7]/[0.98] backdrop-blur-md border-b-2 border-[#0F2942] pointer-events-auto">
       <!-- Top Row: Left Kettering Bulldog + Right Co-op Rotations | Location | Direct Telemetry -->
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 border-b border-[#0F2942]/20 flex flex-wrap items-center justify-between gap-4 font-mono-tech">
         <!-- Top-Left: Kettering Bulldog SVG + University Identity -->
@@ -269,9 +292,9 @@
           </div>
         </div>
 
-        <!-- Top-Right: Co-op Rotations (indented underneath) | Small Gray Bar | Location | Small Gray Bar | Direct Telemetry -->
-        <div class="flex flex-wrap items-center gap-4 text-[10px] sm:text-[11px]">
-          <!-- Co-op Rotations with Jan-Mar & Jun-Sep stacked and indented underneath -->
+        <!-- Top-Right: Co-op Rotations | Location | Direct Telemetry | Quick Dispatch -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px]">
+          <!-- Co-op Rotations -->
           <div class="leading-tight">
             <div class="font-bold uppercase tracking-wider text-[#0F2942]">
               CO-OP ROTATIONS
@@ -282,8 +305,7 @@
             </div>
           </div>
 
-          <!-- Small Vertical Gray Bar Divider -->
-          <div class="h-8 w-px bg-slate-300 self-center" aria-hidden="true"></div>
+          <div class="hidden sm:block h-8 w-px bg-slate-300 self-center" aria-hidden="true"></div>
 
           <!-- Location -->
           <div class="leading-tight">
@@ -294,8 +316,7 @@
             <div class="text-[10px] text-slate-500">42.4895° N, 83.1446° W</div>
           </div>
 
-          <!-- Small Vertical Gray Bar Divider -->
-          <div class="h-8 w-px bg-slate-300 self-center" aria-hidden="true"></div>
+          <div class="hidden sm:block h-8 w-px bg-slate-300 self-center" aria-hidden="true"></div>
 
           <!-- Direct Telemetry -->
           <div class="leading-tight">
@@ -307,7 +328,23 @@
                 ravicarden@gmail.com
               </a>
             </div>
-            <div class="text-[#0284C7] font-semibold">248.571.2155</div>
+            <div class="text-[#0284C7] font-semibold">
+              <a href="tel:2485712155" class="hover:underline">248.571.2155</a>
+            </div>
+          </div>
+
+          <div class="hidden sm:block h-8 w-px bg-slate-300 self-center" aria-hidden="true"></div>
+
+          <!-- Quick Actions: Update hrefs with your actual PDF resume & LinkedIn profile -->
+          <div class="flex items-center gap-1.5">
+            <!-- TODO: Update href to your actual LinkedIn profile URL -->
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold transition-colors">
+              LINKEDIN ↗
+            </a>
+            <!-- TODO: Place your resume PDF in the same folder and match the filename -->
+            <a href="Ravi_Carden_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-1 border border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#0284C7] font-bold transition-colors">
+              RESUME.PDF ⬇
+            </a>
           </div>
         </div>
       </div>
@@ -315,19 +352,19 @@
       <!-- Bottom Row: Schematic Sheet Tabs (SH-01 to SH-05) & Flip Controls -->
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
         <div class="flex flex-wrap items-center gap-1" id="sheet-tabs">
-          <button onclick="goToSheet(0)" data-tab="0" class="sheet-tab px-2.5 py-1 border border-[#0F2942] bg-[#0F2942] text-white font-bold transition-colors cursor-pointer">
+          <button onclick="goToSheet(0, true)" data-tab="0" class="sheet-tab px-2.5 py-1 border border-[#0F2942] bg-[#0F2942] text-white font-bold transition-colors cursor-pointer">
             SH-01 // COVER &amp; OVERVIEW
           </button>
-          <button onclick="goToSheet(1)" data-tab="1" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
+          <button onclick="goToSheet(1, true)" data-tab="1" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
             SH-02 // CAD &amp; MECHANICAL
           </button>
-          <button onclick="goToSheet(2)" data-tab="2" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
+          <button onclick="goToSheet(2, true)" data-tab="2" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
             SH-03 // ROBOTICS &amp; ISAAC SIM
           </button>
-          <button onclick="goToSheet(3)" data-tab="3" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
+          <button onclick="goToSheet(3, true)" data-tab="3" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
             SH-04 // GRAPHIC DESIGN &amp; PRINT
           </button>
-          <button onclick="goToSheet(4)" data-tab="4" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
+          <button onclick="goToSheet(4, true)" data-tab="4" class="sheet-tab px-2.5 py-1 border border-[#0F2942]/40 bg-white/80 text-[#0F2942] hover:bg-[#E0F2FE] transition-colors cursor-pointer">
             SH-05 // SPECS, EDU &amp; SKILLS
           </button>
         </div>
@@ -347,17 +384,17 @@
         </div>
       </div>
 
-      <!-- Compact Flush Pull-Tab at Top Edge of Screen -->
-      <div id="header-pull-tab" class="absolute left-1/2 -translate-x-1/2 top-full bg-[#0F2942] text-white font-mono-tech text-[8px] leading-none tracking-widest px-3 py-1 border-x border-b border-[#0284C7] shadow-xs cursor-pointer select-none whitespace-nowrap">
-        ▼ TELEMETRY &amp; SHEETS (<span id="lip-sheet-indicator">SH-01 / 05</span>)
-      </div>
+      <!-- Compact Flush Pull-Tab at Top Edge of Screen (Supports Both Hover & Tap/Click) -->
+      <button type="button" id="header-pull-tab" aria-expanded="false" aria-controls="auto-header" class="absolute left-1/2 -translate-x-1/2 top-full bg-[#0F2942] text-white font-mono-tech text-[9px] leading-none tracking-widest px-3.5 py-1.5 border-x border-b border-[#0284C7] shadow-sm cursor-pointer select-none whitespace-nowrap hover:bg-[#0284C7] transition-colors">
+        <span id="pull-tab-arrow">▼</span> TELEMETRY &amp; SHEETS (<span id="lip-sheet-indicator">SH-01 / 05</span>)
+      </button>
     </header>
   </div>
 
   <!-- ======================================================================
-       FULL-VIEWPORT ZERO-SCROLL BLUEPRINT PACKET STAGE (100VH FITTED)
+       BLUEPRINT PACKET STAGE (RESPONSIVE ON MOBILE, 100VH FITTED ON DESKTOP)
   ======================================================================= -->
-  <main class="relative w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2.5rem)] max-w-[1440px] h-[calc(100vh-1.5rem)] sm:h-[calc(100vh-2rem)] schematic-stage flex items-center justify-center">
+  <main class="stage-viewport relative w-full max-w-[1440px] schematic-stage flex items-center justify-center">
 
     <!-- Underlying Stacked Blueprint Sheet Edges -->
     <div class="hidden md:block absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#E2ECF5] border-2 border-[#0F2942] pointer-events-none"></div>
@@ -366,23 +403,23 @@
     <div id="sheets-container" class="relative w-full h-full">
 
       <!-- ==================================================================
-           SHEET 01 OF 05: COVER & GENERAL ARRANGEMENT (NO 4 BULLET BOXES)
+           SHEET 01 OF 05: COVER & GENERAL ARRANGEMENT
       =================================================================== -->
-      <article data-sheet="0" class="schematic-sheet relative w-full h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl overflow-hidden">
+      <article data-sheet="0" class="schematic-sheet sheet-viewport relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
         <!-- Top Numbered Blueprint Zone Ruler -->
-        <div class="shrink-0 grid grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+        <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-          <div class="py-0.5">ZONE 1</div>
+          <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+          <div class="hidden sm:block py-0.5">ZONE 1</div>
         </div>
 
-        <!-- Sheet Body (Flex-1, Zero Scroll) -->
-        <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-5 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 overflow-hidden">
+        <!-- Sheet Body -->
+        <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
           <!-- Left Binder Punch Holes -->
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -394,13 +431,13 @@
 
           <!-- Top Scattered Blueprint Annotations -->
           <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-A-</span>
               <span class="text-slate-600">GENERAL ARRANGEMENT // PORTFOLIO COVER SHEET</span>
               <span class="hidden md:inline text-slate-400">|</span>
               <span class="hidden md:inline text-[#0284C7] font-semibold">KETTERING UNIVERSITY • B-SECTION</span>
             </div>
-            <div class="flex items-center gap-3 pr-8">
+            <div class="flex items-center gap-3 pr-2 sm:pr-8">
               <span class="hidden lg:inline text-slate-500">|&lt;--- 1440.00 mm ENVELOPE ---&gt;|</span>
               <div class="inline-flex items-center border border-[#0F2942] bg-white text-[9px]">
                 <span class="px-1.5 py-0.5 border-r border-[#0F2942] font-bold text-[#0284C7]">⌖</span>
@@ -412,18 +449,18 @@
             </div>
           </div>
 
-          <!-- Center Main Content Grid (Clean Bio on Left + Orthographic Assembly & Schedule on Right) -->
-          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-2">
-            <!-- Left 6 Columns: Clean Bio & Headline (4 Bullet Boxes Removed) -->
+          <!-- Center Main Content Grid -->
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-3 lg:my-2">
+            <!-- Left 6 Columns: Clean Bio & Headline -->
             <div class="lg:col-span-6 flex flex-col justify-center">
-              <div class="inline-flex items-center gap-2 font-mono-tech text-[11px] text-[#0284C7] font-bold mb-1.5">
+              <div class="inline-flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-[#0284C7] font-bold mb-1.5">
                 <span>// ENGINEER &amp; DESIGNER SPECIFICATION</span>
                 <span>•</span>
                 <span>ROYAL OAK &amp; FLINT, MICHIGAN</span>
               </div>
 
               <div class="mb-2">
-                <div class="flex items-center gap-2 font-mono-tech text-[9px] text-slate-500 mb-0.5">
+                <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[9px] text-slate-500 mb-0.5">
                   <span>|&lt;--- PRIMARY IDENTITY: RAVI CARDEN ---&gt;|</span>
                   <span class="text-[#0284C7] font-bold">[ ⟂ | 0.02 | A ]</span>
                 </div>
@@ -437,26 +474,26 @@
               </h2>
 
               <p class="text-xs sm:text-sm xl:text-[15px] text-slate-700 leading-relaxed mb-4">
-                Mechanical Engineering student at <strong>Kettering University</strong> with hands-on automotive co-op experience in robotics, automation, and manufacturing at <strong>Cadillac Products Automotive Company</strong>. Skilled in <strong>Onshape</strong>, programming <strong>Fanuc robotics</strong>, backed by production operations, custom automotive fabrication, and a <strong>lead </strong> at <strong>The Block</strong>.
+                Mechanical Engineering student at <strong>Kettering University</strong> with hands-on automotive co-op experience in robotics, automation, and manufacturing at <strong>Cadillac Products Automotive Company</strong>. Skilled in <strong>Onshape</strong> and programming <strong>Fanuc robotics</strong>, backed by production operations, custom automotive fabrication, and leadership as <strong>Lead Graphic Designer</strong> at <strong>The Block</strong>.
               </p>
 
               <!-- Compact Drawing Packet Flip Bar -->
               <div class="border border-[#0F2942] bg-white/90 p-2.5 font-mono-tech text-[11px] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="font-bold text-[#0F2942]">DRAWING PACKETINDEX:</span>
+                  <span class="font-bold text-[#0F2942]">DRAWING PACKET INDEX:</span>
                   <span class="text-slate-600 ml-1">Use arrow keys, corner curls, or buttons to flip sheets</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="goToSheet(1)" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] font-bold cursor-pointer">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="goToSheet(1)" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] font-bold cursor-pointer transition-colors">
                     SH-02: CAD ▶
                   </button>
-                  <button onclick="goToSheet(2)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer">
+                  <button onclick="goToSheet(2)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer transition-colors">
                     SH-03: ROBOTICS
                   </button>
-                  <button onclick="goToSheet(3)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer">
+                  <button onclick="goToSheet(3)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer transition-colors">
                     SH-04: DESIGN
                   </button>
-                  <button onclick="goToSheet(4)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer">
+                  <button onclick="goToSheet(4)" class="px-2.5 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer transition-colors">
                     SH-05: SKILLS
                   </button>
                 </div>
@@ -464,20 +501,20 @@
             </div>
 
             <!-- Right 6 Columns: 3-Panel Orthographic CAD / Robotics / Print Blueprint Plate -->
-            <div class="lg:col-span-6 h-full max-h-[370px] border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between pb-2 border-b border-[#0F2942] font-mono-tech text-[10px]">
+            <div class="lg:col-span-6 lg:h-full lg:max-h-[370px] border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-1 pb-2 border-b border-[#0F2942] font-mono-tech text-[10px]">
                 <span class="font-bold text-[#0F2942]">ORTHOGRAPHIC MULTIVIEW PLATE // CORE DISCIPLINE TRIAD</span>
                 <span class="text-[#0284C7] font-bold">CLICK PANEL TO OPEN SHEET</span>
               </div>
 
-              <div class="flex-1 min-h-0 grid grid-cols-3 gap-2.5 my-2">
+              <div class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-2.5">
                 <!-- FIG 1.1 — RC1 CAD DESIGN -->
-                <div onclick="goToSheet(1)" class="border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] transition-colors cursor-pointer">
-                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold">
+                <button type="button" onclick="goToSheet(1)" class="text-left border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold w-full">
                     <span>FIG 1.1 // CAD</span>
                     <span class="text-[#0284C7]">SH-02 ↗</span>
                   </div>
-                  <svg viewBox="0 0 220 130" class="w-full flex-1 my-1">
+                  <svg viewBox="0 0 220 130" class="w-full h-28 sm:h-auto sm:flex-1 my-1">
                     <line x1="8" y1="65" x2="212" y2="65" stroke="#0284C7" stroke-width="0.9" stroke-dasharray="5 2 2 2" />
                     <rect x="16" y="22" width="36" height="86" rx="4" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
                     <rect x="21" y="30" width="26" height="60" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9" stroke-dasharray="2 2" />
@@ -488,18 +525,18 @@
                     <rect x="164" y="21" width="40" height="88" rx="5" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.6" />
                     <circle cx="184" cy="43" r="11" fill="none" stroke="#0284C7" stroke-width="1.2" />
                   </svg>
-                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate">
-                    RC1 CUSTOM CAMERA
+                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">
+                    RC1 ONSHAPE CAD
                   </div>
-                </div>
+                </button>
 
                 <!-- FIG 1.2 — FANUC 6-AXIS WORKCELL -->
-                <div onclick="goToSheet(2)" class="border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] transition-colors cursor-pointer">
-                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold">
+                <button type="button" onclick="goToSheet(2)" class="text-left border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold w-full">
                     <span>FIG 1.2 // ROBOTICS</span>
                     <span class="text-[#0284C7]">SH-03 ↗</span>
                   </div>
-                  <svg viewBox="0 0 220 130" class="w-full flex-1 my-1">
+                  <svg viewBox="0 0 220 130" class="w-full h-28 sm:h-auto sm:flex-1 my-1">
                     <polygon points="15,112 50,90 175,90 205,112" fill="#E0F2FE" fill-opacity="0.5" stroke="#0284C7" stroke-width="1" stroke-dasharray="3 2" />
                     <path d="M 35 100 A 75 75 0 0 1 185 55" fill="none" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="4 2" />
                     <rect x="72" y="90" width="32" height="14" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
@@ -509,18 +546,18 @@
                     <circle cx="142" cy="38" r="3.5" fill="#0284C7" />
                     <polygon points="142,38 160,30 160,46" fill="#E0F2FE" stroke="#0F2942" stroke-width="1.2" />
                   </svg>
-                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate">
-                    FANUC &amp; CUSTOM FAB
+                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">
+                    25 FANUC &amp; ISAAC SIM
                   </div>
-                </div>
+                </button>
 
                 <!-- FIG 1.3 — SCREEN PRINT REGISTRATION -->
-                <div onclick="goToSheet(3)" class="border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] transition-colors cursor-pointer">
-                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold">
+                <button type="button" onclick="goToSheet(3)" class="text-left border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold w-full">
                     <span>FIG 1.3 // DESIGN</span>
                     <span class="text-[#0284C7]">SH-04 ↗</span>
                   </div>
-                  <svg viewBox="0 0 220 130" class="w-full flex-1 my-1">
+                  <svg viewBox="0 0 220 130" class="w-full h-28 sm:h-auto sm:flex-1 my-1">
                     <rect x="22" y="14" width="176" height="92" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
                     <circle cx="38" cy="28" r="4.5" fill="none" stroke="#0F2942" stroke-width="1" />
                     <circle cx="182" cy="28" r="4.5" fill="none" stroke="#0F2942" stroke-width="1" />
@@ -528,14 +565,14 @@
                     <polygon points="125,38 152,84 98,84" fill="#EA580C" fill-opacity="0.18" stroke="#EA580C" stroke-width="1.4" />
                     <path d="M 58 84 C 84 32, 136 32, 162 84" fill="none" stroke="#0F2942" stroke-width="1.8" />
                   </svg>
-                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate">
-                    ADOBE SUITE &amp; PHOTOGRAPHY
+                  <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">
+                    500+ PRINT &amp; SOPs
                   </div>
-                </div>
+                </button>
               </div>
 
-              <div class="pt-1.5 border-t border-dashed border-[#0F2942]/30 flex items-center justify-between font-mono-tech text-[9.5px] text-slate-500">
-                <span>CAD: ONSHAPE / AUTOCAD / FUSION 360 </span>
+              <div class="pt-1.5 border-t border-dashed border-[#0F2942]/30 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] text-slate-500">
+                <span>CAD: ONSHAPE / AUTOCAD / FUSION 360</span>
                 <span class="text-[#0F2942] font-bold">DESIGN: ILLUSTRATOR / PHOTOSHOP</span>
               </div>
             </div>
@@ -543,7 +580,7 @@
 
           <!-- ASME Y14.1 Engineering Title Block Footer -->
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
-            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between">
+            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
                 <div class="text-[8px] text-slate-500">DRAWN BY // INSTITUTION</div>
                 <div class="font-bold text-[#0F2942]">RAVI CARDEN • KETTERING UNIV.</div>
@@ -563,34 +600,34 @@
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 01 OF 05</div>
               </div>
-              <button onclick="nextSheet()" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[10px] font-bold cursor-pointer">
+              <button onclick="nextSheet()" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[10px] font-bold cursor-pointer transition-colors">
                 SH-02 ▶
               </button>
             </div>
           </div>
 
           <!-- Interactive Bottom-Right Corner Page Curl -->
-          <button onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 02: Mechanical & CAD Schematics" aria-label="Flip to Sheet 02"></button>
+          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 02: Mechanical &amp; CAD Schematics" aria-label="Flip to Sheet 02: Mechanical and CAD Schematics"></button>
         </div>
       </article>
 
       <!-- ==================================================================
            SHEET 02 OF 05: MECHANICAL & CAD SCHEMATICS (RC1 & AUTO FAB)
       =================================================================== -->
-      <article data-sheet="1" class="schematic-sheet sheet-hidden relative w-full h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl overflow-hidden">
-        <div class="shrink-0 grid grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+      <article data-sheet="1" class="schematic-sheet sheet-viewport sheet-hidden relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
+        <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-          <div class="py-0.5">ZONE 1</div>
+          <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+          <div class="hidden sm:block py-0.5">ZONE 1</div>
         </div>
 
-        <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-5 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 overflow-hidden">
-          <button onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 01"></button>
+        <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
+          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 01" aria-label="Flip back to Sheet 01"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -612,29 +649,30 @@
             </div>
           </div>
 
-          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4 my-2 overflow-hidden">
-            <!-- ASSEMBLY 01:  -->
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4 my-3 lg:my-2">
+            <!-- ASSEMBLY 01: PROJECT RC1 -->
             <div class="border-2 border-[#0F2942] bg-white flex flex-col justify-between overflow-hidden">
               <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex items-center justify-between">
-                <span class="font-bold">DWG 02.1 // RC1 </span>
+                <span class="font-bold">DWG 02.1 // PROJECT RC1</span>
                 <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">ONSHAPE CAD • SCALE 2:1</span>
               </div>
 
-             <div class="flex-1 min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] p-6 flex items-center justify-center">
-              <img src="RC1.png" class="w-full h-full object-contain" alt="Project diagram">
-                </div>
+              <div class="flex-1 min-h-[200px] lg:min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] p-4 sm:p-6 flex items-center justify-center">
+                <img src="RC1.png" class="w-full h-full max-h-[260px] lg:max-h-full object-contain" alt="Project RC1 custom compact digital camera Onshape CAD assembly" />
+              </div>
 
               <div class="shrink-0 p-3.5">
-                <div class="flex items-baseline justify-between gap-2 mb-1">
-                  <h3 class="font-display text-lg font-bold text-[#0F2942]">PROJECT RC1 </h3>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h3 class="font-display text-lg font-bold text-[#0F2942]">PROJECT RC1</h3>
                   <span class="font-mono-tech text-[10px] text-[#0284C7] font-semibold">CAD • CODING • CIRCUITS</span>
                 </div>
-                <ul class="space-y-1 text-xs text-slate-700 leading-snug">
-                  <li><strong class="font-mono-tech text-[#000000]">TASK:</strong> This is a personal project of mine; I love photography and taking photos of my friends but I'm finding that there aren't many cameras on the market that fit my personality. I'm inspired by a lot of early 2000's cameras, but their technology is very old, so I'm looking to modernize some of the best digi cameras out there.
-                    <div class="w-[95%] mx-auto h-px bg-[#0F2942] my-2"></div>
-                  <li><strong class="font-mono-tech text-[#0284C7]">01.</strong> Creating a custom compact point and shoot camera. RC1 will be a pocket sized camera with no compromises. Quick, high definition pictures, with mobile offloading for processing and efficiency.</li>
-                  <li><strong class="font-mono-tech text-[#0284C7]">02.</strong> Fully designed in <strong>Onshape</strong> with modern hardware, a one inch sensor, and extensive customizability.</li>
-                  <li><strong class="font-mono-tech text-[#0284C7]">03.</strong> Awaiting more funding for project</li>
+                <ul class="space-y-1.5 text-xs text-slate-700 leading-snug">
+                  <li class="pb-2 mb-1 border-b border-[#0F2942]/30">
+                    <strong class="font-mono-tech text-[#0F2942]">TASK:</strong> A personal hardware project born out of a passion for photography—inspired by early-2000s digital cameras, modernized from the ground up with current optics and electronics.
+                  </li>
+                  <li><strong class="font-mono-tech text-[#0284C7]">01.</strong> Engineering a custom compact point-and-shoot camera with pocket-sized ergonomics, rapid high-definition capture, and mobile offloading for efficient processing.</li>
+                  <li><strong class="font-mono-tech text-[#0284C7]">02.</strong> Fully modeled in <strong>Onshape</strong> around modern hardware, a one-inch sensor, and extensive mechanical customizability.</li>
+                  <li><strong class="font-mono-tech text-[#0284C7]">03.</strong> Currently in prototyping, component sourcing, and project funding phase.</li>
                 </ul>
               </div>
             </div>
@@ -646,33 +684,30 @@
                 <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">SCALE 1:5 • MIG / CNC</span>
               </div>
 
-             <div class="relative flex-1 min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] p-6 flex items-center justify-center">
-  <img id="auto-slide-img" src="automotive1.png" class="w-full h-full object-contain" alt="Automotive project">
+              <div class="flex-1 min-h-[200px] lg:min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] px-2 py-2 flex items-center justify-center">
+                <img src="CardenR-Automotive.png" class="w-full h-full max-h-[260px] lg:max-h-full object-contain" alt="Automotive restoration, modification, and fabrication showcase" />
+              </div>
 
-  <button onclick="changeAutoSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 px-2 py-1 border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold cursor-pointer">◀</button>
-  <button onclick="changeAutoSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold cursor-pointer">▶</button>
-
-  <span id="auto-slide-count" class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-[#0F2942] text-white font-mono-tech text-[9px] font-bold">1 / 8</span>
-</div>
               <div class="shrink-0 p-3.5">
-  <div class="flex items-center justify-between gap-3 mb-1">
-                  <h3 class="font-display text-lg font-bold text-[#0F2942] shrink-0">Automotive Restoration, Modification &amp; Resale</h3>
-            <div class="flex flex-col items-end gap-y-0.5 font-mono-tech text-[8.5px] text-[#0284C7] font-semibold shrink-0">
-  <div class="flex items-center gap-x-2.5">
-    <span>• DRIVETRAIN</span>
-    <span>• STEERING</span>
-    <span>• ENGINE</span>
-  </div>
-  <div class="flex items-center gap-x-2.5">
-    <span>• BRAKES</span>
-    <span>• PAINT</span>
-    <span>• EXHAUST</span>
-  </div>
-</div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 class="font-display text-lg font-bold text-[#0F2942]">Automotive Restoration, Modification &amp; Resale</h3>
+                  <div class="flex flex-col sm:items-end gap-y-0.5 font-mono-tech text-[8.5px] text-[#0284C7] font-semibold shrink-0">
+                    <div class="flex items-center gap-x-2.5">
+                      <span>• DRIVETRAIN</span>
+                      <span>• STEERING</span>
+                      <span>• ENGINE</span>
+                    </div>
+                    <div class="flex items-center gap-x-2.5">
+                      <span>• BRAKES</span>
+                      <span>• PAINT</span>
+                      <span>• EXHAUST</span>
+                    </div>
                   </div>
-                <ul class="space-y-1 text-xs text-slate-700 leading-snug">
-                  <li><strong class="font-mono-tech text-[#000000]">TASK:</strong> I have a huge interest in cars, I've been working on them since I was a wee lad. Over the past few years I've been buying up cars, modifying, fixing, and reselling them. 
-                    <div class="w-[95%] mx-auto h-px bg-[#0F2942] my-2"></div>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 leading-snug">
+                  <li class="pb-2 mb-1 border-b border-[#0F2942]/30">
+                    <strong class="font-mono-tech text-[#0F2942]">TASK:</strong> I have a huge interest in cars and have been working on them since I was a wee lad. Over the past few years I've been buying, modifying, restoring, and reselling vehicles.
+                  </li>
                   <li><strong class="font-mono-tech text-[#0284C7]">01.</strong> Sourcing, diagnosing, and restoring vehicles for <strong>profitable resale</strong>.</li>
                   <li><strong class="font-mono-tech text-[#0284C7]">02.</strong> Performed mechanical teardowns, <strong>drivetrain/suspension/engine/steering maintenance</strong>, and <strong>custom exhaust, intake, and component fabrication</strong>.</li>
                   <li><strong class="font-mono-tech text-[#0284C7]">03.</strong> Managed project budgets, quality, parts sourcing, and market valuation to <strong>maximize return on investment</strong>.</li>
@@ -683,7 +718,7 @@
 
           <!-- ASME Y14.1 Title Block Footer -->
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
-            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between">
+            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
                 <div class="text-[8px] text-slate-500">DRAWN BY // INSTITUTION</div>
                 <div class="font-bold text-[#0F2942]">RAVI CARDEN • KETTERING UNIV.</div>
@@ -701,33 +736,33 @@
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 02 OF 05</div>
               </div>
               <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] text-[9px] font-bold cursor-pointer">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer">SH-03 ▶</button>
+                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-03 ▶</button>
               </div>
             </div>
           </div>
 
-          <button onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 03: Robotics & Automation"></button>
-       </div>
+          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 03: Robotics &amp; Automation" aria-label="Flip to Sheet 03: Robotics and Automation"></button>
+        </div>
       </article>
 
       <!-- ==================================================================
            SHEET 03 OF 05: ROBOTICS & AUTOMATION (CADILLAC PRODUCTS CO-OP)
       =================================================================== -->
-      <article data-sheet="2" class="schematic-sheet sheet-hidden relative w-full h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl overflow-hidden">
-        <div class="shrink-0 grid grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+      <article data-sheet="2" class="schematic-sheet sheet-viewport sheet-hidden relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
+        <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-          <div class="py-0.5">ZONE 1</div>
+          <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+          <div class="hidden sm:block py-0.5">ZONE 1</div>
         </div>
 
-        <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-5 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 overflow-hidden">
-          <button onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 02"></button>
+        <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
+          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 02" aria-label="Flip back to Sheet 02"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -744,9 +779,9 @@
             <span class="px-2 py-0.5 bg-[#0F2942] text-white">DECEMBER 2025 – SEPTEMBER 2026 • TROY, MI</span>
           </div>
 
-          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-2 overflow-hidden">
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
             <!-- Left 6 Columns: Corporate Engineer Co-op Details -->
-            <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between overflow-hidden">
+            <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between gap-3">
               <div>
                 <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold mb-0.5">
                   EXPERIENCE // AUTOMOTIVE MANUFACTURING &amp; ROBOTICS CO-OP
@@ -760,29 +795,29 @@
 
                 <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-snug">
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">01</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
                     <span>Operated and supported <strong>Fanuc industrial robots</strong> in a production environment, contributing to automotive automation and manufacturing operations.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">02</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
                     <span>Programmed <strong>teach pendants</strong> and implemented robotic motion controls on <strong>25 Fanuc robots</strong>.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">03</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
                     <span>Designed in <strong>Onshape</strong> and fabricated components for machine development and system integration, collaborating with engineers to improve quality and reliability.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">04</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
                     <span>Began the integration of <strong>Isaac Sim</strong> for company-wide deployment, supporting cell validation and <strong>digital twin development</strong>.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">05</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">05</span>
                     <span>Supported troubleshooting, setup, and testing of equipment for the <strong>GMC T2 vehicles</strong>.</span>
                   </li>
                 </ul>
               </div>
 
-              <div class="pt-2.5 border-t border-dashed border-[#0F2942]/40 grid grid-cols-3 gap-2 font-mono-tech text-[10px]">
+              <div class="pt-2.5 border-t border-dashed border-[#0F2942]/40 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono-tech text-[10px]">
                 <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
                   <div class="text-[9px] text-slate-500">ROBOT FLEET</div>
                   <div class="font-bold text-[#0F2942]">25 Fanuc Units</div>
@@ -792,21 +827,21 @@
                   <div class="font-bold text-[#0284C7]">NVIDIA Isaac Sim</div>
                 </div>
                 <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                  <div class="text-[9px] text-slate-500">PLATFORM</div>
-                  <div class="font-bold text-[#0F2942]">T1,T2,U717,U718,RHO,DT</div>
+                  <div class="text-[9px] text-slate-500">PLATFORMS</div>
+                  <div class="font-bold text-[#0F2942] leading-tight">T1, T2, U717, U718, RHO, DT</div>
                 </div>
               </div>
             </div>
 
             <!-- Right 6 Columns: Fanuc 6-Axis Kinematic Schematic & Pipeline -->
-            <div class="lg:col-span-6 flex flex-col justify-between gap-3 overflow-hidden">
-              <div class="flex-1 min-h-0 border-2 border-[#0F2942] bg-white flex flex-col">
+            <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+              <div class="flex-1 min-h-[200px] lg:min-h-0 border-2 border-[#0F2942] bg-white flex flex-col">
                 <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex justify-between">
                   <span class="font-bold">FIG 03.1 // FANUC 6-AXIS WORKCELL &amp; ISAAC SIM PIPELINE</span>
                   <span class="text-[#38BDF8]">J1–J6 KINEMATICS</span>
                 </div>
                 <div class="flex-1 min-h-0 bg-[#F8FAFC] p-2 flex items-center justify-center">
-                  <svg viewBox="0 0 460 195" class="w-full h-full max-h-[180px]">
+                  <svg viewBox="0 0 460 195" class="w-full h-full max-h-[200px]">
                     <polygon points="30,175 100,138 375,138 430,175" fill="#E0F2FE" fill-opacity="0.45" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 2" />
                     <path d="M 70 155 A 115 115 0 0 1 350 90" fill="none" stroke="#EA580C" stroke-width="1.3" stroke-dasharray="6 3" />
                     <text x="75" y="24" fill="#EA580C" font-size="8" font-family="monospace" font-weight="bold">R = 1420.0 mm WORK ENVELOPE // 25 FANUC CELLS</text>
@@ -844,7 +879,7 @@
                 <div class="font-bold text-[#0F2942] pb-1.5 mb-2 border-b border-[#0F2942]">
                   SYSTEM INTEGRATION WORKFLOW // CAD TO PRODUCTION CELL
                 </div>
-                <div class="grid grid-cols-3 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
                     <div class="text-[#0284C7] font-bold">01 // ONSHAPE</div>
                     <div class="text-[10px] text-slate-700 mt-0.5">Custom EOAT &amp; machine component design + fab.</div>
@@ -864,7 +899,7 @@
 
           <!-- ASME Y14.1 Title Block Footer -->
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
-            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between">
+            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
                 <div class="text-[8px] text-slate-500">CO-OP EMPLOYER</div>
                 <div class="font-bold text-[#0F2942]">CADILLAC PRODUCTS AUTOMOTIVE CO.</div>
@@ -882,33 +917,33 @@
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 03 OF 05</div>
               </div>
               <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] text-[9px] font-bold cursor-pointer">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer">SH-04 ▶</button>
+                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-04 ▶</button>
               </div>
             </div>
           </div>
 
-          <button onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 04: Graphic Design & Production"></button>
+          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 04: Graphic Design &amp; Production" aria-label="Flip to Sheet 04: Graphic Design and Production"></button>
         </div>
       </article>
 
       <!-- ==================================================================
            SHEET 04 OF 05: GRAPHIC DESIGN & PRODUCTION (THE BLOCK)
       =================================================================== -->
-      <article data-sheet="3" class="schematic-sheet sheet-hidden relative w-full h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl overflow-hidden">
-        <div class="shrink-0 grid grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+      <article data-sheet="3" class="schematic-sheet sheet-viewport sheet-hidden relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
+        <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-          <div class="py-0.5">ZONE 1</div>
+          <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+          <div class="hidden sm:block py-0.5">ZONE 1</div>
         </div>
 
-        <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-5 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 overflow-hidden">
-          <button onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 03"></button>
+        <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
+          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 03" aria-label="Flip back to Sheet 03"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -925,9 +960,9 @@
             <span class="px-2 py-0.5 bg-[#0F2942] text-white">AUGUST 2021 – MAY 2025 • ROYAL OAK, MI</span>
           </div>
 
-          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-2 overflow-hidden">
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
             <!-- Left 6 Columns: Lead Graphic Designer at The Block -->
-            <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between overflow-hidden">
+            <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between gap-3">
               <div>
                 <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold mb-0.5">
                   EXPERIENCE // VISUAL DESIGN &amp; PRINT PRODUCTION LEADERSHIP
@@ -941,20 +976,20 @@
 
                 <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-700 leading-snug">
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">01</span>
-                    <span>Led and coordinated small and large scale production projects, including <strong>500+ screen-printed shirts, Prom decorations and planning,</strong> and other various <strong>apparel</strong> for multiple school and community events.</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
+                    <span>Led and coordinated small- and large-scale production projects, including <strong>500+ screen-printed shirts, Prom decorations and planning,</strong> and custom <strong>apparel</strong> for school and community events.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">02</span>
-                    <span>Managed design workflow from <strong>concept to production</strong>, ensuring quality, consistency, and on-time delivery for all projects.</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
+                    <span>Managed design workflow from <strong>concept to production</strong>, ensuring quality, consistency, and on-time delivery across all projects.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">03</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
                     <span>Trained and guided team members on <strong>machine operation, safety procedures, and production techniques</strong>.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5">04</span>
-                    <span>Documented workflows and <strong>standard operating and safety procedures</strong>, serving as a primary point of continuity between new classroom instructors.</span>
+                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
+                    <span>Documented workflows and <strong>standard operating and safety procedures</strong>, serving as a primary point of continuity between incoming classroom instructors.</span>
                   </li>
                 </ul>
               </div>
@@ -963,47 +998,86 @@
                 <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Adobe Illustrator</span>
                 <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Adobe Photoshop</span>
                 <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Lightroom Classic</span>
-              <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Vinyl Printers &amp; Laser Engravers</span>
+                <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Vinyl Printers &amp; Laser Engravers</span>
               </div>
             </div>
 
-            <!-- Right 6 Columns: 3 Graphic Plates Showcase -->
-            <div class="lg:col-span-6 flex flex-col justify-between gap-2.5 overflow-hidden">
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-1.5 border-b border-[#0F2942]">
+            <!-- Right 6 Columns: 3 Graphic Plates Showcase with Blueprint Spec Graphics (Replace SVGs with <img> photos anytime) -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-2.5">
+              <!-- PLATE 04.1 -->
+              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
+                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
                   <span class="font-bold text-[#0284C7]">PLATE 04.1 // INCOMING FRESHMAN APPAREL</span>
                   <span>MESH 160 / 230T</span>
                 </div>
-                <p class="text-xs text-slate-700 leading-relaxed">
-                  Contributed to the designing of our freshman apparel, setup the silk screens, and printing stations allowing for 500+ shirts each year
-                </p>
+                <div class="flex items-center gap-3">
+                  <!-- TIP: Swap this SVG box with <img src="apparel.png" class="w-20 h-16 object-cover border border-[#0F2942]" alt="Freshman apparel print"> -->
+                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
+                    <svg viewBox="0 0 80 64" class="w-full h-full">
+                      <path d="M24 12 L32 10 Q40 16 48 10 L56 12 L68 22 L61 32 L54 27 L54 54 L26 54 L26 27 L19 32 L12 22 Z" fill="#E0F2FE" stroke="#0F2942" stroke-width="1.5" stroke-linejoin="round" />
+                      <line x1="40" y1="6" x2="40" y2="58" stroke="#0284C7" stroke-width="0.8" stroke-dasharray="3 2" />
+                      <circle cx="40" cy="30" r="6" fill="none" stroke="#EA580C" stroke-width="1.2" />
+                    </svg>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                    Contributed to designing incoming freshman apparel, set up silk screens, and configured printing stations supporting 500+ shirts each year.
+                  </p>
+                </div>
               </div>
 
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-1.5 border-b border-[#0F2942]">
+              <!-- PLATE 04.2 -->
+              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
+                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
                   <span class="font-bold text-[#0284C7]">PLATE 04.2 // STANDARD OPERATING &amp; SAFETY MANUALS</span>
                   <span>CONTINUITY DOCS</span>
                 </div>
-                <p class="text-xs text-slate-700 leading-relaxed">
-                  Created clear technical videos, press setup checklists, and classroom safety manuals that standardized training for students and preserved operational continuity across classroom instructors.
-                </p>
+                <div class="flex items-center gap-3">
+                  <!-- TIP: Swap this SVG box with an <img> thumbnail of an SOP or guide -->
+                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
+                    <svg viewBox="0 0 80 64" class="w-full h-full">
+                      <rect x="14" y="8" width="52" height="48" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
+                      <rect x="14" y="8" width="52" height="10" fill="#0F2942" />
+                      <line x1="22" y1="26" x2="58" y2="26" stroke="#0284C7" stroke-width="1.8" />
+                      <line x1="22" y1="34" x2="52" y2="34" stroke="#64748B" stroke-width="1.4" />
+                      <line x1="22" y1="42" x2="56" y2="42" stroke="#64748B" stroke-width="1.4" />
+                      <polyline points="22,49 25,52 31,46" fill="none" stroke="#EA580C" stroke-width="1.6" />
+                    </svg>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                    Created clear technical videos, press setup checklists, and classroom safety manuals that standardized training for students and preserved operational continuity across classroom instructors.
+                  </p>
+                </div>
               </div>
 
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-1.5 border-b border-[#0F2942]">
+              <!-- PLATE 04.3 -->
+              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
+                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
                   <span class="font-bold text-[#0284C7]">PLATE 04.3 // CONTOUR VINYL &amp; CLASSROOM INVOLVEMENT</span>
                   <span>±0.05mm KERF</span>
                 </div>
-                <p class="text-xs text-slate-700 leading-relaxed">
-                  Ensured the classroom had projects to work on, and that students were staying involved and on time with delivery of products, assisting when needed.
-                </p>
+                <div class="flex items-center gap-3">
+                  <!-- TIP: Swap this SVG box with an <img> of vinyl/laser projects -->
+                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
+                    <svg viewBox="0 0 80 64" class="w-full h-full">
+                      <rect x="10" y="10" width="60" height="44" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.2" stroke-dasharray="3 2" />
+                      <polygon points="40,15 58,47 22,47" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5" />
+                      <circle cx="16" cy="16" r="2" fill="#0F2942" />
+                      <circle cx="64" cy="16" r="2" fill="#0F2942" />
+                      <circle cx="16" cy="48" r="2" fill="#0F2942" />
+                      <circle cx="64" cy="48" r="2" fill="#0F2942" />
+                    </svg>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                    Ensured the classroom maintained a steady pipeline of live projects, keeping students actively engaged and on schedule for product delivery while providing hands-on troubleshooting.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- ASME Y14.1 Title Block Footer -->
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
-            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between">
+            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
                 <div class="text-[8px] text-slate-500">STUDIO // LOCATION</div>
                 <div class="font-bold text-[#0F2942]">THE BLOCK • ROYAL OAK, MI</div>
@@ -1021,33 +1095,33 @@
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 04 OF 05</div>
               </div>
               <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] text-[9px] font-bold cursor-pointer">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer">SH-05 ▶</button>
+                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-05 ▶</button>
               </div>
             </div>
           </div>
 
-          <button onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 05: Specifications, Education & Skills Matrix"></button>
+          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 05: Specifications, Education &amp; Skills Matrix" aria-label="Flip to Sheet 05: Specifications, Education and Skills Matrix"></button>
         </div>
       </article>
 
       <!-- ==================================================================
            SHEET 05 OF 05: SPECIFICATIONS, EDUCATION & SKILLS MATRIX
       =================================================================== -->
-      <article data-sheet="4" class="schematic-sheet sheet-hidden relative w-full h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl overflow-hidden">
-        <div class="shrink-0 grid grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+      <article data-sheet="4" class="schematic-sheet sheet-viewport sheet-hidden relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
+        <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
           <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-          <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-          <div class="py-0.5">ZONE 1</div>
+          <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+          <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+          <div class="hidden sm:block py-0.5">ZONE 1</div>
         </div>
 
-        <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-5 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 overflow-hidden">
-          <button onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 04"></button>
+        <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
+          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 04" aria-label="Flip back to Sheet 04"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -1064,12 +1138,12 @@
             <span class="px-2 py-0.5 bg-[#0F2942] text-white">B.S. MECHANICAL ENGINEERING • OCT 2025 – DEC 2029</span>
           </div>
 
-          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-2 overflow-hidden">
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
             <!-- Left 5 Columns: Kettering University & Coursework -->
-            <div class="lg:col-span-5 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between overflow-hidden">
+            <div class="lg:col-span-5 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between">
               <div>
                 <div class="flex items-center gap-3 pb-3 mb-3 border-b border-[#0F2942]">
-                  <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                  <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" aria-label="Kettering University Bulldog">
                     <use href="#kettering-bulldog-emblem" />
                   </svg>
                   <div>
@@ -1085,7 +1159,7 @@
                   </div>
                 </div>
 
-                <!-- Co-op Rotations & Campus Location with Small Gray Bar -->
+                <!-- Co-op Rotations & Campus Location -->
                 <div class="p-2.5 bg-[#F0F4F8] border border-[#0F2942]/40 mb-3 flex items-center justify-between gap-3 font-mono-tech text-[10px]">
                   <div>
                     <div class="font-bold text-[#0F2942] uppercase">Co-op Rotations</div>
@@ -1113,8 +1187,8 @@
                     <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Calculus I</span>
                     <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Interdisciplinary Design &amp; Mfg</span>
                     <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Computer Programming for MEs</span>
-                    <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Rhetoric & Writing</span>
-                    <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Economic principles</span>
+                    <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Rhetoric &amp; Writing</span>
+                    <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Economic Principles</span>
                   </div>
                 </div>
 
@@ -1127,14 +1201,14 @@
                     <span class="px-2 py-0.5 border border-[#0284C7] bg-[#E0F2FE]/50 font-semibold">Physics &amp; Lab</span>
                     <span class="px-2 py-0.5 border border-[#0284C7] bg-[#E0F2FE]/50 font-semibold">Probability and Statistics</span>
                     <span class="px-2 py-0.5 border border-[#0284C7] bg-[#E0F2FE]/50 font-semibold">Entrepreneurship</span>
-                    <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC]">Calculus II</span>
+                    <span class="px-2 py-0.5 border border-[#0284C7] bg-[#E0F2FE]/50 font-semibold">Calculus II</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Right 7 Columns: Complete Technical Skills Matrix -->
-            <div class="lg:col-span-7 flex flex-col justify-between gap-2.5 overflow-hidden">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-2.5">
               <div class="flex-1 border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-center">
                 <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
                   <span class="font-bold text-[#0284C7]">SPEC 05.1 // ENGINEERING &amp; CAD SOFTWARE</span>
@@ -1187,10 +1261,12 @@
 
           <!-- ASME Y14.1 Title Block Footer -->
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
-            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between">
+            <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
                 <div class="text-[8px] text-slate-500">DIRECT DISPATCH</div>
-                <div class="font-bold text-[#0F2942]">RAVICARDEN@GMAIL.COM • 248.571.2155</div>
+                <div class="font-bold text-[#0F2942]">
+                  <a href="mailto:ravicarden@gmail.com" class="hover:text-[#0284C7] underline decoration-dotted">RAVICARDEN@GMAIL.COM</a> • 248.571.2155
+                </div>
               </div>
               <svg viewBox="0 0 110 44" class="w-16 h-7 shrink-0"><use href="#third-angle-projection" /></svg>
             </div>
@@ -1205,13 +1281,13 @@
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 05 OF 05</div>
               </div>
               <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] text-[9px] font-bold cursor-pointer">◀</button>
-                <button onclick="goToSheet(0)" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer">↺ SH-01</button>
+                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="goToSheet(0)" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">↺ SH-01</button>
               </div>
             </div>
           </div>
 
-          <button onclick="goToSheet(0)" class="page-curl-btn" title="Return to Sheet 01: Cover & General Arrangement"></button>
+          <button type="button" onclick="goToSheet(0)" class="page-curl-btn" title="Return to Sheet 01: Cover &amp; General Arrangement" aria-label="Return to Sheet 01: Cover and General Arrangement"></button>
         </div>
       </article>
 
@@ -1219,7 +1295,7 @@
   </main>
 
   <!-- ======================================================================
-       VANILLA JAVASCRIPT: AUTO-HIDE HEADER & 3D SCHEMATIC PAGE FLIPPING
+       VANILLA JAVASCRIPT: AUTO-HIDE HEADER (HOVER + TAP) & 3D PAGE FLIPPING
   ======================================================================= -->
   <script>
     let currentSheet = 0;
@@ -1230,6 +1306,7 @@
     const tabs = document.querySelectorAll('.sheet-tab');
     const counterBadge = document.getElementById('sheet-counter-badge');
     const lipIndicator = document.getElementById('lip-sheet-indicator');
+    const pullTabArrow = document.getElementById('pull-tab-arrow');
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
     const autoHeader = document.getElementById('auto-header');
@@ -1237,20 +1314,51 @@
     const headerPullTab = document.getElementById('header-pull-tab');
 
     let isPointerInsideHeader = false;
+    let isHeaderPinned = false;
 
-    // Blur any clicked button inside the header so focus never locks the drawer open
-    autoHeader.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (btn) {
-        btn.blur();
+    function openHeader() {
+      autoHeader.classList.add('is-open');
+      headerPullTab.setAttribute('aria-expanded', 'true');
+      pullTabArrow.textContent = '▲';
+    }
+
+    function closeHeader() {
+      isHeaderPinned = false;
+      autoHeader.classList.remove('is-open');
+      headerPullTab.setAttribute('aria-expanded', 'false');
+      pullTabArrow.textContent = '▼';
+    }
+
+    // Toggle drawer on click/tap of the pull tab (fixes mobile & touchscreens)
+    headerPullTab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (autoHeader.classList.contains('is-open') && isHeaderPinned) {
+        closeHeader();
+      } else {
+        isHeaderPinned = true;
+        openHeader();
+      }
+      headerPullTab.blur();
+    });
+
+    // Clicking anywhere outside the header closes a pinned drawer
+    document.addEventListener('click', (e) => {
+      if (isHeaderPinned && !autoHeader.contains(e.target)) {
+        closeHeader();
       }
     });
 
-    // Only reveal the top drawer when the cursor reaches the very top 7px of the screen
-    // or directly touches the compact top pull-tab, and close it as soon as the cursor leaves.
+    // Blur clicked buttons inside the header
+    autoHeader.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (btn) btn.blur();
+    });
+
+    // Desktop top-edge hover reveal
     window.addEventListener('mousemove', (e) => {
-      if (e.clientY <= 7) {
-        autoHeader.classList.add('is-open');
+      if (isHeaderPinned) return;
+      if (e.clientY <= 8) {
+        openHeader();
       } else if (!isPointerInsideHeader) {
         const rect = autoHeader.getBoundingClientRect();
         const pullRect = headerPullTab.getBoundingClientRect();
@@ -1266,23 +1374,23 @@
           e.clientY <= pullRect.bottom;
 
         if (!overHeader && !overPullTab) {
-          autoHeader.classList.remove('is-open');
+          closeHeader();
         }
       }
     });
 
     topHoverSensor.addEventListener('mouseenter', () => {
-      autoHeader.classList.add('is-open');
+      openHeader();
     });
 
     headerPullTab.addEventListener('mouseenter', () => {
       isPointerInsideHeader = true;
-      autoHeader.classList.add('is-open');
+      openHeader();
     });
 
     autoHeader.addEventListener('mouseenter', () => {
       isPointerInsideHeader = true;
-      autoHeader.classList.add('is-open');
+      openHeader();
     });
 
     autoHeader.addEventListener('mouseleave', (e) => {
@@ -1290,8 +1398,8 @@
       if (document.activeElement && autoHeader.contains(document.activeElement)) {
         document.activeElement.blur();
       }
-      if (e.clientY > 7) {
-        autoHeader.classList.remove('is-open');
+      if (!isHeaderPinned && e.clientY > 8) {
+        closeHeader();
       }
     });
 
@@ -1310,8 +1418,9 @@
       btnNext.disabled = currentSheet === totalSheets - 1;
     }
 
-    function goToSheet(targetIndex) {
+    function goToSheet(targetIndex, closeDrawerAfter = false) {
       if (targetIndex < 0 || targetIndex >= totalSheets) return;
+      if (closeDrawerAfter) closeHeader();
       if (targetIndex === currentSheet || isAnimating) return;
 
       isAnimating = true;
@@ -1338,6 +1447,11 @@
         currentSheet = targetIndex;
         updateControlsUI();
 
+        // Reset vertical scroll position on mobile/compact screens when flipping sheets
+        if (window.scrollY > 0) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         setTimeout(() => {
           incomingSheet.classList.remove(inClass);
           isAnimating = false;
@@ -1357,35 +1471,31 @@
       }
     }
 
-    // Left / Right Arrow Key Support for Flipping Schematic Sheets
+    // Keyboard Support: Left / Right Arrow Keys + Escape to close drawer
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') nextSheet();
       if (e.key === 'ArrowLeft') prevSheet();
+      if (e.key === 'Escape') closeHeader();
     });
 
+    // Touch Swipe Support for Mobile Sheet Flipping
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 2) {
+        if (dx < 0) nextSheet();
+        else prevSheet();
+      }
+    }, { passive: true });
+
     updateControlsUI();
-    const autoPhotos = [
-  'automotive1.jpg',
-  'automotive2.jpg',
-  'automotive3.jpg',
-  'automotive4.jpg',
-  'automotive5.jpg',
-  'automotive6.jpg',
-  'automotive7.jpg',
-  'automotive8.jpg'
-];
-let autoSlideIndex = 0;
-
-function changeAutoSlide(dir) {
-  autoSlideIndex = (autoSlideIndex + dir + autoPhotos.length) % autoPhotos.length;
-  document.getElementById('auto-slide-img').src = autoPhotos[autoSlideIndex];
-  document.getElementById('auto-slide-count').textContent = `${autoSlideIndex + 1} / ${autoPhotos.length}`;
-}
-
-// Optional: remove the "//" below if you want it to flip automatically every 4 seconds
-// setInterval(() => changeAutoSlide(1), 4000);
-
-    changeAutoSlide(0);
   </script>
 </body>
 </html>
