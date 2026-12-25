@@ -210,6 +210,35 @@
     .sheet-hidden {
       display: none !important;
     }
+
+    /* Automotive & Design Slideshow Crossfade */
+    .auto-slide,
+    .design-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.5rem;
+      opacity: 0;
+      transition: opacity 380ms ease;
+      pointer-events: none;
+    }
+
+    .auto-slide.is-active,
+    .design-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Graphic Design Dark Drafting Stage Grid */
+    .design-stage-grid {
+      background-color: #EBF1F6;
+      background-image:
+        linear-gradient(to right, rgba(15, 41, 66, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 41, 66, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
   </style>
 </head>
 <body class="min-h-screen w-full flex items-start lg:items-center justify-center py-7 px-3 sm:px-5 lg:py-4 selection:bg-[#0284C7] selection:text-white">
@@ -566,7 +595,7 @@
                     <path d="M 58 84 C 84 32, 136 32, 162 84" fill="none" stroke="#0F2942" stroke-width="1.8" />
                   </svg>
                   <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">
-                    500+ PRINT &amp; SOPs
+                    9 PORTFOLIO WORKS
                   </div>
                 </button>
               </div>
@@ -652,13 +681,18 @@
           <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4 my-3 lg:my-2">
             <!-- ASSEMBLY 01: PROJECT RC1 -->
             <div class="border-2 border-[#0F2942] bg-white flex flex-col justify-between overflow-hidden">
-              <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex items-center justify-between">
+              <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex items-center justify-between gap-2">
                 <span class="font-bold">DWG 02.1 // PROJECT RC1</span>
-                <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">ONSHAPE CAD • SCALE 2:1</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">ONSHAPE CAD • SCALE 2:1</span>
+                  <button type="button" onclick="openLightbox('rc1', 0)" class="px-1.5 py-0.5 border border-white/40 hover:bg-white hover:text-[#0F2942] text-[9px] font-bold cursor-pointer transition-colors" title="Inspect full size">
+                    ZOOM ⤢
+                  </button>
+                </div>
               </div>
 
-              <div class="flex-1 min-h-[200px] lg:min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] p-4 sm:p-6 flex items-center justify-center">
-                <img src="RC1.png" class="w-full h-full max-h-[260px] lg:max-h-full object-contain" alt="Project RC1 custom compact digital camera Onshape CAD assembly" />
+              <div onclick="openLightbox('rc1', 0)" class="relative h-[240px] sm:h-[280px] lg:h-auto lg:flex-1 lg:min-h-[200px] overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] p-4 sm:p-6 flex items-center justify-center cursor-zoom-in group">
+                <img src="RC1.png" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" alt="Project RC1 custom compact digital camera Onshape CAD assembly" />
               </div>
 
               <div class="shrink-0 p-3.5">
@@ -677,15 +711,54 @@
               </div>
             </div>
 
-            <!-- ASSEMBLY 02: AUTOMOTIVE RESTORATION, MODIFICATION & RESALE -->
+            <!-- ASSEMBLY 02: AUTOMOTIVE RESTORATION, MODIFICATION & RESALE (8-PHOTO SLIDESHOW) -->
             <div class="border-2 border-[#0F2942] bg-white flex flex-col justify-between overflow-hidden">
-              <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex items-center justify-between">
+              <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex items-center justify-between gap-2">
                 <span class="font-bold">DWG 02.2 // AUTOMOTIVE RESTORATION &amp; FAB</span>
-                <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">SCALE 1:5 • MIG / CNC</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 bg-[#0284C7] text-[9px]">SCALE 1:5 • MIG / CNC</span>
+                  <button type="button" onclick="openLightbox('auto', currentAutoSlide)" class="px-1.5 py-0.5 border border-white/40 hover:bg-white hover:text-[#0F2942] text-[9px] font-bold cursor-pointer transition-colors" title="Inspect full size">
+                    ZOOM ⤢
+                  </button>
+                </div>
               </div>
 
-              <div class="flex-1 min-h-[200px] lg:min-h-0 overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] px-2 py-2 flex items-center justify-center">
-                <img src="CardenR-Automotive.png" class="w-full h-full max-h-[260px] lg:max-h-full object-contain" alt="Automotive restoration, modification, and fabrication showcase" />
+              <!-- Interactive 8-Frame Blueprint Photo Slideshow (automotive1.jpg - automotive8.jpg) -->
+              <div id="auto-slideshow" class="relative h-[240px] sm:h-[280px] lg:h-auto lg:flex-1 lg:min-h-[200px] overflow-hidden bg-[#F8FAFC] border-b border-[#0F2942] select-none cursor-zoom-in">
+                <!-- Slides -->
+                <img src="automotive1.jpg" class="auto-slide is-active" alt="Automotive restoration and modification build photo 1 of 8" />
+                <img src="automotive2.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 2 of 8" loading="lazy" />
+                <img src="automotive3.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 3 of 8" loading="lazy" />
+                <img src="automotive4.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 4 of 8" loading="lazy" />
+                <img src="automotive5.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 5 of 8" loading="lazy" />
+                <img src="automotive6.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 6 of 8" loading="lazy" />
+                <img src="automotive7.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 7 of 8" loading="lazy" />
+                <img src="automotive8.jpg" class="auto-slide" alt="Automotive restoration and modification build photo 8 of 8" loading="lazy" />
+
+                <!-- Blueprint Frame Telemetry Counter -->
+                <div class="absolute top-2 left-2 z-10 px-2 py-0.5 bg-[#0F2942]/90 text-white font-mono-tech text-[9px] font-bold border border-[#0284C7] pointer-events-none">
+                  IMG <span id="auto-slide-counter">01 / 08</span>
+                </div>
+
+                <!-- Prev / Next Controls -->
+                <button type="button" id="auto-prev-btn" aria-label="Previous automotive photo" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                  ◀
+                </button>
+                <button type="button" id="auto-next-btn" aria-label="Next automotive photo" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                  ▶
+                </button>
+
+                <!-- Bottom Indicator Bars -->
+                <div id="auto-slide-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 bg-white/85 border border-[#0F2942]/40">
+                  <button type="button" data-slide="0" aria-label="Show automotive photo 1" class="auto-dot w-4 h-1.5 bg-[#0284C7] transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="1" aria-label="Show automotive photo 2" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="2" aria-label="Show automotive photo 3" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="3" aria-label="Show automotive photo 4" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="4" aria-label="Show automotive photo 5" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="5" aria-label="Show automotive photo 6" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="6" aria-label="Show automotive photo 7" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                  <button type="button" data-slide="7" aria-label="Show automotive photo 8" class="auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer"></button>
+                </div>
               </div>
 
               <div class="shrink-0 p-3.5">
@@ -928,7 +1001,7 @@
       </article>
 
       <!-- ==================================================================
-           SHEET 04 OF 05: GRAPHIC DESIGN & PRODUCTION (THE BLOCK)
+           SHEET 04 OF 05: GRAPHIC DESIGN & PRODUCTION (THE BLOCK + 9-PIECE PORTFOLIO)
       =================================================================== -->
       <article data-sheet="3" class="schematic-sheet sheet-viewport sheet-hidden relative w-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-xl">
         <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
@@ -955,121 +1028,156 @@
           <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px] pr-8">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-D-</span>
-              <span class="font-bold text-[#0284C7]">SHEET 04 // GRAPHIC DESIGN, 500+ APPAREL PRODUCTION &amp; STUDIO SOPs</span>
+              <span class="font-bold text-[#0284C7]">SHEET 04 // GRAPHIC DESIGN PORTFOLIO, 500+ APPAREL PRODUCTION &amp; BRANDING</span>
             </div>
-            <span class="px-2 py-0.5 bg-[#0F2942] text-white">AUGUST 2021 – MAY 2025 • ROYAL OAK, MI</span>
+            <span class="px-2 py-0.5 bg-[#0F2942] text-white">9 SELECTED WORKS • ILLUSTRATOR &amp; PHOTOSHOP</span>
           </div>
 
           <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
-            <!-- Left 6 Columns: Lead Graphic Designer at The Block -->
-            <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between gap-3">
+            <!-- Left 5 Columns: Lead Graphic Designer at The Block -->
+            <div class="lg:col-span-5 border-2 border-[#0F2942] bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3">
               <div>
                 <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold mb-0.5">
-                  EXPERIENCE // VISUAL DESIGN &amp; PRINT PRODUCTION LEADERSHIP
+                  EXPERIENCE // VISUAL DESIGN &amp; PRINT LEADERSHIP
                 </div>
-                <h2 class="font-display text-2xl font-bold text-[#0F2942]">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0F2942]">
                   Lead Graphic Designer
                 </h2>
-                <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3 border-b border-[#0F2942]">
-                  The Block • Royal Oak, Michigan (August 2021 – May 2025)
+                <div class="font-mono-tech text-[10.5px] text-slate-600 font-semibold pb-2 mb-2.5 border-b border-[#0F2942]">
+                  The Block • Royal Oak, MI (Aug 2021 – May 2025)
                 </div>
 
-                <ul class="space-y-2.5 text-xs sm:text-[13px] text-slate-700 leading-snug">
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
-                    <span>Led and coordinated small- and large-scale production projects, including <strong>500+ screen-printed shirts, Prom decorations and planning,</strong> and custom <strong>apparel</strong> for school and community events.</span>
+                <ul class="space-y-2 text-xs text-slate-700 leading-snug">
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono-tech text-[9.5px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
+                    <span>Led small- and large-scale production runs including <strong>500+ screen-printed shirts/year</strong>, Prom banners, seating charts, and custom apparel for school &amp; campus events.</span>
                   </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
-                    <span>Managed design workflow from <strong>concept to production</strong>, ensuring quality, consistency, and on-time delivery across all projects.</span>
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono-tech text-[9.5px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
+                    <span>Managed design workflows from <strong>concept to press</strong>, ensuring registration accuracy, brand consistency, and on-time delivery.</span>
                   </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
-                    <span>Trained and guided team members on <strong>machine operation, safety procedures, and production techniques</strong>.</span>
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono-tech text-[9.5px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
+                    <span>Trained students on <strong>silk-screen presses, vinyl plotters, laser engravers</strong>, and studio safety procedures.</span>
                   </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
-                    <span>Documented workflows and <strong>standard operating and safety procedures</strong>, serving as a primary point of continuity between incoming classroom instructors.</span>
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono-tech text-[9.5px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
+                    <span>Authored <strong>SOPs, press checklists, and technical training videos</strong> preserving continuity across incoming instructors.</span>
                   </li>
                 </ul>
               </div>
 
-              <div class="pt-2.5 border-t border-dashed border-[#0F2942]/40 flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
-                <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Adobe Illustrator</span>
-                <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Adobe Photoshop</span>
-                <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Lightroom Classic</span>
-                <span class="px-2 py-1 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Vinyl Printers &amp; Laser Engravers</span>
+              <div class="space-y-2 pt-2 border-t border-dashed border-[#0F2942]/40">
+                <div class="grid grid-cols-2 gap-2 font-mono-tech text-[10px]">
+                  <div class="p-1.5 bg-[#F0F4F8] border border-[#0F2942]/30">
+                    <div class="text-[8.5px] text-slate-500">PRINT VOLUME</div>
+                    <div class="font-bold text-[#0F2942]">500+ Shirts / Yr</div>
+                  </div>
+                  <div class="p-1.5 bg-[#F0F4F8] border border-[#0F2942]/30">
+                    <div class="text-[8.5px] text-slate-500">DISCIPLINES</div>
+                    <div class="font-bold text-[#0284C7]">Apparel • Print • Logos</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 font-mono-tech text-[9.5px]">
+                  <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Adobe Illustrator</span>
+                  <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Photoshop</span>
+                  <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Lightroom</span>
+                  <span class="px-2 py-0.5 border border-[#0F2942] bg-[#F8FAFC] font-semibold">Screen Print &amp; Vinyl</span>
+                </div>
               </div>
             </div>
 
-            <!-- Right 6 Columns: 3 Graphic Plates Showcase with Blueprint Spec Graphics (Replace SVGs with <img> photos anytime) -->
-            <div class="lg:col-span-6 flex flex-col justify-between gap-2.5">
-              <!-- PLATE 04.1 -->
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
-                  <span class="font-bold text-[#0284C7]">PLATE 04.1 // INCOMING FRESHMAN APPAREL</span>
-                  <span>MESH 160 / 230T</span>
+            <!-- Right 7 Columns: Interactive 9-Piece Graphic Design Portfolio Viewer -->
+            <div class="lg:col-span-7 border-2 border-[#0F2942] bg-white flex flex-col justify-between overflow-hidden">
+              <!-- Top Plate Header -->
+              <div class="shrink-0 px-3 py-1.5 bg-[#0F2942] text-white font-mono-tech text-[10px] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="design-plate-label" class="font-bold">PLATE 04.1 // FALL 2026 LATE NIGHT BREAKFAST</span>
                 </div>
-                <div class="flex items-center gap-3">
-                  <!-- TIP: Swap this SVG box with <img src="apparel.png" class="w-20 h-16 object-cover border border-[#0F2942]" alt="Freshman apparel print"> -->
-                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
-                    <svg viewBox="0 0 80 64" class="w-full h-full">
-                      <path d="M24 12 L32 10 Q40 16 48 10 L56 12 L68 22 L61 32 L54 27 L54 54 L26 54 L26 27 L19 32 L12 22 Z" fill="#E0F2FE" stroke="#0F2942" stroke-width="1.5" stroke-linejoin="round" />
-                      <line x1="40" y1="6" x2="40" y2="58" stroke="#0284C7" stroke-width="0.8" stroke-dasharray="3 2" />
-                      <circle cx="40" cy="30" r="6" fill="none" stroke="#EA580C" stroke-width="1.2" />
-                    </svg>
-                  </div>
-                  <p class="text-xs text-slate-700 leading-relaxed">
-                    Contributed to designing incoming freshman apparel, set up silk screens, and configured printing stations supporting 500+ shirts each year.
-                  </p>
+                <div class="flex items-center gap-1.5">
+                  <span id="design-category-badge" class="px-1.5 py-0.5 bg-[#0284C7] text-[9px] font-bold">EVENT POSTER</span>
+                  <button type="button" onclick="openLightbox('design', currentDesignSlide)" class="px-1.5 py-0.5 border border-white/40 hover:bg-white hover:text-[#0F2942] text-[9px] font-bold cursor-pointer transition-colors" title="Open full-screen inspection view">
+                    INSPECT ⤢
+                  </button>
                 </div>
               </div>
 
-              <!-- PLATE 04.2 -->
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
-                  <span class="font-bold text-[#0284C7]">PLATE 04.2 // STANDARD OPERATING &amp; SAFETY MANUALS</span>
-                  <span>CONTINUITY DOCS</span>
+              <!-- Main Artwork Display Stage -->
+              <div id="design-slideshow" class="relative h-[260px] sm:h-[310px] lg:h-auto lg:flex-1 lg:min-h-[190px] overflow-hidden design-stage-grid border-b border-[#0F2942] select-none cursor-zoom-in">
+                <img src="design1.jpg" class="design-slide is-active" alt="Late Night Breakfast Fall 2026 Kettering University retro poster" />
+                <img src="design2.jpg" class="design-slide" alt="LOST purple wireframe contour typography apparel graphic" loading="lazy" />
+                <img src="design3.jpg" class="design-slide" alt="Lambda Chi Alpha Fall 2026 heavy metal rush shirt graphic" loading="lazy" />
+                <img src="design4.jpg" class="design-slide" alt="Late Night Breakfast Spring 2026 Kettering University starry night graphic" loading="lazy" />
+                <img src="design5.jpg" class="design-slide" alt="Unit 32 Lilo and Stitch sunset beach vector illustration" loading="lazy" />
+                <img src="design6.jpg" class="design-slide" alt="Detroit SAE Section 2025 Shape The Next Shift In Mobility poster" loading="lazy" />
+                <img src="design7.jpg" class="design-slide" alt="Royal Oak High School Prom 2025 La La Land banner" loading="lazy" />
+                <img src="design8.jpg" class="design-slide" alt="Global Gibbon Guardians conservation agency logo" loading="lazy" />
+                <img src="design9.jpg" class="design-slide" alt="The Block graphic arts studio logo redesign" loading="lazy" />
+
+                <!-- Frame Counter Badge -->
+                <div class="absolute top-2 left-2 z-10 px-2 py-0.5 bg-[#0F2942]/90 text-white font-mono-tech text-[9px] font-bold border border-[#0284C7] pointer-events-none">
+                  WORK <span id="design-slide-counter">01 / 09</span>
                 </div>
-                <div class="flex items-center gap-3">
-                  <!-- TIP: Swap this SVG box with an <img> thumbnail of an SOP or guide -->
-                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
-                    <svg viewBox="0 0 80 64" class="w-full h-full">
-                      <rect x="14" y="8" width="52" height="48" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
-                      <rect x="14" y="8" width="52" height="10" fill="#0F2942" />
-                      <line x1="22" y1="26" x2="58" y2="26" stroke="#0284C7" stroke-width="1.8" />
-                      <line x1="22" y1="34" x2="52" y2="34" stroke="#64748B" stroke-width="1.4" />
-                      <line x1="22" y1="42" x2="56" y2="42" stroke="#64748B" stroke-width="1.4" />
-                      <polyline points="22,49 25,52 31,46" fill="none" stroke="#EA580C" stroke-width="1.6" />
-                    </svg>
-                  </div>
-                  <p class="text-xs text-slate-700 leading-relaxed">
-                    Created clear technical videos, press setup checklists, and classroom safety manuals that standardized training for students and preserved operational continuity across classroom instructors.
-                  </p>
+
+                <!-- Click-to-zoom hint -->
+                <div class="hidden sm:block absolute bottom-2 right-2 z-10 px-2 py-0.5 bg-white/90 text-[#0F2942] font-mono-tech text-[8.5px] font-bold border border-[#0F2942]/40 pointer-events-none">
+                  CLICK ARTWORK TO ZOOM ⤢
                 </div>
+
+                <!-- Prev / Next Controls -->
+                <button type="button" id="design-prev-btn" aria-label="Previous graphic design piece" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                  ◀
+                </button>
+                <button type="button" id="design-next-btn" aria-label="Next graphic design piece" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                  ▶
+                </button>
               </div>
 
-              <!-- PLATE 04.3 -->
-              <div class="flex-1 border-2 border-[#0F2942] bg-white p-3 flex flex-col justify-center">
-                <div class="flex items-center justify-between font-mono-tech text-[10px] pb-1.5 mb-2 border-b border-[#0F2942]">
-                  <span class="font-bold text-[#0284C7]">PLATE 04.3 // CONTOUR VINYL &amp; CLASSROOM INVOLVEMENT</span>
-                  <span>±0.05mm KERF</span>
+              <!-- Dynamic Design Rationale Strip -->
+              <div class="shrink-0 px-3.5 py-2.5 bg-white border-b border-[#0F2942]/30">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-0.5">
+                  <h3 id="design-title" class="font-display text-sm sm:text-base font-bold text-[#0F2942]">
+                    Late Night Breakfast — Fall 2026
+                  </h3>
+                  <span id="design-client" class="font-mono-tech text-[9.5px] text-[#0284C7] font-bold">
+                    KETTERING UNIVERSITY • POSTER &amp; PROMO
+                  </span>
                 </div>
-                <div class="flex items-center gap-3">
-                  <!-- TIP: Swap this SVG box with an <img> of vinyl/laser projects -->
-                  <div class="w-20 h-16 shrink-0 border border-[#0F2942] bg-[#F8FAFC] flex items-center justify-center p-1">
-                    <svg viewBox="0 0 80 64" class="w-full h-full">
-                      <rect x="10" y="10" width="60" height="44" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.2" stroke-dasharray="3 2" />
-                      <polygon points="40,15 58,47 22,47" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5" />
-                      <circle cx="16" cy="16" r="2" fill="#0F2942" />
-                      <circle cx="64" cy="16" r="2" fill="#0F2942" />
-                      <circle cx="16" cy="48" r="2" fill="#0F2942" />
-                      <circle cx="64" cy="48" r="2" fill="#0F2942" />
-                    </svg>
-                  </div>
-                  <p class="text-xs text-slate-700 leading-relaxed">
-                    Ensured the classroom maintained a steady pipeline of live projects, keeping students actively engaged and on schedule for product delivery while providing hands-on troubleshooting.
-                  </p>
+                <p id="design-notes" class="text-[11.5px] text-slate-700 leading-snug">
+                  Retro 1980s Vice-inspired magenta and white halftone comic grid pairing a neon diner, classic wedge supercar, and late-night breakfast illustrations for Kettering University's Fall 2026 event.
+                </p>
+              </div>
+
+              <!-- 9-Thumbnail Filmstrip Selector -->
+              <div class="shrink-0 p-2 bg-[#F0F4F8]">
+                <div id="design-thumbs" class="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
+                  <button type="button" data-design="0" class="design-thumb relative h-10 sm:h-11 border-2 border-[#0284C7] bg-white overflow-hidden cursor-pointer ring-1 ring-[#0284C7]" title="01: Late Night Breakfast Fall 2026">
+                    <img src="design1.jpg" class="w-full h-full object-cover" alt="Thumbnail 1" />
+                  </button>
+                  <button type="button" data-design="1" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="02: LOST Contour Graphic">
+                    <img src="design2.jpg" class="w-full h-full object-cover" alt="Thumbnail 2" />
+                  </button>
+                  <button type="button" data-design="2" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="03: Lambda Chi Alpha Rush 2026">
+                    <img src="design3.jpg" class="w-full h-full object-cover" alt="Thumbnail 3" />
+                  </button>
+                  <button type="button" data-design="3" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="04: Late Night Breakfast Spring 2026">
+                    <img src="design4.jpg" class="w-full h-full object-cover" alt="Thumbnail 4" />
+                  </button>
+                  <button type="button" data-design="4" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="05: Unit 32 Illustration">
+                    <img src="design5.jpg" class="w-full h-full object-cover" alt="Thumbnail 5" />
+                  </button>
+                  <button type="button" data-design="5" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="06: Detroit SAE Mobility Poster">
+                    <img src="design6.jpg" class="w-full h-full object-cover" alt="Thumbnail 6" />
+                  </button>
+                  <button type="button" data-design="6" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-[#2E1A6B] overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="07: ROHS Prom 2025 La La Land Banner">
+                    <img src="design7.jpg" class="w-full h-full object-cover" alt="Thumbnail 7" />
+                  </button>
+                  <button type="button" data-design="7" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="08: Global Gibbon Guardians Logo">
+                    <img src="design8.jpg" class="w-full h-full object-contain p-0.5" alt="Thumbnail 8" />
+                  </button>
+                  <button type="button" data-design="8" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="09: The Block Logo Redesign">
+                    <img src="design9.jpg" class="w-full h-full object-contain p-0.5" alt="Thumbnail 9" />
+                  </button>
                 </div>
               </div>
             </div>
@@ -1079,14 +1187,14 @@
           <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
             <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
               <div>
-                <div class="text-[8px] text-slate-500">STUDIO // LOCATION</div>
-                <div class="font-bold text-[#0F2942]">THE BLOCK • ROYAL OAK, MI</div>
+                <div class="text-[8px] text-slate-500">STUDIO // PORTFOLIO</div>
+                <div class="font-bold text-[#0F2942]">THE BLOCK &amp; KETTERING DESIGN WORKS</div>
               </div>
               <svg viewBox="0 0 110 44" class="w-16 h-7 shrink-0"><use href="#third-angle-projection" /></svg>
             </div>
             <div class="md:col-span-5 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex flex-col justify-center">
               <div class="text-[8px] text-slate-500">SHEET TITLE</div>
-              <div class="font-bold text-[#0F2942] text-[11px] truncate">GRAPHIC DESIGN &amp; PRINT PRODUCTION — 500+ APPAREL &amp; SOPs</div>
+              <div class="font-bold text-[#0F2942] text-[11px] truncate">GRAPHIC DESIGN PORTFOLIO — APPAREL, POSTERS &amp; BRANDING</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH04</div>
             </div>
             <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
@@ -1295,7 +1403,49 @@
   </main>
 
   <!-- ======================================================================
-       VANILLA JAVASCRIPT: AUTO-HIDE HEADER (HOVER + TAP) & 3D PAGE FLIPPING
+       BLUEPRINT INSPECTION LIGHTBOX MODAL (FULL-SCREEN CAD & PORTFOLIO VIEWER)
+  ======================================================================= -->
+  <div id="bp-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0F2942]/90 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="relative w-full max-w-5xl max-h-[92vh] bg-[#F4F7FA] border-2 border-[#0284C7] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <div class="shrink-0 px-4 py-2 bg-[#0F2942] text-white font-mono-tech text-xs flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lb-plate" class="px-1.5 py-0.5 bg-[#0284C7] text-[10px] font-bold shrink-0">PLATE 04.1</span>
+          <span id="lb-title" class="font-bold truncate">Artwork Title</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lb-counter" class="text-[10px] text-[#38BDF8] font-bold">01 / 09</span>
+          <button type="button" id="lb-close" class="px-2.5 py-1 border border-white/40 hover:bg-white hover:text-[#0F2942] text-[10px] font-bold cursor-pointer transition-colors">
+            ✕ CLOSE [ESC]
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Image Viewport -->
+      <div class="relative flex-1 min-h-0 design-stage-grid flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+        <img id="lb-img" src="" alt="" class="max-w-full max-h-[65vh] object-contain shadow-lg border border-[#0F2942]/20 bg-white" />
+
+        <button type="button" id="lb-prev" aria-label="Previous item" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center border-2 border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow cursor-pointer transition-colors">
+          ◀
+        </button>
+        <button type="button" id="lb-next" aria-label="Next item" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center border-2 border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow cursor-pointer transition-colors">
+          ▶
+        </button>
+      </div>
+
+      <!-- Footer Rationale Strip -->
+      <div class="shrink-0 px-4 py-3 bg-white border-t-2 border-[#0F2942]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1 font-mono-tech text-[10px]">
+          <span id="lb-client" class="font-bold text-[#0284C7]">CLIENT // CATEGORY</span>
+          <span class="text-slate-500">USE ◀ / ▶ KEYS TO NAVIGATE • ESC TO EXIT</span>
+        </div>
+        <p id="lb-notes" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT: HEADER, 3D SHEETS, CAR & DESIGN GALLERIES, LIGHTBOX
   ======================================================================= -->
   <script>
     let currentSheet = 0;
@@ -1329,7 +1479,6 @@
       pullTabArrow.textContent = '▼';
     }
 
-    // Toggle drawer on click/tap of the pull tab (fixes mobile & touchscreens)
     headerPullTab.addEventListener('click', (e) => {
       e.stopPropagation();
       if (autoHeader.classList.contains('is-open') && isHeaderPinned) {
@@ -1341,20 +1490,17 @@
       headerPullTab.blur();
     });
 
-    // Clicking anywhere outside the header closes a pinned drawer
     document.addEventListener('click', (e) => {
       if (isHeaderPinned && !autoHeader.contains(e.target)) {
         closeHeader();
       }
     });
 
-    // Blur clicked buttons inside the header
     autoHeader.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (btn) btn.blur();
     });
 
-    // Desktop top-edge hover reveal
     window.addEventListener('mousemove', (e) => {
       if (isHeaderPinned) return;
       if (e.clientY <= 8) {
@@ -1379,20 +1525,15 @@
       }
     });
 
-    topHoverSensor.addEventListener('mouseenter', () => {
-      openHeader();
-    });
-
+    topHoverSensor.addEventListener('mouseenter', () => openHeader());
     headerPullTab.addEventListener('mouseenter', () => {
       isPointerInsideHeader = true;
       openHeader();
     });
-
     autoHeader.addEventListener('mouseenter', () => {
       isPointerInsideHeader = true;
       openHeader();
     });
-
     autoHeader.addEventListener('mouseleave', (e) => {
       isPointerInsideHeader = false;
       if (document.activeElement && autoHeader.contains(document.activeElement)) {
@@ -1403,6 +1544,379 @@
       }
     });
 
+    // ======================================================================
+    // PORTFOLIO DATA (SHEET 02 & SHEET 04)
+    // ======================================================================
+    const designWorks = [
+      {
+        src: 'design1.jpg',
+        plate: 'PLATE 04.1',
+        category: 'EVENT POSTER',
+        title: 'Late Night Breakfast — Fall 2026',
+        client: 'KETTERING UNIVERSITY • POSTER & PROMO',
+        notes: 'Retro 1980s Vice-inspired magenta and white halftone comic grid pairing a neon diner, classic wedge supercar, and late-night breakfast illustrations for Kettering University\'s Fall 2026 event.'
+      },
+      {
+        src: 'design2.jpg',
+        plate: 'PLATE 04.2',
+        category: 'APPAREL GRAPHIC',
+        title: 'LOST — Contour Line Study',
+        client: 'PERSONAL CONCEPT • ILLUSTRATION & TYPOGRAPHY',
+        notes: 'Experimental streetwear graphic built from continuous purple contour line-art forming a dynamic figure alongside stacked dark-on-black vertical typography.'
+      },
+      {
+        src: 'design3.jpg',
+        plate: 'PLATE 04.3',
+        category: 'RUSH APPAREL',
+        title: 'Lambda Chi Alpha — Fall 2026 Rush Tee',
+        client: 'LAMBDA CHI ALPHA • SCREEN-PRINT APPAREL',
+        notes: 'Heavy metal band-tee aesthetic illustrated with a shredding skeleton in flames, utilizing custom distressed metallic typography in the fraternity\'s royal purple and old gold color palette.'
+      },
+      {
+        src: 'design4.jpg',
+        plate: 'PLATE 04.4',
+        category: 'EVENT GRAPHIC',
+        title: 'Late Night Breakfast — Spring 2026',
+        client: 'KETTERING UNIVERSITY • CAMPUS EVENT',
+        notes: 'Deep midnight-blue starry sky poster for Kettering University\'s Spring 2026 Late Night Breakfast, pairing crescent sleep motifs and crisp typographic hierarchy for high campus legibility.'
+      },
+      {
+        src: 'design5.jpg',
+        plate: 'PLATE 04.5',
+        category: 'ILLUSTRATION',
+        title: 'Unit 32 — Sunset Beach Banner',
+        client: 'CUSTOM VECTOR ILLUSTRATION',
+        notes: 'Full-color vector illustration inspired by Lilo & Stitch featuring layered sunset gradients, bold comic linework, palm framing, and custom playful display lettering.'
+      },
+      {
+        src: 'design6.jpg',
+        plate: 'PLATE 04.6',
+        category: 'COMPETITION POSTER',
+        title: 'Shape The Next Shift In Mobility (2025)',
+        client: 'DETROIT SAE SECTION • POSTER COMPETITION',
+        notes: 'Created for the Detroit SAE High School Poster Competition: children\'s blocks tie to "shape" and the next generation of engineers, while an orange-to-green gradient and leaves highlight the shift toward electric and hydrogen green mobility.'
+      },
+      {
+        src: 'design7.jpg',
+        plate: 'PLATE 04.7',
+        category: 'EVENT BANNER',
+        title: 'ROHS Prom 2025 — "La La Land" Banner',
+        client: 'ROYAL OAK HIGH SCHOOL • LARGE-FORMAT PRINT',
+        notes: 'Designed around the iconic starry-night scene in yellow, purple, and white—featuring simplified vector silhouettes to stay distinct from film stills and a stylized music-note flourish integrated into the "5" of 2025.'
+      },
+      {
+        src: 'design8.jpg',
+        plate: 'PLATE 04.8',
+        category: 'BRAND IDENTITY',
+        title: 'Global Gibbon Guardians — Agency Logo',
+        client: 'CONSERVATION BRAND CONCEPT',
+        notes: 'Identity for a fictional gibbon conservation agency: stacked silhouettes traced from oxidized portions of a rotting banana symbolize the declining population, styled in pan-African red, gold, and green tones evoking a landmass.'
+      },
+      {
+        src: 'design9.jpg',
+        plate: 'PLATE 04.9',
+        category: 'LOGO REDESIGN',
+        title: 'The Block — Studio Watermark & Rebrand',
+        client: 'THE BLOCK • ROYAL OAK HIGH SCHOOL',
+        notes: 'Watermark rebrand built to raise campus awareness of the student-run design studio. Colored after the classroom\'s blue iMacs, preserving the legacy square emblem, and featuring the class inside-joke tagline "Just a graphics class."'
+      }
+    ];
+
+    const autoWorks = Array.from({ length: 8 }, (_, i) => ({
+      src: `automotive${i + 1}.jpg`,
+      plate: `DWG 02.2.${i + 1}`,
+      category: 'AUTOMOTIVE BUILD',
+      title: `Automotive Restoration, Modification & Fabrication — Frame 0${i + 1}`,
+      client: 'PERSONAL GARAGE • DRIVETRAIN, EXHAUST, SUSPENSION & FAB',
+      notes: 'Hands-on mechanical teardown, drivetrain/steering/engine/brake restoration, MIG welding, and custom component fabrication for profitable resale.'
+    }));
+
+    const rc1Works = [
+      {
+        src: 'RC1.png',
+        plate: 'DWG 02.1',
+        category: 'ONSHAPE CAD',
+        title: 'Project RC1 — Compact Digital Camera Assembly',
+        client: 'PERSONAL HARDWARE PROJECT • CAD, CODING & CIRCUITS',
+        notes: 'Custom pocket-sized digital point-and-shoot inspired by early-2000s digicams—engineered in Onshape around a modern one-inch sensor, compact ergonomics, and mobile offloading.'
+      }
+    ];
+
+    // ======================================================================
+    // AUTOMOTIVE BUILD SLIDESHOW (DWG 02.2)
+    // ======================================================================
+    const autoSlideshow = document.getElementById('auto-slideshow');
+    const autoSlides = document.querySelectorAll('.auto-slide');
+    const autoDots = document.querySelectorAll('.auto-dot');
+    const autoCounter = document.getElementById('auto-slide-counter');
+    const autoPrevBtn = document.getElementById('auto-prev-btn');
+    const autoNextBtn = document.getElementById('auto-next-btn');
+
+    let currentAutoSlide = 0;
+    let autoSlideTimer = null;
+    let isHoveringAuto = false;
+
+    function showAutoSlide(index) {
+      const total = autoSlides.length;
+      currentAutoSlide = ((index % total) + total) % total;
+
+      autoSlides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === currentAutoSlide);
+      });
+
+      autoDots.forEach((dot, i) => {
+        dot.className = i === currentAutoSlide
+          ? 'auto-dot w-4 h-1.5 bg-[#0284C7] transition-all cursor-pointer'
+          : 'auto-dot w-2 h-1.5 bg-[#0F2942]/30 hover:bg-[#0F2942]/60 transition-all cursor-pointer';
+      });
+
+      autoCounter.textContent = `0${currentAutoSlide + 1} / 0${total}`;
+    }
+
+    function stopAutoSlideshow() {
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    }
+
+    function startAutoSlideshow() {
+      stopAutoSlideshow();
+      if (currentSheet === 1 && !isHoveringAuto && !isLightboxOpen) {
+        autoSlideTimer = setInterval(() => showAutoSlide(currentAutoSlide + 1), 3500);
+      }
+    }
+
+    autoPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showAutoSlide(currentAutoSlide - 1);
+      startAutoSlideshow();
+    });
+    autoNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showAutoSlide(currentAutoSlide + 1);
+      startAutoSlideshow();
+    });
+    autoDots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showAutoSlide(Number(dot.dataset.slide));
+        startAutoSlideshow();
+      });
+    });
+    autoSlideshow.addEventListener('click', () => openLightbox('auto', currentAutoSlide));
+    autoSlideshow.addEventListener('mouseenter', () => {
+      isHoveringAuto = true;
+      stopAutoSlideshow();
+    });
+    autoSlideshow.addEventListener('mouseleave', () => {
+      isHoveringAuto = false;
+      startAutoSlideshow();
+    });
+
+    let autoTouchStartX = 0, autoTouchStartY = 0;
+    autoSlideshow.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      autoTouchStartX = e.changedTouches[0].screenX;
+      autoTouchStartY = e.changedTouches[0].screenY;
+      stopAutoSlideshow();
+    }, { passive: true });
+    autoSlideshow.addEventListener('touchend', (e) => {
+      e.stopPropagation();
+      const dx = e.changedTouches[0].screenX - autoTouchStartX;
+      const dy = e.changedTouches[0].screenY - autoTouchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        showAutoSlide(dx < 0 ? currentAutoSlide + 1 : currentAutoSlide - 1);
+      }
+      startAutoSlideshow();
+    }, { passive: true });
+
+    // ======================================================================
+    // GRAPHIC DESIGN PORTFOLIO VIEWER (SHEET 04: design1.jpg -> design9.jpg)
+    // ======================================================================
+    const designSlideshow = document.getElementById('design-slideshow');
+    const designSlides = document.querySelectorAll('.design-slide');
+    const designThumbs = document.querySelectorAll('.design-thumb');
+    const designCounter = document.getElementById('design-slide-counter');
+    const designPlateLabel = document.getElementById('design-plate-label');
+    const designCategoryBadge = document.getElementById('design-category-badge');
+    const designTitle = document.getElementById('design-title');
+    const designClient = document.getElementById('design-client');
+    const designNotes = document.getElementById('design-notes');
+    const designPrevBtn = document.getElementById('design-prev-btn');
+    const designNextBtn = document.getElementById('design-next-btn');
+
+    let currentDesignSlide = 0;
+    let designSlideTimer = null;
+    let isHoveringDesign = false;
+
+    function showDesignSlide(index) {
+      const total = designWorks.length;
+      currentDesignSlide = ((index % total) + total) % total;
+      const work = designWorks[currentDesignSlide];
+
+      designSlides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === currentDesignSlide);
+      });
+
+      designThumbs.forEach((thumb, i) => {
+        if (i === currentDesignSlide) {
+          thumb.classList.remove('border', 'border-[#0F2942]/40', 'opacity-75');
+          thumb.classList.add('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]', 'opacity-100');
+        } else {
+          thumb.classList.remove('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]', 'opacity-100');
+          thumb.classList.add('border', 'border-[#0F2942]/40', 'opacity-75');
+        }
+      });
+
+      designCounter.textContent = `0${currentDesignSlide + 1} / 0${total}`;
+      designPlateLabel.textContent = `${work.plate} // ${work.title.toUpperCase()}`;
+      designCategoryBadge.textContent = work.category;
+      designTitle.textContent = work.title;
+      designClient.textContent = work.client;
+      designNotes.textContent = work.notes;
+    }
+
+    function stopDesignSlideshow() {
+      if (designSlideTimer) {
+        clearInterval(designSlideTimer);
+        designSlideTimer = null;
+      }
+    }
+
+    function startDesignSlideshow() {
+      stopDesignSlideshow();
+      if (currentSheet === 3 && !isHoveringDesign && !isLightboxOpen) {
+        designSlideTimer = setInterval(() => showDesignSlide(currentDesignSlide + 1), 4500);
+      }
+    }
+
+    designPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showDesignSlide(currentDesignSlide - 1);
+      startDesignSlideshow();
+    });
+    designNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showDesignSlide(currentDesignSlide + 1);
+      startDesignSlideshow();
+    });
+    designThumbs.forEach((thumb) => {
+      thumb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showDesignSlide(Number(thumb.dataset.design));
+        startDesignSlideshow();
+      });
+    });
+    designSlideshow.addEventListener('click', () => openLightbox('design', currentDesignSlide));
+    designSlideshow.addEventListener('mouseenter', () => {
+      isHoveringDesign = true;
+      stopDesignSlideshow();
+    });
+    designSlideshow.addEventListener('mouseleave', () => {
+      isHoveringDesign = false;
+      startDesignSlideshow();
+    });
+
+    let designTouchStartX = 0, designTouchStartY = 0;
+    designSlideshow.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      designTouchStartX = e.changedTouches[0].screenX;
+      designTouchStartY = e.changedTouches[0].screenY;
+      stopDesignSlideshow();
+    }, { passive: true });
+    designSlideshow.addEventListener('touchend', (e) => {
+      e.stopPropagation();
+      const dx = e.changedTouches[0].screenX - designTouchStartX;
+      const dy = e.changedTouches[0].screenY - designTouchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        showDesignSlide(dx < 0 ? currentDesignSlide + 1 : currentDesignSlide - 1);
+      }
+      startDesignSlideshow();
+    }, { passive: true });
+
+    // ======================================================================
+    // BLUEPRINT INSPECTION LIGHTBOX
+    // ======================================================================
+    const lightbox = document.getElementById('bp-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbPlate = document.getElementById('lb-plate');
+    const lbTitle = document.getElementById('lb-title');
+    const lbCounter = document.getElementById('lb-counter');
+    const lbClient = document.getElementById('lb-client');
+    const lbNotes = document.getElementById('lb-notes');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbClose = document.getElementById('lb-close');
+
+    let isLightboxOpen = false;
+    let lbMode = 'design';
+    let lbIndex = 0;
+
+    function getLightboxCollection() {
+      if (lbMode === 'design') return designWorks;
+      if (lbMode === 'auto') return autoWorks;
+      return rc1Works;
+    }
+
+    function renderLightbox() {
+      const items = getLightboxCollection();
+      const total = items.length;
+      lbIndex = ((lbIndex % total) + total) % total;
+      const item = items[lbIndex];
+
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbPlate.textContent = item.plate;
+      lbTitle.textContent = item.title;
+      lbCounter.textContent = total > 1 ? `0${lbIndex + 1} / 0${total}` : 'SINGLE PLATE';
+      lbClient.textContent = `${item.client} // ${item.category}`;
+      lbNotes.textContent = item.notes;
+
+      const showNav = total > 1;
+      lbPrev.classList.toggle('hidden', !showNav);
+      lbNext.classList.toggle('hidden', !showNav);
+
+      if (lbMode === 'design') showDesignSlide(lbIndex);
+      if (lbMode === 'auto') showAutoSlide(lbIndex);
+    }
+
+    function openLightbox(mode, index = 0) {
+      lbMode = mode;
+      lbIndex = index;
+      isLightboxOpen = true;
+      stopAutoSlideshow();
+      stopDesignSlideshow();
+      renderLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      if (!isLightboxOpen) return;
+      isLightboxOpen = false;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      startAutoSlideshow();
+      startDesignSlideshow();
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => {
+      lbIndex -= 1;
+      renderLightbox();
+    });
+    lbNext.addEventListener('click', () => {
+      lbIndex += 1;
+      renderLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // ======================================================================
+    // SHEET NAVIGATION & 3D FLIPPING
+    // ======================================================================
     function updateControlsUI() {
       tabs.forEach((tab, idx) => {
         if (idx === currentSheet) {
@@ -1416,6 +1930,12 @@
       lipIndicator.textContent = `SH-0${currentSheet + 1} / 05`;
       btnPrev.disabled = currentSheet === 0;
       btnNext.disabled = currentSheet === totalSheets - 1;
+
+      if (currentSheet === 1) startAutoSlideshow();
+      else stopAutoSlideshow();
+
+      if (currentSheet === 3) startDesignSlideshow();
+      else stopDesignSlideshow();
     }
 
     function goToSheet(targetIndex, closeDrawerAfter = false) {
@@ -1447,7 +1967,6 @@
         currentSheet = targetIndex;
         updateControlsUI();
 
-        // Reset vertical scroll position on mobile/compact screens when flipping sheets
         if (window.scrollY > 0) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1460,33 +1979,34 @@
     }
 
     function nextSheet() {
-      if (currentSheet < totalSheets - 1) {
-        goToSheet(currentSheet + 1);
-      }
+      if (currentSheet < totalSheets - 1) goToSheet(currentSheet + 1);
     }
 
     function prevSheet() {
-      if (currentSheet > 0) {
-        goToSheet(currentSheet - 1);
-      }
+      if (currentSheet > 0) goToSheet(currentSheet - 1);
     }
 
-    // Keyboard Support: Left / Right Arrow Keys + Escape to close drawer
     window.addEventListener('keydown', (e) => {
+      if (isLightboxOpen) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') { lbIndex += 1; renderLightbox(); }
+        if (e.key === 'ArrowLeft') { lbIndex -= 1; renderLightbox(); }
+        return;
+      }
       if (e.key === 'ArrowRight') nextSheet();
       if (e.key === 'ArrowLeft') prevSheet();
       if (e.key === 'Escape') closeHeader();
     });
 
-    // Touch Swipe Support for Mobile Sheet Flipping
-    let touchStartX = 0;
-    let touchStartY = 0;
+    let touchStartX = 0, touchStartY = 0;
     document.addEventListener('touchstart', (e) => {
+      if (isLightboxOpen || e.target.closest('#auto-slideshow') || e.target.closest('#design-slideshow')) return;
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
+      if (isLightboxOpen || e.target.closest('#auto-slideshow') || e.target.closest('#design-slideshow')) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
       const dy = e.changedTouches[0].screenY - touchStartY;
       if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 2) {
@@ -1495,6 +2015,8 @@
       }
     }, { passive: true });
 
+    showAutoSlide(0);
+    showDesignSlide(0);
     updateControlsUI();
   </script>
 </body>
