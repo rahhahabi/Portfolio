@@ -114,14 +114,14 @@
       background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
     }
 
-    /* Engineering Lab Pad Grid Paper */
-    .lab-pad-grid {
-      background-color: #F7FAF7;
+    /* Engineering Lab Notebook Green/Slate Computation Grid */
+    .lab-paper-grid {
+      background-color: #F7FAF5;
       background-image:
-        linear-gradient(to right, rgba(22, 101, 52, 0.085) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 101, 52, 0.085) 1px, transparent 1px),
-        linear-gradient(to right, rgba(22, 101, 52, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 101, 52, 0.16) 1px, transparent 1px);
+        linear-gradient(to right, rgba(22, 101, 52, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 101, 52, 0.075) 1px, transparent 1px),
+        linear-gradient(to right, rgba(22, 101, 52, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 101, 52, 0.14) 1px, transparent 1px);
       background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
     }
 
@@ -141,14 +141,17 @@
         linear-gradient(135deg, rgba(255, 250, 235, 0.22) 0%, rgba(168, 132, 76, 0.18) 100%);
     }
 
+    /* Lab Notebook Buckram Cover Texture */
+    .notebook-cover {
+      background-color: #163047;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(145deg, #1E405E 0%, #11263A 62%, #0B1A28 100%);
+    }
+
     /* Sticky Note Paper Texture */
     .sticky-paper {
       background: linear-gradient(155deg, #FEF08A 0%, #FDE047 68%, #FACC15 100%);
-    }
-
-    /* Lab Notebook Cover Texture */
-    .notebook-cover {
-      background: linear-gradient(145deg, #163A59 0%, #0F2942 58%, #091B2C 100%);
     }
 
     /* ======================================================================
@@ -293,14 +296,14 @@
       transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
     }
     .polaroid-stack-wrap:hover .polaroid-card-top {
-      transform: rotate(0.4deg) translateY(-2px);
+      transform: rotate(0.6deg) translateY(-2px);
       box-shadow: 0 18px 34px rgba(15, 41, 66, 0.28);
     }
     .polaroid-stack-wrap:hover .polaroid-card-mid {
       transform: rotate(4.2deg) translate(5px, 3px);
     }
     .polaroid-stack-wrap:hover .polaroid-card-bot {
-      transform: rotate(-2.8deg) translate(-5px, 5px);
+      transform: rotate(-3.2deg) translate(-5px, 5px);
     }
     .polaroid-card-mid,
     .polaroid-card-bot {
@@ -395,7 +398,7 @@
   <div class="wood-grain-overlay fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       REUSABLE SVG DEFINITIONS (BULLDOG EMBLEM, THIRD-ANGLE, PAPERCLIP)
+       REUSABLE SVG DEFINITIONS (BULLDOG EMBLEM, PROJECTION & PAPERCLIP)
   ======================================================================= -->
   <svg class="hidden" aria-hidden="true">
     <defs>
@@ -435,10 +438,10 @@
       </g>
 
       <g id="chrome-paperclip">
-        <path d="M 11 58 L 11 18 C 11 8, 27 8, 27 18 L 27 60 C 27 71, 8 71, 8 60 L 8 24" fill="none" stroke="#475569" stroke-width="4.4" stroke-linecap="round" />
-        <path d="M 11 58 L 11 18 C 11 8, 27 8, 27 18 L 27 60 C 27 71, 8 71, 8 60 L 8 24" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M 15.5 22 L 15.5 54 C 15.5 60, 22.5 60, 22.5 54 L 22.5 20" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" />
-        <path d="M 15.5 22 L 15.5 54 C 15.5 60, 22.5 60, 22.5 54 L 22.5 20" fill="none" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M 11 60 L 11 18 C 11 7, 27 7, 27 18 L 27 62 C 27 73, 8 73, 8 62 L 8 24" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 11 60 L 11 18 C 11 7, 27 7, 27 18 L 27 62 C 27 73, 8 73, 8 62 L 8 24" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 15.5 22 L 15.5 56 C 15.5 62, 22.5 62, 22.5 56 L 22.5 20" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 15.5 22 L 15.5 56 C 15.5 62, 22.5 62, 22.5 56 L 22.5 20" fill="none" stroke="#F8FAFC" stroke-width="1.4" stroke-linecap="round" />
       </g>
     </defs>
   </svg>
@@ -508,40 +511,12 @@
     </svg>
   </div>
 
-  <!-- 3. HIDDEN ROGUE 10mm SOCKET (Tucked secretly underneath the translucent bottom-left drafting triangle!) -->
-  <button type="button" id="rogue-10mm-socket" onclick="recover10mmSocket()" class="hidden lg:flex fixed bottom-[28px] left-[66px] z-[15] group items-center justify-center cursor-pointer outline-none opacity-65 hover:opacity-100 transition-all duration-300 hover:scale-110" title="Wait... is that the missing 10mm socket?" aria-label="Pick up hidden 10mm socket tucked under the drafting triangle">
-    <span class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9px] font-bold tracking-wider border border-[#38BDF8] shadow-lg z-30">
-      FOUND THE 10mm! (CLICK TO RETURN)
-    </span>
-    <svg width="31" height="31" viewBox="0 0 46 46" class="drop-shadow-[0_4px_6px_rgba(8,4,1,0.75)] transition-all">
-      <defs>
-        <radialGradient id="rogue-chrome" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#E2E8F0" />
-          <stop offset="48%" stop-color="#94A3B8" />
-          <stop offset="85%" stop-color="#64748B" />
-          <stop offset="100%" stop-color="#334155" />
-        </radialGradient>
-        <radialGradient id="rogue-bevel" cx="65%" cy="70%" r="70%">
-          <stop offset="0%" stop-color="#CBD5E1" />
-          <stop offset="60%" stop-color="#64748B" />
-          <stop offset="100%" stop-color="#1E293B" />
-        </radialGradient>
-      </defs>
-      <circle cx="23" cy="23" r="15.5" fill="url(#rogue-chrome)" stroke="#1E293B" stroke-width="1.4" />
-      <circle cx="23" cy="23" r="13.2" fill="none" stroke="#1D4ED8" stroke-width="1.4" opacity="0.7" />
-      <circle cx="23" cy="23" r="10.8" fill="url(#rogue-bevel)" stroke="#475569" stroke-width="0.8" />
-      <polygon points="29.1,26.5 23.0,30.0 16.9,26.5 16.9,19.5 23.0,16.0 29.1,19.5" fill="#0F172A" stroke="#020617" stroke-width="1" stroke-linejoin="round" />
-      <rect x="20.6" y="20.6" width="4.8" height="4.8" rx="0.6" fill="#475569" opacity="0.55" />
-      <text x="23" y="13.5" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="5" font-weight="bold">10</text>
-    </svg>
-  </button>
-
-  <!-- 3b. Bottom-Left: 30-60-90 Acrylic Drafting Triangle (Visually overlaps the hidden 10mm socket, pointer-events-none so clicks pass right through!) -->
-  <div class="hidden lg:block fixed bottom-5 left-8 z-[16] pointer-events-none select-none opacity-85 -rotate-[8deg]" aria-hidden="true">
+  <!-- 3. Bottom-Left: 30-60-90 Acrylic Drafting Triangle (Set Square) -->
+  <div class="hidden xl:block fixed bottom-5 left-8 z-[1] pointer-events-none select-none opacity-80 -rotate-[8deg]" aria-hidden="true">
     <svg width="150" height="115" viewBox="0 0 155 120" class="drop-shadow-[0_10px_14px_rgba(10,5,1,0.45)]">
-      <polygon points="10,110 10,12 145,110" fill="rgba(186, 230, 253, 0.28)" stroke="rgba(226, 232, 240, 0.8)" stroke-width="1.8" stroke-linejoin="round" />
-      <polygon points="32,92 32,48 96,92" fill="rgba(62, 39, 24, 0.18)" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1.2" stroke-linejoin="round" />
-      <g stroke="rgba(241, 245, 249, 0.78)" stroke-width="0.9">
+      <polygon points="10,110 10,12 145,110" fill="rgba(186, 230, 253, 0.22)" stroke="rgba(226, 232, 240, 0.78)" stroke-width="1.8" stroke-linejoin="round" />
+      <polygon points="32,92 32,48 96,92" fill="rgba(62, 39, 24, 0.22)" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1.2" stroke-linejoin="round" />
+      <g stroke="rgba(241, 245, 249, 0.75)" stroke-width="0.9">
         <line x1="25" y1="110" x2="25" y2="103" /><line x1="40" y1="110" x2="40" y2="105" />
         <line x1="55" y1="110" x2="55" y2="103" /><line x1="70" y1="110" x2="70" y2="105" />
         <line x1="85" y1="110" x2="85" y2="103" /><line x1="100" y1="110" x2="100" y2="105" />
@@ -612,60 +587,66 @@
       <rect x="11" y="10" width="274" height="40" rx="4" fill="#1E3A8A" fill-opacity="0.58" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="0.9" />
       <rect x="11" y="51.5" width="274" height="12.5" rx="2" fill="#172554" fill-opacity="0.52" />
       <text x="15" y="17.5" fill="#BFDBFE" font-family="monospace" font-size="5.5" font-weight="bold" opacity="0.9">METRIC 3/8&quot; DR // 6-PT</text>
-        <circle cx="34" cy="34" r="13.7" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="35.2" cy="35.5" r="11.5" fill="#000000" fill-opacity="0.38" />
-        <circle cx="34" cy="34" r="11.5" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="34" cy="34" r="8.3" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="38.7,36.7 34.0,39.4 29.3,36.7 29.3,31.3 34.0,28.6 38.7,31.3" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="31.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="34" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">8</text>
-        <circle cx="68" cy="34" r="14.4" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="69.2" cy="35.5" r="12.2" fill="#000000" fill-opacity="0.38" />
-        <circle cx="68" cy="34" r="12.2" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="68" cy="34" r="8.8" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="73.0,36.9 68.0,39.8 63.0,36.9 63.0,31.1 68.0,28.2 73.0,31.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="65.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="68" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">9</text>
-        <circle cx="103" cy="34" r="15.2" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <!-- EMPTY 10mm SLOT (FILLS WHEN ROGUE 10mm IS FOUND) -->
-        <rect x="98.5" y="29.5" width="9" height="9" rx="1.5" fill="#1D4ED8" stroke="#172554" stroke-width="1.1" />
-        <rect x="100.7" y="31.7" width="4.6" height="4.6" rx="0.6" fill="#3B82F6" opacity="0.85" />
-        <g id="tray-socket-10" style="opacity:0; transform:scale(0.35); transform-origin:103px 34px; transition: opacity 320ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);">
-          <circle cx="104.2" cy="35.5" r="13.0" fill="#000000" fill-opacity="0.38" />
-          <circle cx="103" cy="34" r="13.0" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-          <circle cx="103" cy="34" r="9.4" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-          <polygon points="108.4,37.1 103.0,40.2 97.6,37.1 97.6,30.9 103.0,27.8 108.4,30.9" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-          <rect x="100.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        </g>
-        <text x="103" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">10</text>
-        <circle cx="139" cy="34" r="16.0" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="140.2" cy="35.5" r="13.8" fill="#000000" fill-opacity="0.38" />
-        <circle cx="139" cy="34" r="13.8" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="139" cy="34" r="9.9" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="144.7,37.3 139.0,40.6 133.3,37.3 133.3,30.7 139.0,27.4 144.7,30.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="136.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="139" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">11</text>
-        <circle cx="177" cy="34" r="16.9" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="178.2" cy="35.5" r="14.7" fill="#000000" fill-opacity="0.38" />
-        <circle cx="177" cy="34" r="14.7" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="177" cy="34" r="10.6" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="183.1,37.5 177.0,41.1 170.9,37.5 170.9,30.4 177.0,26.9 183.1,30.4" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="174.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="177" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">12</text>
-        <circle cx="217" cy="34" r="17.8" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="218.2" cy="35.5" r="15.6" fill="#000000" fill-opacity="0.38" />
-        <circle cx="217" cy="34" r="15.6" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="217" cy="34" r="11.2" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="223.6,37.8 217.0,41.6 210.4,37.8 210.4,30.2 217.0,26.4 223.6,30.2" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="214.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="217" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">13</text>
-        <circle cx="259" cy="34" r="18.8" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
-        <circle cx="260.2" cy="35.5" r="16.6" fill="#000000" fill-opacity="0.38" />
-        <circle cx="259" cy="34" r="16.6" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
-        <circle cx="259" cy="34" r="12.0" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
-        <polygon points="266.1,38.1 259.0,42.2 251.9,38.1 251.9,29.9 259.0,25.8 266.1,29.9" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
-        <rect x="256.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
-        <text x="259" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">14</text>
+      <!-- 8mm -->
+      <circle cx="34" cy="34" r="13.7" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="35.2" cy="35.5" r="11.5" fill="#000000" fill-opacity="0.38" />
+      <circle cx="34" cy="34" r="11.5" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="34" cy="34" r="8.3" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="38.7,36.7 34.0,39.4 29.3,36.7 29.3,31.3 34.0,28.6 38.7,31.3" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="31.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="34" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">8</text>
+      <!-- 9mm -->
+      <circle cx="68" cy="34" r="14.4" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="69.2" cy="35.5" r="12.2" fill="#000000" fill-opacity="0.38" />
+      <circle cx="68" cy="34" r="12.2" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="68" cy="34" r="8.8" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="73.0,36.9 68.0,39.8 63.0,36.9 63.0,31.1 68.0,28.2 73.0,31.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="65.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="68" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">9</text>
+      <!-- 10mm EMPTY SLOT -->
+      <circle cx="103" cy="34" r="15.2" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <rect x="98.5" y="29.5" width="9" height="9" rx="1.5" fill="#1D4ED8" stroke="#172554" stroke-width="1.1" />
+      <rect x="100.7" y="31.7" width="4.6" height="4.6" rx="0.6" fill="#3B82F6" opacity="0.85" />
+      <g id="tray-socket-10" style="opacity:0; transform:scale(0.35); transform-origin:103px 34px; transition: opacity 320ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);">
+        <circle cx="104.2" cy="35.5" r="13.0" fill="#000000" fill-opacity="0.38" />
+        <circle cx="103" cy="34" r="13.0" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+        <circle cx="103" cy="34" r="9.4" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+        <polygon points="108.4,37.1 103.0,40.2 97.6,37.1 97.6,30.9 103.0,27.8 108.4,30.9" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+        <rect x="100.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      </g>
+      <text x="103" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">10</text>
+      <!-- 11mm -->
+      <circle cx="139" cy="34" r="16.0" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="140.2" cy="35.5" r="13.8" fill="#000000" fill-opacity="0.38" />
+      <circle cx="139" cy="34" r="13.8" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="139" cy="34" r="9.9" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="144.7,37.3 139.0,40.6 133.3,37.3 133.3,30.7 139.0,27.4 144.7,30.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="136.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="139" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">11</text>
+      <!-- 12mm -->
+      <circle cx="177" cy="34" r="16.9" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="178.2" cy="35.5" r="14.7" fill="#000000" fill-opacity="0.38" />
+      <circle cx="177" cy="34" r="14.7" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="177" cy="34" r="10.6" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="183.1,37.5 177.0,41.1 170.9,37.5 170.9,30.4 177.0,26.9 183.1,30.4" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="174.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="177" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">12</text>
+      <!-- 13mm -->
+      <circle cx="217" cy="34" r="17.8" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="218.2" cy="35.5" r="15.6" fill="#000000" fill-opacity="0.38" />
+      <circle cx="217" cy="34" r="15.6" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="217" cy="34" r="11.2" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="223.6,37.8 217.0,41.6 210.4,37.8 210.4,30.2 217.0,26.4 223.6,30.2" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="214.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="217" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">13</text>
+      <!-- 14mm -->
+      <circle cx="259" cy="34" r="18.8" fill="#172554" fill-opacity="0.6" stroke="#1E3A8A" stroke-width="0.8" />
+      <circle cx="260.2" cy="35.5" r="16.6" fill="#000000" fill-opacity="0.38" />
+      <circle cx="259" cy="34" r="16.6" fill="url(#socket-chrome)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="259" cy="34" r="12.0" fill="url(#socket-bevel)" stroke="#64748B" stroke-width="0.7" />
+      <polygon points="266.1,38.1 259.0,42.2 251.9,38.1 251.9,29.9 259.0,25.8 266.1,29.9" fill="#1E293B" stroke="#0F172A" stroke-width="0.9" stroke-linejoin="round" />
+      <rect x="256.8" y="31.8" width="4.4" height="4.4" rx="0.6" fill="#475569" opacity="0.6" />
+      <text x="259" y="61" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8" font-weight="bold">14</text>
     </svg>
   </div>
 
@@ -677,22 +658,22 @@
   <!-- ======================================================================
        MAIN TOP-DOWN INTERACTIVE WOODEN DESK WORKSPACE
   ======================================================================= -->
-  <main id="desk-surface" class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-6 lg:py-8 flex items-center justify-center">
+  <main id="desk-surface" class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-5 lg:py-6 flex items-center justify-center">
     <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-6 items-center">
 
       <!-- ================================================================
-           LEFT DESK ZONE: POLAROID (TOP) + CONTACT BUSINESS CARD (BOTTOM)
+           LEFT DESK ZONE: POLAROID + KETTERING LAB NOTEBOOK + BUSINESS CARD
       ================================================================= -->
-      <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-6 order-2 lg:order-1">
+      <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col flex-wrap items-center justify-center gap-4 sm:gap-5 lg:gap-4 order-2 lg:order-1">
 
         <!-- POLAROID HEADSHOT -->
-        <button type="button" onclick="openDeskItem('polaroid')" style="--rest-rot: -4.5deg;" class="desk-item group text-left w-[195px] sm:w-[205px]" aria-label="Pick up Polaroid headshot of Ravi Carden">
+        <button type="button" onclick="openDeskItem('polaroid')" style="--rest-rot: -4deg;" class="desk-item group text-left w-[176px] sm:w-[184px]" aria-label="Pick up Polaroid headshot of Ravi Carden">
           <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
             PICK UP POLAROID ↗
           </span>
 
-          <div class="desk-item-surface bg-[#FAF8F4] p-2.5 pb-3.5 border border-[#D8D3C8] rounded-[2px]">
-            <div class="relative w-full aspect-[1/1.05] bg-[#1E293B] overflow-hidden border border-black/15">
+          <div class="desk-item-surface bg-[#FAF8F4] p-2 pb-3 border border-[#D8D3C8] rounded-[2px]">
+            <div class="relative w-full aspect-[1/1.02] bg-[#1E293B] overflow-hidden border border-black/15">
               <img
                 src="headshot.jpg"
                 alt="Ravi Carden headshot"
@@ -700,51 +681,96 @@
                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
               <div class="hidden w-full h-full bg-gradient-to-br from-[#1B3A57] via-[#0F2942] to-[#081726] flex flex-col items-center justify-center text-center p-2.5">
-                <svg viewBox="0 0 80 80" class="w-14 h-14 mb-1 opacity-90">
+                <svg viewBox="0 0 80 80" class="w-12 h-12 mb-1 opacity-90">
                   <circle cx="40" cy="40" r="36" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 2" />
                   <circle cx="40" cy="30" r="13" fill="#E0F2FE" fill-opacity="0.2" stroke="#E0F2FE" stroke-width="1.5" />
                   <path d="M 18 66 C 18 50, 62 50, 62 66" fill="#E0F2FE" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="1.5" />
                 </svg>
-                <div class="font-mono-tech text-[8.5px] text-[#38BDF8] font-bold tracking-wider">RAVI CARDEN</div>
-                <div class="font-mono-tech text-[7.5px] text-slate-300 mt-0.5">ADD headshot.jpg</div>
+                <div class="font-mono-tech text-[8px] text-[#38BDF8] font-bold tracking-wider">RAVI CARDEN</div>
+                <div class="font-mono-tech text-[7px] text-slate-300 mt-0.5">ADD headshot.jpg</div>
               </div>
               <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 pointer-events-none"></div>
             </div>
 
-            <div class="mt-2 flex items-end justify-between px-0.5">
+            <div class="mt-1.5 flex items-end justify-between px-0.5">
               <div>
-                <div class="font-hand text-2xl font-bold text-[#1E293B] leading-none">Ravi Carden</div>
-                <div class="font-mono-tech text-[7.5px] text-slate-500 mt-0.5">KETTERING ME • '29</div>
+                <div class="font-hand text-xl font-bold text-[#1E293B] leading-none">Ravi Carden</div>
+                <div class="font-mono-tech text-[7px] text-slate-500 mt-0.5">KETTERING ME • '29</div>
               </div>
-              <span class="font-mono-tech text-[7.5px] text-[#0284C7] font-bold">FLIP ↻</span>
+              <span class="font-mono-tech text-[7px] text-[#0284C7] font-bold">FLIP ↻</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- KETTERING ENGINEERING LAB NOTEBOOK (EDUCATION & SKILLS MATRIX) -->
+        <button type="button" onclick="openDeskItem('notebook')" style="--rest-rot: 2.2deg;" class="desk-item group text-left w-[236px] sm:w-[244px]" aria-label="Open Kettering Engineering Lab Notebook for Education and Skills">
+          <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
+            OPEN LAB NOTEBOOK ↗
+          </span>
+
+          <div class="relative pl-2">
+            <!-- Metallic Spiral Rings on Left Spine -->
+            <div class="absolute left-0 top-2.5 bottom-2.5 w-3.5 flex flex-col justify-between z-20 pointer-events-none" aria-hidden="true">
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+              <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700/70 shadow-sm"></div>
+            </div>
+
+            <!-- Cream Page Edges Peeking Right -->
+            <div class="absolute top-1 bottom-1 right-0 translate-x-1 w-2 bg-[#EFECE4] border-y border-r border-[#94A3B8] rounded-r-[2px] pointer-events-none"></div>
+
+            <!-- Navy Hardcover Lab Book -->
+            <div class="desk-item-surface relative notebook-cover border-2 border-[#081624] rounded-r-md rounded-l-[2px] pl-4 pr-3 py-2.5 text-white overflow-hidden">
+              <div class="absolute top-0 right-0 bottom-0 w-1.5 bg-[#0284C7]/75"></div>
+
+              <div class="flex items-start justify-between gap-2 pb-1.5 mb-2 border-b border-[#38BDF8]/30">
+                <div>
+                  <div class="font-mono-tech text-[7.5px] text-[#38BDF8] font-bold tracking-widest">KETTERING UNIV.</div>
+                  <div class="font-display text-[15px] font-bold tracking-tight leading-tight mt-0.5">ME LAB NOTEBOOK</div>
+                </div>
+                <svg viewBox="0 0 64 64" class="w-7 h-7 shrink-0 bg-white/95 rounded-full p-0.5" aria-hidden="true">
+                  <use href="#kettering-bulldog-emblem" />
+                </svg>
+              </div>
+
+              <div class="bg-[#F7FAF5] text-[#0F2942] border border-[#0F2942]/40 px-2.5 py-1.5">
+                <div class="font-mono-tech text-[8px] font-bold text-[#0284C7]">EDU // COURSEWORK &amp; SKILLS</div>
+                <div class="font-mono-tech text-[7.5px] text-slate-600 mt-0.5 flex items-center justify-between">
+                  <span>B.S. ME • B-SECTION</span>
+                  <span class="font-bold text-[#0F2942]">OPEN ▶</span>
+                </div>
+              </div>
             </div>
           </div>
         </button>
 
         <!-- CONTACT BUSINESS CARD -->
-        <button type="button" onclick="openDeskItem('card')" style="--rest-rot: 2.5deg;" class="desk-item group text-left w-[250px] sm:w-[260px]" aria-label="Pick up Ravi Carden's Contact Card">
+        <button type="button" onclick="openDeskItem('card')" style="--rest-rot: -1.6deg;" class="desk-item group text-left w-[236px] sm:w-[244px]" aria-label="Pick up Ravi Carden's Contact Card">
           <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
             INSPECT CONTACT CARD ↗
           </span>
 
-          <div class="desk-item-surface bg-[#FCFAF5] border-2 border-[#0F2942] p-3 relative overflow-hidden">
+          <div class="desk-item-surface bg-[#FCFAF5] border-2 border-[#0F2942] p-2.5 px-3 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-10 h-1 bg-[#0284C7]"></div>
             <div class="absolute bottom-0 left-0 w-10 h-1 bg-[#0F2942]"></div>
 
-            <div class="flex items-start justify-between gap-2 pb-2 mb-2 border-b border-[#0F2942]/20">
+            <div class="flex items-start justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#0F2942]/20">
               <div>
-                <div class="font-display text-base font-bold text-[#0F2942] leading-tight">RAVI CARDEN</div>
-                <div class="font-mono-tech text-[8px] text-[#0284C7] font-bold">B.S. MECHANICAL ENGINEERING</div>
+                <div class="font-display text-sm font-bold text-[#0F2942] leading-tight">RAVI CARDEN</div>
+                <div class="font-mono-tech text-[7.5px] text-[#0284C7] font-bold">B.S. MECHANICAL ENGINEERING</div>
               </div>
-              <svg viewBox="0 0 64 64" class="w-8 h-8 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-7 h-7 shrink-0" aria-hidden="true">
                 <use href="#kettering-bulldog-emblem" />
               </svg>
             </div>
 
-            <div class="font-mono-tech text-[8.5px] space-y-0.5 text-slate-700">
+            <div class="font-mono-tech text-[8px] space-y-0.5 text-slate-700">
               <div class="font-bold text-[#0F2942]">ravicarden@gmail.com</div>
               <div class="text-[#0284C7] font-semibold">248.571.2155 • Royal Oak, MI</div>
-              <div class="pt-1 text-[7.5px] flex items-center justify-between">
+              <div class="pt-0.5 text-[7px] flex items-center justify-between">
                 <span class="text-slate-500">CO-OP: JAN–MAR • JUN–SEP</span>
                 <span class="text-[#0F2942] font-bold">RESUME ↗</span>
               </div>
@@ -756,186 +782,163 @@
 
       <!-- ================================================================
            CENTER DESK ZONE: WIDE 11 x 8.5 LANDSCAPE BLUEPRINT PACKET
+           + SNEAKY ROGUE 10mm SOCKET PEEKING OUT FROM UNDER THE BOTTOM-LEFT CORNER!
       ================================================================= -->
       <div class="lg:col-span-5 flex items-center justify-center order-1 lg:order-2">
-        <button type="button" onclick="openDeskItem('blueprint')" style="--rest-rot: -0.7deg;" class="desk-item group text-left w-full max-w-[545px] aspect-[11/8.5]" aria-label="Pick up Engineering Blueprint Packet">
-          <span class="desk-tag absolute -top-10 left-1/2 whitespace-nowrap px-3 py-1 bg-[#0F2942] text-white font-mono-tech text-[10px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
-            PICK UP ENGINEERING BLUEPRINTS
-          </span>
+        <div class="relative w-full max-w-[545px]">
 
-          <div class="relative w-full h-full">
-            <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-[#C5D5E6] border-2 border-[#0F2942] pointer-events-none"></div>
-            <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#DCE7F3] border-2 border-[#0F2942] pointer-events-none"></div>
+          <!-- SNEAKY ROGUE 10mm SOCKET (Half-hidden under the bottom-left edge of the blueprints!) -->
+          <button type="button" id="rogue-10mm-socket" onclick="recover10mmSocket()" class="group absolute -bottom-4 left-7 sm:left-9 z-[5] flex items-center justify-center cursor-pointer outline-none opacity-82 brightness-90 hover:opacity-100 hover:brightness-110 hover:scale-110 hover:translate-y-1.5 hover:z-[30] transition-all duration-300" title="Wait... is that a 10mm socket under the blueprints?" aria-label="Pick up hidden 10mm socket from under the blueprints">
+            <span class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 bg-[#0F2942] text-white font-mono-tech text-[8.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
+              FOUND THE 10mm! (CLICK TO RETURN)
+            </span>
+            <svg width="34" height="34" viewBox="0 0 46 46" class="drop-shadow-[0_4px_6px_rgba(8,4,1,0.75)] group-hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.85)] transition-all">
+              <defs>
+                <radialGradient id="rogue-chrome" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#E2E8F0" />
+                  <stop offset="48%" stop-color="#94A3B8" />
+                  <stop offset="85%" stop-color="#64748B" />
+                  <stop offset="100%" stop-color="#334155" />
+                </radialGradient>
+                <radialGradient id="rogue-bevel" cx="65%" cy="70%" r="70%">
+                  <stop offset="0%" stop-color="#CBD5E1" />
+                  <stop offset="60%" stop-color="#64748B" />
+                  <stop offset="100%" stop-color="#1E293B" />
+                </radialGradient>
+              </defs>
+              <circle cx="23" cy="23" r="15.5" fill="url(#rogue-chrome)" stroke="#1E293B" stroke-width="1.4" />
+              <circle cx="23" cy="23" r="13.2" fill="none" stroke="#2563EB" stroke-width="1.4" opacity="0.72" />
+              <circle cx="23" cy="23" r="10.8" fill="url(#rogue-bevel)" stroke="#475569" stroke-width="0.8" />
+              <polygon points="29.1,26.5 23.0,30.0 16.9,26.5 16.9,19.5 23.0,16.0 29.1,19.5" fill="#0F172A" stroke="#020617" stroke-width="1" stroke-linejoin="round" />
+              <rect x="20.6" y="20.6" width="4.8" height="4.8" rx="0.6" fill="#475569" opacity="0.55" />
+              <text x="23" y="13.5" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="5" font-weight="bold">10</text>
+            </svg>
+          </button>
 
-            <div class="desk-item-surface relative w-full h-full blueprint-grid border-2 border-[#0F2942] flex flex-col justify-between overflow-hidden">
-              <div class="shrink-0 grid grid-cols-6 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[7.5px] text-center text-slate-600 select-none">
-                <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
-                <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
-                <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
-                <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
-                <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
-                <div class="py-0.5">ZONE 1</div>
-              </div>
+          <!-- BLUEPRINT PACKET -->
+          <button type="button" onclick="openDeskItem('blueprint')" style="--rest-rot: -0.7deg;" class="desk-item relative z-10 group text-left w-full aspect-[11/8.5]" aria-label="Pick up Engineering Blueprint Packet">
+            <span class="desk-tag absolute -top-10 left-1/2 whitespace-nowrap px-3 py-1 bg-[#0F2942] text-white font-mono-tech text-[10px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
+              PICK UP ENGINEERING BLUEPRINTS (4 SHEETS) ↗
+            </span>
 
-              <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-7 sm:pl-8 pr-4 py-3 sm:py-3.5">
-                <div class="flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-6 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/70">
-                  <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
-                  <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
-                  <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
+            <div class="relative w-full h-full">
+              <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-[#C5D5E6] border-2 border-[#0F2942] pointer-events-none"></div>
+              <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#DCE7F3] border-2 border-[#0F2942] pointer-events-none"></div>
+
+              <div class="desk-item-surface relative w-full h-full blueprint-grid border-2 border-[#0F2942] flex flex-col justify-between overflow-hidden">
+                <div class="shrink-0 grid grid-cols-6 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[7.5px] text-center text-slate-600 select-none">
+                  <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
+                  <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
+                  <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+                  <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+                  <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+                  <div class="py-0.5">ZONE 1</div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[8px]">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-A-</span>
-                    <span class="text-slate-600 font-semibold">ANSI A LANDSCAPE // 11×8.5</span>
-                  </div>
-                  <span class="text-[#0284C7] font-bold">CLICK TO OPEN PACKET</span>
-                </div>
-
-                <div class="grid grid-cols-12 gap-3 items-center my-auto py-1">
-                  <div class="col-span-7">
-                    <div class="font-mono-tech text-[8px] text-[#0284C7] font-bold mb-1">
-                      // KETTERING UNIVERSITY • SOPHOMORE
-                    </div>
-                    <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F2942] leading-none mb-1.5">
-                      RAVI CARDEN
-                    </h1>
-                    <p class="font-display text-xs sm:text-sm font-bold text-[#0F2942] leading-snug mb-2.5">
-                      <span class="text-[#0284C7]">Mechanical Engineering</span>, Robotics &amp; CAD Fabrication.
-                    </p>
-                    <div class="flex flex-wrap gap-1 font-mono-tech text-[7.5px]">
-                      <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">01 COVER</span>
-                      <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">02 PROJECT RC1</span>
-                      <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">03 AUTOMOTIVE</span>
-                      <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">04 CO-OP</span>
-                    </div>
+                <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-7 sm:pl-8 pr-4 py-3 sm:py-3.5">
+                  <div class="flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-6 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/70">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
                   </div>
 
-                  <div class="col-span-5 border border-[#0F2942] bg-white/95 p-2">
-                    <div class="font-mono-tech text-[7px] font-bold text-[#0284C7] pb-1 mb-1 border-b border-[#0F2942]/30 flex justify-between">
-                      <span>6-AXIS CELL</span>
-                      <span>1:1</span>
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[8px]">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-A-</span>
+                      <span class="text-slate-600 font-semibold">ANSI A LANDSCAPE // 11×8.5</span>
                     </div>
-                    <svg viewBox="0 0 210 125" class="w-full h-24 sm:h-28">
-                      <polygon points="12,108 46,86 168,86 198,108" fill="#E0F2FE" fill-opacity="0.55" stroke="#0284C7" stroke-width="1" stroke-dasharray="3 2" />
-                      <path d="M 30 98 A 76 76 0 0 1 178 48" fill="none" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="4 2" />
-                      <rect x="64" y="86" width="32" height="14" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
-                      <line x1="80" y1="86" x2="68" y2="38" stroke="#0F2942" stroke-width="5.5" stroke-linecap="round" />
-                      <line x1="68" y1="38" x2="138" y2="32" stroke="#0F2942" stroke-width="4.5" stroke-linecap="round" />
-                      <circle cx="68" cy="38" r="4" fill="#EA580C" />
-                      <circle cx="138" cy="32" r="3.5" fill="#0284C7" />
-                      <polygon points="138,32 156,24 156,40" fill="#E0F2FE" stroke="#0F2942" stroke-width="1.2" />
-                    </svg>
+                    <span class="text-[#0284C7] font-bold">CLICK TO OPEN PACKET</span>
                   </div>
-                </div>
 
-                <div class="border-2 border-[#0F2942] bg-white grid grid-cols-12 font-mono-tech text-[8px]">
-                  <div class="col-span-5 px-2 py-1.5 border-r border-[#0F2942] flex items-center justify-between gap-1">
-                    <div>
-                      <div class="text-[6.5px] text-slate-500">DRAWN BY</div>
-                      <div class="font-bold text-[#0F2942]">RAVI CARDEN</div>
+                  <div class="grid grid-cols-12 gap-3 items-center my-auto py-1">
+                    <div class="col-span-7">
+                      <div class="font-mono-tech text-[8px] text-[#0284C7] font-bold mb-1">
+                        // KETTERING UNIVERSITY • SOPHOMORE
+                      </div>
+                      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F2942] leading-none mb-1.5">
+                        RAVI CARDEN
+                      </h1>
+                      <p class="font-display text-xs sm:text-sm font-bold text-[#0F2942] leading-snug mb-2.5">
+                        <span class="text-[#0284C7]">Mechanical Engineering</span>, Robotics &amp; CAD Fabrication.
+                      </p>
+                      <div class="flex flex-wrap gap-1 font-mono-tech text-[7.5px]">
+                        <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">01 COVER</span>
+                        <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">02 RC1</span>
+                        <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">03 AUTO</span>
+                        <span class="px-1.5 py-0.5 border border-[#0F2942]/70 bg-white font-bold">04 CO-OP</span>
+                      </div>
                     </div>
-                    <svg viewBox="0 0 110 44" class="w-9 h-4 shrink-0"><use href="#third-angle-projection" /></svg>
+
+                    <div class="col-span-5 border border-[#0F2942] bg-white/95 p-2">
+                      <div class="font-mono-tech text-[7px] font-bold text-[#0284C7] pb-1 mb-1 border-b border-[#0F2942]/30 flex justify-between">
+                        <span>6-AXIS CELL</span>
+                        <span>1:1</span>
+                      </div>
+                      <svg viewBox="0 0 210 125" class="w-full h-24 sm:h-28">
+                        <polygon points="12,108 46,86 168,86 198,108" fill="#E0F2FE" fill-opacity="0.55" stroke="#0284C7" stroke-width="1" stroke-dasharray="3 2" />
+                        <path d="M 30 98 A 76 76 0 0 1 178 48" fill="none" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="4 2" />
+                        <rect x="64" y="86" width="32" height="14" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5" />
+                        <line x1="80" y1="86" x2="68" y2="38" stroke="#0F2942" stroke-width="5.5" stroke-linecap="round" />
+                        <line x1="68" y1="38" x2="138" y2="32" stroke="#0F2942" stroke-width="4.5" stroke-linecap="round" />
+                        <circle cx="68" cy="38" r="4" fill="#EA580C" />
+                        <circle cx="138" cy="32" r="3.5" fill="#0284C7" />
+                        <polygon points="138,32 156,24 156,40" fill="#E0F2FE" stroke="#0F2942" stroke-width="1.2" />
+                      </svg>
+                    </div>
                   </div>
-                  <div class="col-span-4 px-2 py-1.5 border-r border-[#0F2942]">
-                    <div class="text-[6.5px] text-slate-500">DWG NO.</div>
-                    <div class="font-bold text-[#0F2942]">RC-ME-2026</div>
-                  </div>
-                  <div class="col-span-3 px-2 py-1.5 bg-[#E6EEF6] flex flex-col justify-center">
-                    <div class="text-[6.5px] text-slate-500">PACK</div>
-                    <div class="font-bold text-[#0284C7]">04 SHEETS</div>
+
+                  <div class="border-2 border-[#0F2942] bg-white grid grid-cols-12 font-mono-tech text-[8px]">
+                    <div class="col-span-5 px-2 py-1.5 border-r border-[#0F2942] flex items-center justify-between gap-1">
+                      <div>
+                        <div class="text-[6.5px] text-slate-500">DRAWN BY</div>
+                        <div class="font-bold text-[#0F2942]">RAVI CARDEN</div>
+                      </div>
+                      <svg viewBox="0 0 110 44" class="w-9 h-4 shrink-0"><use href="#third-angle-projection" /></svg>
+                    </div>
+                    <div class="col-span-4 px-2 py-1.5 border-r border-[#0F2942]">
+                      <div class="text-[6.5px] text-slate-500">DWG NO.</div>
+                      <div class="font-bold text-[#0F2942]">RC-ME-2026</div>
+                    </div>
+                    <div class="col-span-3 px-2 py-1.5 bg-[#E6EEF6] flex flex-col justify-center">
+                      <div class="text-[6.5px] text-slate-500">PACK</div>
+                      <div class="font-bold text-[#0284C7]">04 SHEETS</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </button>
+          </button>
+        </div>
       </div>
 
       <!-- ================================================================
-           RIGHT DESK ZONE: LAB NOTEBOOK + STICKY NOTE (TOP) + DESIGN FOLDER
+           RIGHT DESK ZONE: SQUARE STICKY NOTE (TOP) + BIGGER DESIGN FOLDER
       ================================================================= -->
       <div class="lg:col-span-4 flex flex-col items-center lg:items-end justify-center gap-5 order-3">
 
-        <!-- TOP ROW: KETTERING ENGINEERING LAB NOTEBOOK + STICKY NOTE -->
-        <div class="w-full flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-end gap-4">
+        <!-- TRUE 3x3 SQUARE POST-IT STICKY NOTE (TOP RIGHT) -->
+        <button type="button" id="desk-sticky-note" onclick="openDeskItem('sticky')" style="--rest-rot: 3.5deg;" class="desk-item group text-left w-[205px] h-[205px] sm:w-[216px] sm:h-[216px] lg:mr-2" aria-label="Pick up sticky note to-do list">
+          <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
+            INSPECT TO-DO NOTE ↗
+          </span>
 
-          <!-- NEW DESK ITEM: KETTERING ENGINEERING LAB NOTEBOOK (EDUCATION & SKILLS) -->
-          <button type="button" onclick="openDeskItem('notebook')" style="--rest-rot: -3.2deg;" class="desk-item group text-left w-[166px] h-[204px] xl:w-[178px] xl:h-[214px] shrink-0" aria-label="Open Kettering Engineering Lab Notebook for Education and Skills">
-            <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
-              OPEN EDU &amp; SKILLS PAD ↗
-            </span>
-
-            <div class="relative w-full h-full pl-2">
-              <!-- Spiral Wire Binding Loops on Left Edge -->
-              <div class="absolute left-0 top-3 bottom-3 w-3.5 z-20 flex flex-col justify-between pointer-events-none" aria-hidden="true">
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
-                <div class="h-1.5 w-3.5 rounded-full bg-gradient-to-r from-slate-500 via-slate-100 to-slate-400 border border-slate-700"></div>
+          <div class="desk-item-surface sticky-paper w-full h-full p-3.5 pt-3 border border-[#CA8A04]/45 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 inset-x-0 h-4 bg-[#EAB308]/25 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between border-b border-[#854D0E]/30 pb-1 mb-2">
+                <span class="font-hand text-2xl font-bold text-[#422006] leading-none">TO-DO:</span>
+                <span class="font-mono-tech text-[7.5px] font-bold text-[#854D0E]">URGENT</span>
               </div>
-
-              <!-- Notebook Hard Cover -->
-              <div class="desk-item-surface relative w-full h-full notebook-cover border-2 border-[#081523] rounded-r-md p-3 pl-4 flex flex-col justify-between overflow-hidden">
-                <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px); background-size: 14px 14px;"></div>
-
-                <div class="relative z-10 flex items-center justify-between gap-1">
-                  <span class="font-mono-tech text-[7px] text-[#38BDF8] font-bold tracking-widest">LAB PAD #04</span>
-                  <svg viewBox="0 0 64 64" class="w-7 h-7 shrink-0" aria-hidden="true">
-                    <use href="#kettering-bulldog-emblem" />
-                  </svg>
-                </div>
-
-                <!-- White Technical Cover Label -->
-                <div class="relative z-10 bg-[#F8FAFC] border border-[#38BDF8]/70 p-2 text-center shadow-sm">
-                  <div class="font-mono-tech text-[7px] text-[#0284C7] font-bold tracking-wider">KETTERING UNIV.</div>
-                  <div class="font-display text-sm font-bold text-[#0F2942] leading-tight mt-0.5">
-                    EDU &amp; SKILLS
-                  </div>
-                  <div class="h-px bg-[#0F2942]/20 my-1"></div>
-                  <div class="font-mono-tech text-[6.5px] text-slate-600 leading-tight">
-                    COURSEWORK • CAD<br />ROBOTICS • SHOP
-                  </div>
-                </div>
-
-                <div class="relative z-10 flex items-center justify-between font-mono-tech text-[7px] text-slate-300">
-                  <span>ME • B-SEC</span>
-                  <span class="text-[#38BDF8] font-bold">OPEN ▶</span>
-                </div>
-              </div>
+              <ul id="desk-sticky-preview" class="font-hand text-[16px] leading-[1.25] text-[#422006] space-y-1.5 font-semibold">
+                <!-- Populated dynamically from todoItems -->
+              </ul>
             </div>
-          </button>
-
-          <!-- TRUE SQUARE POST-IT STICKY NOTE -->
-          <button type="button" id="desk-sticky-note" onclick="openDeskItem('sticky')" style="--rest-rot: 3.5deg;" class="desk-item group text-left w-[184px] h-[184px] xl:w-[200px] xl:h-[200px] shrink-0" aria-label="Pick up sticky note to-do list">
-            <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
-              INSPECT TO-DO NOTE ↗
-            </span>
-
-            <div class="desk-item-surface sticky-paper w-full h-full p-3 pt-2.5 border border-[#CA8A04]/45 relative overflow-hidden flex flex-col justify-between">
-              <div class="absolute top-0 inset-x-0 h-3.5 bg-[#EAB308]/25 pointer-events-none"></div>
-              <div class="relative z-10">
-                <div class="flex items-center justify-between border-b border-[#854D0E]/30 pb-1 mb-1.5">
-                  <span class="font-hand text-xl font-bold text-[#422006] leading-none">TO-DO:</span>
-                  <span class="font-mono-tech text-[7px] font-bold text-[#854D0E]">URGENT</span>
-                </div>
-                <ul id="desk-sticky-preview" class="font-hand text-[14.5px] xl:text-[15.5px] leading-[1.2] text-[#422006] space-y-1 font-semibold">
-                  <!-- Populated dynamically from todoItems -->
-                </ul>
-              </div>
-              <div class="relative z-10 pt-1 border-t border-dashed border-[#854D0E]/25 flex items-center justify-between font-mono-tech text-[7.5px] text-[#713F12]">
-                <span>— RAVI C.</span>
-                <span id="desk-sticky-count" class="font-bold">1 / 5</span>
-              </div>
+            <div class="relative z-10 pt-1.5 border-t border-dashed border-[#854D0E]/25 flex items-center justify-between font-mono-tech text-[8px] text-[#713F12]">
+              <span>— RAVI C.</span>
+              <span id="desk-sticky-count" class="font-bold">1 / 5</span>
             </div>
-          </button>
-
-        </div>
+          </div>
+        </button>
 
         <!-- BIGGER TAN MANILA PAPER FOLDER (GRAPHIC DESIGN PORTFOLIO) -->
         <button type="button" onclick="openDeskItem('folder')" style="--rest-rot: -2deg;" class="desk-item group text-left w-full max-w-[345px] sm:w-[345px]" aria-label="Pick up and open Tan Graphic Design Portfolio Folder">
@@ -952,7 +955,7 @@
             <div class="absolute top-4 left-3.5 right-3 h-3.5 bg-[#FAF6EE] border border-[#B8A88A] -rotate-1 pointer-events-none"></div>
             <div class="absolute top-4.5 left-5 right-2.5 h-3.5 bg-[#F3E5F5] border border-[#B08DB8] rotate-1 pointer-events-none"></div>
 
-            <div class="desk-item-surface relative manila-cardstock border-2 border-[#8D6E3B] rounded-b-sm rounded-tr-sm p-5 min-h-[275px] flex flex-col justify-between">
+            <div class="desk-item-surface relative manila-cardstock border-2 border-[#8D6E3B] rounded-b-sm rounded-tr-sm p-5 min-h-[282px] flex flex-col justify-between">
               <div class="space-y-1">
                 <div class="h-px bg-[#8D6E3B]/35"></div>
                 <div class="h-px bg-[#8D6E3B]/20"></div>
@@ -982,10 +985,10 @@
 
 
   <!-- ======================================================================
-       MODAL 1: PICKED-UP ENGINEERING BLUEPRINT PACKET (4 SHEETS — NO TOP BAR)
+       MODAL 1: PICKED-UP ENGINEERING BLUEPRINT PACKET (4 CLEAN SHEETS — NO TOP TAB BAR)
   ======================================================================= -->
   <div id="modal-blueprint" class="desk-modal fixed inset-0 z-50 bg-[#140B05]/80 backdrop-blur-[4px] flex flex-col items-center justify-start lg:justify-center p-2 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Engineering Blueprint Packet">
-    <div class="modal-lift w-full max-w-[1440px] lg:h-[calc(100vh-2.25rem)] flex flex-col my-auto">
+    <div class="modal-lift modal-backdrop-pass w-full max-w-[1400px] lg:h-[calc(100vh-2.25rem)] flex flex-col gap-2 my-auto">
 
       <!-- 4-Sheet Schematic Stage -->
       <div class="relative flex-1 min-h-0 w-full schematic-stage">
@@ -1050,9 +1053,9 @@
                   </p>
 
                   <div class="font-mono-tech text-[10.5px] text-slate-600 flex flex-wrap items-center gap-2">
-                    <span class="px-2 py-1 border border-[#0F2942]/40 bg-white">◀ / ▶ FLIP • ESC DESK</span>
-                    <button type="button" onclick="switchDeskItem('notebook')" class="px-2.5 py-1 border border-[#0F2942] bg-[#E6EEF6] text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">
-                      📓 EDU &amp; SKILLS PAD
+                    <span class="px-2 py-1 border border-[#0F2942]/40 bg-white">◀ / ▶ ARROW KEYS TO FLIP</span>
+                    <button type="button" onclick="switchDeskItem('notebook')" class="px-2.5 py-1 border border-[#0F2942] bg-[#E0F2FE] text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">
+                      📓 LAB NOTEBOOK (EDU &amp; SKILLS)
                     </button>
                     <button type="button" onclick="switchDeskItem('folder')" class="px-2.5 py-1 border border-[#8D6E3B] bg-[#EED9AC] text-[#3B280D] hover:bg-[#E2C792] font-bold cursor-pointer transition-colors">
                       📁 DESIGN FOLDER
@@ -1060,10 +1063,10 @@
                   </div>
                 </div>
 
-                <!-- Right 6 Columns: 3-Panel Sheet Directory -->
-                <div class="lg:col-span-6 lg:h-full lg:max-h-[385px] border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-between">
+                <!-- Right 6 Columns: 3-Panel Orthographic Triad Matching Sheets 02, 03, 04 -->
+                <div class="lg:col-span-6 lg:h-full lg:max-h-[380px] border-2 border-[#0F2942] bg-white p-3.5 flex flex-col justify-between">
                   <div class="flex flex-wrap items-center justify-between gap-1 pb-2 border-b border-[#0F2942] font-mono-tech text-[10px]">
-                    <span class="font-bold text-[#0F2942]">ORTHOGRAPHIC MULTIVIEW PLATE // PACKET INDEX</span>
+                    <span class="font-bold text-[#0F2942]">SHEET INDEX // CORE ENGINEERING WORK</span>
                     <span class="text-[#0284C7] font-bold">CLICK PANEL TO JUMP</span>
                   </div>
 
@@ -1089,19 +1092,20 @@
 
                     <button type="button" onclick="goToSheet(2)" class="text-left border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors cursor-pointer">
                       <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#0F2942] font-bold w-full">
-                        <span>AUTOMOTIVE</span>
+                        <span>AUTO FAB</span>
                         <span class="text-[#0284C7]">SH-03 ↗</span>
                       </div>
                       <svg viewBox="0 0 220 130" class="w-full h-24 sm:h-auto sm:flex-1 my-1">
-                        <line x1="12" y1="98" x2="208" y2="98" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 2" />
-                        <path d="M 32 84 L 46 56 L 96 42 L 154 44 L 182 62 L 194 74 L 194 86 L 26 86 Z" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.6" stroke-linejoin="round" />
-                        <path d="M 62 56 L 96 47 L 138 48 L 156 60 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.1" />
-                        <circle cx="62" cy="86" r="15" fill="#F8FAFC" stroke="#0F2942" stroke-width="1.7" />
-                        <circle cx="62" cy="86" r="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" />
-                        <circle cx="158" cy="86" r="15" fill="#F8FAFC" stroke="#0F2942" stroke-width="1.7" />
-                        <circle cx="158" cy="86" r="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" />
+                        <line x1="16" y1="96" x2="204" y2="96" stroke="#0284C7" stroke-width="0.9" stroke-dasharray="4 2" />
+                        <path d="M 32 82 L 46 56 L 94 42 L 154 44 L 184 62 L 194 82 Z" fill="#E0F2FE" fill-opacity="0.55" stroke="#0F2942" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M 62 56 L 96 47 L 144 48 L 164 60 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1" />
+                        <circle cx="64" cy="84" r="14" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.8" />
+                        <circle cx="64" cy="84" r="6" fill="#0284C7" fill-opacity="0.3" stroke="#0F2942" stroke-width="1.1" />
+                        <circle cx="158" cy="84" r="14" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.8" />
+                        <circle cx="158" cy="84" r="6" fill="#0284C7" fill-opacity="0.3" stroke="#0F2942" stroke-width="1.1" />
+                        <line x1="20" y1="74" x2="32" y2="74" stroke="#EA580C" stroke-width="2" />
                       </svg>
-                      <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">RESTORATION &amp; FAB</div>
+                      <div class="font-mono-tech text-[8.5px] text-slate-600 truncate w-full">RESTORATION &amp; MIG/CNC</div>
                     </button>
 
                     <button type="button" onclick="goToSheet(3)" class="text-left border border-[#0F2942] bg-[#F8FAFC] p-2 flex flex-col justify-between hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors cursor-pointer">
@@ -1158,7 +1162,7 @@
           </article>
 
           <!-- ==============================================================
-               SHEET 02 OF 04: PROJECT RC1 (UNIFIED BOX + CORNER-CLIPPED PHOTO)
+               SHEET 02 OF 04: PROJECT RC1 (SINGLE MERGED BOX + TOP-RIGHT PAPERCLIPPED PHOTO)
           =============================================================== -->
           <article data-sheet="1" class="schematic-sheet sheet-hidden relative w-full lg:h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-2xl lg:overflow-hidden">
             <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
@@ -1183,135 +1187,126 @@
               <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
                 <div class="flex items-center gap-2">
                   <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-B-</span>
-                  <span class="font-bold text-[#0284C7]">SHEET 02 // PROJECT RC1 — COMPACT DIGITAL CAMERA HARDWARE &amp; CAD</span>
+                  <span class="font-bold text-[#0284C7]">SHEET 02 // PROJECT RC1 — ONSHAPE CAD &amp; HARDWARE DESIGN</span>
                 </div>
-                <span class="px-2 py-0.5 bg-[#0F2942] text-white">ONSHAPE CAD • SCALE 2:1 • PROTOTYPING</span>
+                <span class="px-2 py-0.5 bg-[#0F2942] text-white">SCALE 2:1 • ONSHAPE CAD</span>
               </div>
 
-              <!-- SINGLE UNIFIED BOX WITH PAPERCLIPPED PHOTO STACK AT TOP-RIGHT CORNER -->
-              <div class="relative flex-1 min-h-0 my-4 lg:my-3 border-2 border-[#0F2942] bg-white p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-
-                <!-- Left 7 Columns: Full Engineering Spec & Details -->
-                <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-                  <div>
+              <!-- SINGLE MERGED SPECIFICATION BOX -->
+              <div class="relative flex-1 min-h-0 my-4 lg:my-3 border-2 border-[#0F2942] bg-white p-4 sm:p-6 flex flex-col justify-between gap-4">
+                <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <!-- Left Details Column -->
+                  <div class="lg:col-span-7 flex flex-col justify-center">
                     <div class="font-mono-tech text-[10px] mb-0.5 text-[#0284C7] font-bold">
                       PERSONAL HARDWARE PROJECT // CAD • CODING • CIRCUITS
                     </div>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F2942]">
-                      Project RC1
+                      PROJECT RC1
                     </h2>
-                    <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3.5 border-b border-[#0F2942]">
-                      Custom Compact Digital Point-and-Shoot Camera • Onshape Mechanical Design
+                    <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3 border-b border-[#0F2942]">
+                      Custom Compact Digital Camera • Onshape Mechanical Assembly &amp; Prototyping
                     </div>
+
+                    <p class="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed pb-3 mb-3 border-b border-dashed border-[#0F2942]/30">
+                      <strong class="font-mono-tech text-[#0F2942]">TASK:</strong> A personal hardware project born out of a passion for photography—inspired by early-2000s digital cameras, modernized from the ground up with current optics and electronics.
+                    </p>
 
                     <ul class="space-y-2.5 text-xs sm:text-[13.5px] text-slate-700 leading-snug">
                       <li class="flex items-start gap-2.5">
                         <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
-                        <span>Born out of a passion for photography—inspired by <strong>early-2000s digital cameras</strong>, modernized from the ground up with current optics and electronics.</span>
+                        <span>Engineering a <strong>custom compact point-and-shoot camera</strong> with pocket-sized ergonomics, rapid high-definition capture, and mobile offloading for efficient processing.</span>
                       </li>
                       <li class="flex items-start gap-2.5">
                         <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
-                        <span>Engineering a custom compact point-and-shoot with <strong>pocket-sized ergonomics</strong>, rapid high-definition capture, and <strong>mobile offloading</strong> for efficient processing.</span>
-                      </li>
-                      <li class="flex items-start gap-2.5">
-                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
                         <span>Fully modeled in <strong>Onshape</strong> around modern hardware, a <strong>one-inch sensor</strong>, and extensive mechanical customizability.</span>
                       </li>
                       <li class="flex items-start gap-2.5">
-                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
-                        <span>Currently in active <strong>prototyping, component sourcing, and project funding</strong> phase.</span>
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
+                        <span>Currently in <strong>prototyping, component sourcing</strong>, and project funding phase.</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div class="pt-3 border-t border-dashed border-[#0F2942]/40 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono-tech text-[10px]">
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">CAD SYSTEM</div>
-                      <div class="font-bold text-[#0F2942]">Onshape (2:1)</div>
-                    </div>
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">OPTICS CORE</div>
-                      <div class="font-bold text-[#0284C7]">1-Inch Sensor</div>
-                    </div>
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">DISCIPLINES</div>
-                      <div class="font-bold text-[#0F2942]">CAD • Code • Circuits</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right 5 Columns: Corner-Clipped Photo Stack (Top-Right) + Pipeline (Bottom-Right) -->
-                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
-
-                  <!-- Paperclipped Polaroid Anchored Right to Top-Right Corner of Sheet Box -->
-                  <div class="flex justify-center lg:justify-end lg:-mt-9 lg:-mr-7 z-20 select-none">
-                    <div id="rc1-polaroid-stack" class="polaroid-stack-wrap relative w-[min(92%,315px)] h-[225px] xl:h-[255px]">
-                      <div class="polaroid-card-bot absolute inset-0 bg-[#F3EFE6] border border-[#CBD5E1] shadow-md -rotate-[2.4deg] translate-y-1 pointer-events-none"></div>
+                  <!-- Top-Right Corner Paperclipped Photo / Polaroid Stack -->
+                  <div class="lg:col-span-5 relative flex justify-center lg:justify-end items-start lg:-mt-9 lg:-mr-3 pt-4 lg:pt-0 select-none">
+                    <div id="rc1-polaroid-stack" class="polaroid-stack-wrap relative w-[min(92%,340px)] h-[240px] sm:h-[265px] lg:h-[275px]">
+                      <div class="polaroid-card-bot absolute inset-0 bg-[#F3EFE6] border border-[#CBD5E1] shadow-md -rotate-[2.8deg] translate-y-1 pointer-events-none"></div>
                       <div class="polaroid-card-mid absolute inset-0 bg-[#F7F4EC] border border-[#CBD5E1] shadow-md rotate-[3.2deg] translate-x-1 pointer-events-none"></div>
 
-                      <div id="rc1-polaroid-card" onclick="handleRc1CardClick()" class="polaroid-card-top relative w-full h-full bg-[#FAF8F4] p-2.5 pb-2 border border-[#D4CEC2] shadow-[0_14px_28px_rgba(15,41,66,0.24)] flex flex-col justify-between cursor-pointer">
+                      <div id="rc1-polaroid-card" onclick="handleRc1PolaroidClick()" class="polaroid-card-top relative w-full h-full bg-[#FAF8F4] p-2.5 pb-2 border border-[#D4CEC2] shadow-[0_14px_28px_rgba(15,41,66,0.24)] flex flex-col justify-between cursor-pointer">
                         <div class="relative flex-1 min-h-0 bg-[#F8FAFC] overflow-hidden border border-black/15 flex items-center justify-center p-2">
-                          <img id="rc1-polaroid-img" src="RC1.png" alt="Project RC1 Onshape CAD assembly" class="w-full h-full object-contain" />
-                          <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none"></div>
+                          <img id="rc1-polaroid-img" src="RC1.png" alt="Project RC1 custom compact digital camera Onshape CAD assembly" class="w-full h-full object-contain" />
+                          <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/12 pointer-events-none"></div>
                         </div>
 
                         <div class="shrink-0 pt-1.5 flex items-center justify-between gap-2">
                           <div class="min-w-0">
-                            <div id="rc1-polaroid-caption" class="font-hand text-lg sm:text-xl font-bold text-[#1E293B] leading-none truncate">Project RC1 — Onshape</div>
+                            <div id="rc1-polaroid-caption" class="font-hand text-lg sm:text-xl font-bold text-[#1E293B] leading-none truncate">RC1 Onshape CAD</div>
                           </div>
                           <div class="flex items-center gap-1 shrink-0 font-mono-tech text-[9.5px]" onclick="event.stopPropagation()">
                             <button type="button" id="rc1-prev-btn" onclick="shuffleRc1Polaroid(-1)" aria-label="Previous RC1 photo" class="hidden w-6 h-6 items-center justify-center border border-[#0F2942]/40 bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">◀</button>
-                            <span id="rc1-slide-counter" class="px-1 font-bold text-[#0F2942]">1/1</span>
+                            <span id="rc1-slide-counter" class="hidden px-1 font-bold text-[#0F2942]">1/1</span>
                             <button type="button" id="rc1-next-btn" onclick="shuffleRc1Polaroid(1)" aria-label="Next RC1 photo" class="hidden w-6 h-6 items-center justify-center border border-[#0F2942]/40 bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">▶</button>
-                            <button type="button" onclick="openLightbox('rc1', currentRc1Slide)" aria-label="Zoom RC1 CAD" class="w-6 h-6 flex items-center justify-center border border-[#0284C7] bg-[#E0F2FE] text-[#0F2942] hover:bg-[#0284C7] hover:text-white font-bold cursor-pointer transition-colors" title="Full-screen inspect">⤢</button>
+                            <button type="button" onclick="openLightbox('rc1', currentRc1Slide)" aria-label="Zoom RC1 photo" class="px-1.5 h-6 flex items-center justify-center border border-[#0284C7] bg-[#E0F2FE] text-[#0F2942] hover:bg-[#0284C7] hover:text-white font-bold cursor-pointer transition-colors" title="Full-screen inspect">⤢</button>
                           </div>
                         </div>
                       </div>
 
-                      <!-- Metallic Paperclip Clamping the Stack to the Top-Right Corner -->
-                      <div class="absolute -top-6 right-2 z-30 rotate-[16deg] pointer-events-none">
-                        <svg viewBox="0 0 38 78" class="w-8 sm:w-9 h-auto drop-shadow-[0_5px_6px_rgba(15,23,42,0.45)]" aria-hidden="true">
+                      <!-- Metallic Paperclip Clamping Photo to Top-Right Corner of Page -->
+                      <div class="absolute -top-6 right-5 z-30 rotate-[12deg] pointer-events-none">
+                        <svg viewBox="0 0 38 78" class="w-8 sm:w-9 h-auto drop-shadow-[0_4px_5px_rgba(15,23,42,0.45)]" aria-hidden="true">
                           <use href="#chrome-paperclip" />
                         </svg>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <!-- Merged Workflow Strip Inside Same Box -->
-                  <div class="pt-3 border-t border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
-                    <div class="font-bold text-[#0F2942] pb-1.5 mb-2 border-b border-[#0F2942]">
-                      DEVELOPMENT PIPELINE // CONCEPT TO PROTOTYPE
+                <!-- Merged Bottom Specs + Workflow Strip -->
+                <div class="shrink-0 pt-3 border-t border-dashed border-[#0F2942]/40 space-y-2.5 font-mono-tech text-[10px]">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">CAD SYSTEM</div>
+                      <div class="font-bold text-[#0F2942]">Full Onshape Assembly</div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">01 // ONSHAPE</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">Compact chassis, tolerances &amp; modular shell.</div>
-                      </div>
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">02 // OPTICS</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">1-inch sensor packaging &amp; pocket optics.</div>
-                      </div>
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">03 // ELECTRONICS</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">Capture firmware &amp; fast mobile offload.</div>
-                      </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">IMAGING CORE</div>
+                      <div class="font-bold text-[#0284C7]">1-Inch Sensor &amp; Modern Optics</div>
+                    </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">PROJECT STATUS</div>
+                      <div class="font-bold text-[#0F2942]">Prototyping &amp; Sourcing</div>
                     </div>
                   </div>
 
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">01 // CAD &amp; ERGONOMICS</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Pocket-sized body modeled for mechanical customizability.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">02 // OPTICS &amp; CIRCUITS</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Early-2000s digicam form rebuilt with modern hardware.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">03 // MOBILE OFFLOADING</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Rapid high-def capture streamlined for fast processing.</div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
               <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
                 <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-[8px] text-slate-500">DRAWN BY // PROJECT</div>
-                    <div class="font-bold text-[#0F2942]">RAVI CARDEN • PROJECT RC1</div>
+                    <div class="text-[8px] text-slate-500">DRAWN BY // INSTITUTION</div>
+                    <div class="font-bold text-[#0F2942]">RAVI CARDEN • KETTERING UNIV.</div>
                   </div>
                   <svg viewBox="0 0 110 44" class="w-16 h-7 shrink-0"><use href="#third-angle-projection" /></svg>
                 </div>
                 <div class="md:col-span-5 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex flex-col justify-center">
                   <div class="text-[8px] text-slate-500">SHEET TITLE</div>
-                  <div class="font-bold text-[#0F2942] text-[11px] truncate">PROJECT RC1 — CUSTOM DIGITAL CAMERA CAD &amp; HARDWARE</div>
+                  <div class="font-bold text-[#0F2942] text-[11px] truncate">PROJECT RC1 — COMPACT DIGITAL CAMERA CAD ASSEMBLY</div>
                   <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH02</div>
                 </div>
                 <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
@@ -1329,7 +1324,7 @@
           </article>
 
           <!-- ==============================================================
-               SHEET 03 OF 04: AUTOMOTIVE RESTORATION (UNIFIED BOX + CORNER STACK)
+               SHEET 03 OF 04: AUTOMOTIVE RESTORATION & FAB (SINGLE MERGED BOX + TOP-RIGHT PAPERCLIPPED STACK)
           =============================================================== -->
           <article data-sheet="2" class="schematic-sheet sheet-hidden relative w-full lg:h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-2xl lg:overflow-hidden">
             <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
@@ -1346,7 +1341,7 @@
             <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 lg:overflow-hidden">
               <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
                 <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
-                <span class="text-[7px] font-mono-tech -rotate-90 whitespace-nowrap text-slate-500">SH-03 // AUTOMOTIVE</span>
+                <span class="text-[7px] font-mono-tech -rotate-90 whitespace-nowrap text-slate-500">SH-03 // AUTO FAB</span>
                 <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
                 <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
               </div>
@@ -1356,68 +1351,48 @@
                   <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-C-</span>
                   <span class="font-bold text-[#0284C7]">SHEET 03 // AUTOMOTIVE RESTORATION, MODIFICATION &amp; FABRICATION</span>
                 </div>
-                <span class="px-2 py-0.5 bg-[#0F2942] text-white">SCALE 1:5 • MIG WELDING • MECHANICAL FAB</span>
+                <span class="px-2 py-0.5 bg-[#0F2942] text-white">SCALE 1:5 • MIG / CNC FAB</span>
               </div>
 
-              <!-- SINGLE UNIFIED BOX WITH PAPERCLIPPED POLAROID STACK AT TOP-RIGHT CORNER -->
-              <div class="relative flex-1 min-h-0 my-4 lg:my-3 border-2 border-[#0F2942] bg-white p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-
-                <!-- Left 7 Columns: Automotive Specs & Details -->
-                <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-                  <div>
+              <!-- SINGLE MERGED SPECIFICATION BOX -->
+              <div class="relative flex-1 min-h-0 my-4 lg:my-3 border-2 border-[#0F2942] bg-white p-4 sm:p-6 flex flex-col justify-between gap-4">
+                <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <!-- Left Details Column -->
+                  <div class="lg:col-span-7 flex flex-col justify-center">
                     <div class="font-mono-tech text-[10px] mb-0.5 text-[#0284C7] font-bold">
-                      PERSONAL GARAGE // DRIVETRAIN • ENGINE • STEERING • BRAKES • PAINT • EXHAUST
+                      HANDS-ON MECHANICAL // DRIVETRAIN • STEERING • ENGINE • BRAKES • PAINT • EXHAUST
                     </div>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F2942]">
-                      Automotive Restoration &amp; Resale
+                      Automotive Restoration, Modification &amp; Resale
                     </h2>
-                    <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3.5 border-b border-[#0F2942]">
-                      Vehicle Diagnosis, Mechanical Teardowns, Custom Fabrication &amp; Flips • Royal Oak, MI
+                    <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3 border-b border-[#0F2942]">
+                      Personal Garage • Mechanical Teardowns, Custom Exhaust &amp; Component Fabrication
                     </div>
+
+                    <p class="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed pb-3 mb-3 border-b border-dashed border-[#0F2942]/30">
+                      <strong class="font-mono-tech text-[#0F2942]">TASK:</strong> I have a huge interest in cars and have been working on them since I was a wee lad. Over the past few years I've been buying, modifying, restoring, and reselling vehicles.
+                    </p>
 
                     <ul class="space-y-2.5 text-xs sm:text-[13.5px] text-slate-700 leading-snug">
                       <li class="flex items-start gap-2.5">
                         <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
-                        <span>Lifelong passion for cars—working on vehicles since I was a wee lad, and over the past few years <strong>buying, modifying, restoring, and reselling</strong> cars end-to-end.</span>
+                        <span>Sourcing, diagnosing, and restoring vehicles for <strong>profitable resale</strong>.</span>
                       </li>
                       <li class="flex items-start gap-2.5">
                         <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
-                        <span>Sourcing, diagnosing, and mechanically restoring project vehicles for <strong>profitable resale</strong>.</span>
+                        <span>Performed mechanical teardowns, <strong>drivetrain/suspension/engine/steering maintenance</strong>, and <strong>custom exhaust, intake, and component fabrication</strong>.</span>
                       </li>
                       <li class="flex items-start gap-2.5">
                         <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
-                        <span>Performed mechanical teardowns, <strong>drivetrain, suspension, engine, brake, and steering maintenance</strong>, plus <strong>custom exhaust, intake, and component fabrication</strong>.</span>
-                      </li>
-                      <li class="flex items-start gap-2.5">
-                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
-                        <span>Managed project budgets, build quality, parts sourcing, and market valuation to <strong>maximize return on investment</strong>.</span>
+                        <span>Managed project budgets, quality, parts sourcing, and market valuation to <strong>maximize return on investment</strong>.</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div class="pt-3 border-t border-dashed border-[#0F2942]/40 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono-tech text-[10px]">
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">SYSTEMS</div>
-                      <div class="font-bold text-[#0F2942]">Engine • Drivetrain</div>
-                    </div>
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">FABRICATION</div>
-                      <div class="font-bold text-[#0284C7]">MIG • Exhaust • Intake</div>
-                    </div>
-                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
-                      <div class="text-[9px] text-slate-500">OPERATIONS</div>
-                      <div class="font-bold text-[#0F2942]">Sourcing &amp; ROI</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right 5 Columns: Paperclipped 8-Photo Stack (Top-Right) + Workflow (Bottom-Right) -->
-                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
-
-                  <!-- Paperclipped Polaroid Stack Anchored Right to Top-Right Corner -->
-                  <div class="flex justify-center lg:justify-end lg:-mt-9 lg:-mr-7 z-20 select-none">
-                    <div id="auto-polaroid-stack" class="polaroid-stack-wrap relative w-[min(92%,315px)] h-[225px] xl:h-[255px]">
-                      <div class="polaroid-card-bot absolute inset-0 bg-[#F3EFE6] border border-[#CBD5E1] shadow-md -rotate-[2.4deg] translate-y-1 pointer-events-none"></div>
+                  <!-- Top-Right Corner Paperclipped Polaroid Stack -->
+                  <div class="lg:col-span-5 relative flex justify-center lg:justify-end items-start lg:-mt-9 lg:-mr-3 pt-4 lg:pt-0 select-none">
+                    <div id="auto-polaroid-stack" class="polaroid-stack-wrap relative w-[min(92%,340px)] h-[240px] sm:h-[265px] lg:h-[275px]">
+                      <div class="polaroid-card-bot absolute inset-0 bg-[#F3EFE6] border border-[#CBD5E1] shadow-md -rotate-[2.8deg] translate-y-1 pointer-events-none"></div>
                       <div class="polaroid-card-mid absolute inset-0 bg-[#F7F4EC] border border-[#CBD5E1] shadow-md rotate-[3.2deg] translate-x-1 pointer-events-none"></div>
 
                       <div id="auto-polaroid-card" onclick="shuffleAutoPolaroid(1)" class="polaroid-card-top relative w-full h-full bg-[#FAF8F4] p-2.5 pb-2 border border-[#D4CEC2] shadow-[0_14px_28px_rgba(15,41,66,0.24)] flex flex-col justify-between cursor-pointer">
@@ -1439,45 +1414,328 @@
                         </div>
                       </div>
 
-                      <!-- Metallic Paperclip Clamping the Stack to the Top-Right Corner -->
-                      <div class="absolute -top-6 right-2 z-30 rotate-[16deg] pointer-events-none">
-                        <svg viewBox="0 0 38 78" class="w-8 sm:w-9 h-auto drop-shadow-[0_5px_6px_rgba(15,23,42,0.45)]" aria-hidden="true">
+                      <!-- Metallic Paperclip Clamping Photo Stack to Top-Right Corner of Page -->
+                      <div class="absolute -top-6 right-5 z-30 rotate-[12deg] pointer-events-none">
+                        <svg viewBox="0 0 38 78" class="w-8 sm:w-9 h-auto drop-shadow-[0_4px_5px_rgba(15,23,42,0.45)]" aria-hidden="true">
                           <use href="#chrome-paperclip" />
                         </svg>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <!-- Merged Workflow Strip Inside Same Box -->
-                  <div class="pt-3 border-t border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
-                    <div class="font-bold text-[#0F2942] pb-1.5 mb-2 border-b border-[#0F2942]">
-                      GARAGE WORKFLOW // SOURCING TO RESALE
+                <!-- Merged Bottom Specs + Workflow Strip -->
+                <div class="shrink-0 pt-3 border-t border-dashed border-[#0F2942]/40 space-y-2.5 font-mono-tech text-[10px]">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">MECHANICAL SYSTEMS</div>
+                      <div class="font-bold text-[#0F2942]">Drivetrain, Engine &amp; Steering</div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">01 // DIAGNOSE</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">Vehicle sourcing, inspection &amp; parts budget.</div>
-                      </div>
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">02 // RESTORE &amp; FAB</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">Drivetrain, brakes, paint &amp; custom exhaust.</div>
-                      </div>
-                      <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/35">
-                        <div class="text-[#0284C7] font-bold">03 // MARKET ROI</div>
-                        <div class="text-[10px] text-slate-700 mt-0.5">Quality checks, valuation &amp; profitable resale.</div>
-                      </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">CUSTOM FABRICATION</div>
+                      <div class="font-bold text-[#0284C7]">Exhaust, Intake &amp; MIG / CNC</div>
+                    </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">PROJECT EXECUTION</div>
+                      <div class="font-bold text-[#0F2942]">Sourcing, Quality &amp; ROI</div>
                     </div>
                   </div>
 
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">01 // SOURCE &amp; DIAGNOSE</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Identify undervalued chassis &amp; pinpoint mechanical faults.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">02 // TEARDOWN &amp; FAB</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Suspension, brakes, paint, engine rebuilds &amp; custom parts.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">03 // VALUATION &amp; RESALE</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Budget control &amp; market positioning for profitable flips.</div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
               <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
                 <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-[8px] text-slate-500">DRAWN BY // GARAGE</div>
-                    <div class="font-bold text-[#0F2942]">RAVI CARDEN • AUTO RESTORATION</div>
+                    <div class="text-[8px] text-slate-500">DRAWN BY // INSTITUTION</div>
+                    <div class="font-bold text-[#0F2942]">RAVI CARDEN • KETTERING UNIV.</div>
                   </div>
                   <svg viewBox="0 0 110 44" class="w-16 h-7 shrink-0"><use href="#third-angle-projection" /></svg>
                 </div>
-                <div class="md:col-span-5 px-3 py-
+                <div class="md:col-span-5 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex flex-col justify-center">
+                  <div class="text-[8px] text-slate-500">SHEET TITLE</div>
+                  <div class="font-bold text-[#0F2942] text-[11px] truncate">AUTOMOTIVE RESTORATION, MODIFICATION &amp; FABRICATION</div>
+                  <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH03</div>
+                </div>
+                <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
+                  <div>
+                    <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
+                    <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 03 OF 04</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                    <button onclick="nextSheet()" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">SH-04 ▶</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               SHEET 04 OF 04: PREVIOUS EXPERIENCE — ROBOTICS & AUTOMATION
+               (SINGLE MERGED BOX + TOP-RIGHT PAPERCLIPPED STACK)
+          =============================================================== -->
+          <article data-sheet="3" class="schematic-sheet sheet-hidden relative w-full lg:h-full flex flex-col justify-between blueprint-grid border-2 border-[#0F2942] shadow-2xl lg:overflow-hidden">
+            <div class="shrink-0 grid grid-cols-4 sm:grid-cols-8 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[9px] text-center text-slate-600 select-none">
+              <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 8</div>
+              <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 7</div>
+              <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
+              <div class="py-0.5 sm:border-r border-[#0F2942]/30">ZONE 5</div>
+              <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 4</div>
+              <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 3</div>
+              <div class="hidden sm:block py-0.5 border-r border-[#0F2942]/30">ZONE 2</div>
+              <div class="hidden sm:block py-0.5">ZONE 1</div>
+            </div>
+
+            <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4 lg:overflow-hidden">
+              <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
+                <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
+                <span class="text-[7px] font-mono-tech -rotate-90 whitespace-nowrap text-slate-500">SH-04 // PREV CO-OP</span>
+                <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-[#3E2718] border-2 border-[#0F2942]"></div>
+              </div>
+
+              <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-D-</span>
+                  <span class="font-bold text-[#0284C7]">SHEET 04 // PREVIOUS EXPERIENCE — AUTOMOTIVE ROBOTICS &amp; DIGITAL TWINS</span>
+                </div>
+                <span class="px-2 py-0.5 bg-[#0F2942] text-white">PREVIOUS ROLE: DEC 2025 – SEPT 2026 • TROY, MI</span>
+              </div>
+
+              <!-- SINGLE MERGED SPECIFICATION BOX -->
+              <div class="relative flex-1 min-h-0 my-4 lg:my-3 border-2 border-[#0F2942] bg-white p-4 sm:p-6 flex flex-col justify-between gap-4">
+                <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <!-- Left Details Column -->
+                  <div class="lg:col-span-7 flex flex-col justify-center">
+                    <div class="font-mono-tech text-[10px] mb-0.5 text-[#0284C7] font-bold">
+                      PREVIOUS WORK // AUTOMOTIVE ROBOTICS CO-OP
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F2942]">
+                      Corporate Engineer Co-op
+                    </h2>
+                    <div class="font-mono-tech text-[11px] text-slate-600 font-semibold pb-2.5 mb-3 border-b border-[#0F2942]">
+                      Cadillac Products Automotive Company • Troy, Michigan (Dec 2025 – Sept 2026)
+                    </div>
+
+                    <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-snug">
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">01</span>
+                        <span>Operated and supported <strong>Fanuc industrial robots</strong> in a production environment, contributing to automotive automation and manufacturing operations.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">02</span>
+                        <span>Programmed <strong>teach pendants</strong> and implemented robotic motion controls on <strong>25 Fanuc robots</strong>.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">03</span>
+                        <span>Designed in <strong>Onshape</strong> and fabricated components for machine development and system integration, collaborating with engineers to improve quality and reliability.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">04</span>
+                        <span>Began the integration of <strong>Isaac Sim</strong> for company-wide deployment, supporting cell validation and <strong>digital twin development</strong>.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 bg-[#0F2942] text-white mt-0.5 shrink-0">05</span>
+                        <span>Supported troubleshooting, setup, and testing of equipment for the <strong>GMC T2 vehicles</strong>.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Top-Right Corner Paperclipped Polaroid Stack -->
+                  <div class="lg:col-span-5 relative flex justify-center lg:justify-end items-start lg:-mt-9 lg:-mr-3 pt-4 lg:pt-0 select-none">
+                    <div id="work-polaroid-stack" class="polaroid-stack-wrap relative w-[min(92%,340px)] h-[240px] sm:h-[265px] lg:h-[275px]">
+                      <div class="polaroid-card-bot absolute inset-0 bg-[#F3EFE6] border border-[#CBD5E1] shadow-md -rotate-[2.8deg] translate-y-1 pointer-events-none"></div>
+                      <div class="polaroid-card-mid absolute inset-0 bg-[#F7F4EC] border border-[#CBD5E1] shadow-md rotate-[3.2deg] translate-x-1 pointer-events-none"></div>
+
+                      <div id="work-polaroid-card" onclick="shuffleWorkPolaroid(1)" class="polaroid-card-top relative w-full h-full bg-[#FAF8F4] p-2.5 pb-2 border border-[#D4CEC2] shadow-[0_14px_28px_rgba(15,41,66,0.24)] flex flex-col justify-between cursor-pointer">
+                        <div class="relative flex-1 min-h-0 bg-[#141923] overflow-hidden border border-black/15 flex items-center justify-center">
+                          <img id="work-polaroid-img" src="work1.jpg" alt="Automotive robotics and automation co-op photo" class="w-full h-full object-contain" onerror="handleWorkImgError()" />
+                          <div id="work-polaroid-fallback" class="hidden w-full h-full bg-gradient-to-br from-[#102A43] via-[#0F2942] to-[#081726] flex flex-col items-center justify-center text-center p-3">
+                            <div class="font-mono-tech text-[9.5px] text-[#38BDF8] font-bold tracking-wider mb-1">WORK PHOTO SLOT</div>
+                            <div id="work-fallback-filename" class="font-mono-tech text-[10px] text-white font-bold px-2 py-0.5 bg-[#0284C7]/30 border border-[#38BDF8]/50">work1.jpg</div>
+                            <div class="font-mono-tech text-[8px] text-slate-300 mt-1.5">Upload to GitHub root (edit workWorks in JS)</div>
+                          </div>
+                          <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/12 pointer-events-none"></div>
+                        </div>
+
+                        <div class="shrink-0 pt-1.5 flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <div id="work-polaroid-caption" class="font-hand text-lg sm:text-xl font-bold text-[#1E293B] leading-none truncate">Fanuc Workcell #1</div>
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0 font-mono-tech text-[9.5px]" onclick="event.stopPropagation()">
+                            <button type="button" onclick="shuffleWorkPolaroid(-1)" aria-label="Previous work photo" class="w-6 h-6 flex items-center justify-center border border-[#0F2942]/40 bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">◀</button>
+                            <span id="work-slide-counter" class="px-1 font-bold text-[#0F2942]">1/4</span>
+                            <button type="button" onclick="shuffleWorkPolaroid(1)" aria-label="Next work photo" class="w-6 h-6 flex items-center justify-center border border-[#0F2942]/40 bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-bold cursor-pointer transition-colors">▶</button>
+                            <button type="button" onclick="openLightbox('work', currentWorkSlide)" aria-label="Zoom work photo" class="w-6 h-6 flex items-center justify-center border border-[#0284C7] bg-[#E0F2FE] text-[#0F2942] hover:bg-[#0284C7] hover:text-white font-bold cursor-pointer transition-colors" title="Full-screen inspect">⤢</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Metallic Paperclip Clamping Photo Stack to Top-Right Corner of Page -->
+                      <div class="absolute -top-6 right-5 z-30 rotate-[12deg] pointer-events-none">
+                        <svg viewBox="0 0 38 78" class="w-8 sm:w-9 h-auto drop-shadow-[0_4px_5px_rgba(15,23,42,0.45)]" aria-hidden="true">
+                          <use href="#chrome-paperclip" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Merged Bottom Stats + CAD-to-Production Workflow Strip -->
+                <div class="shrink-0 pt-3 border-t border-dashed border-[#0F2942]/40 space-y-2.5 font-mono-tech text-[10px]">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">ROBOT FLEET</div>
+                      <div class="font-bold text-[#0F2942]">25 Fanuc Units</div>
+                    </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">DIGITAL TWIN</div>
+                      <div class="font-bold text-[#0284C7]">NVIDIA Isaac Sim</div>
+                    </div>
+                    <div class="p-2 bg-[#F0F4F8] border border-[#0F2942]/30">
+                      <div class="text-[9px] text-slate-500">PLATFORMS</div>
+                      <div class="font-bold text-[#0F2942] leading-tight">T1, T2, U717, U718, RHO, DT</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">01 // ONSHAPE</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Custom EOAT &amp; machine component design + fab.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">02 // ISAAC SIM</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Virtual cell validation &amp; digital twin rollout.</div>
+                    </div>
+                    <div class="p-2 bg-[#F8FAFC] border border-[#0F2942]/40">
+                      <div class="text-[#0284C7] font-bold">03 // FANUC ROBOTS</div>
+                      <div class="text-[10px] text-slate-700 mt-0.5">Teach pendant paths &amp; GMC T2 line testing.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shrink-0 border-2 border-[#0F2942] bg-white grid grid-cols-1 md:grid-cols-12 font-mono-tech text-[10px]">
+                <div class="md:col-span-4 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[8px] text-slate-500">PREVIOUS CO-OP EMPLOYER</div>
+                    <div class="font-bold text-[#0F2942]">CADILLAC PRODUCTS AUTOMOTIVE CO.</div>
+                  </div>
+                  <svg viewBox="0 0 110 44" class="w-16 h-7 shrink-0"><use href="#third-angle-projection" /></svg>
+                </div>
+                <div class="md:col-span-5 px-3 py-2 border-b md:border-b-0 md:border-r border-[#0F2942] flex flex-col justify-center">
+                  <div class="text-[8px] text-slate-500">SHEET TITLE</div>
+                  <div class="font-bold text-[#0F2942] text-[11px] truncate">PREVIOUS EXPERIENCE — FANUC ROBOTS &amp; DIGITAL TWINS</div>
+                  <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH04</div>
+                </div>
+                <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
+                  <div>
+                    <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
+                    <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 04 OF 04</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                    <button onclick="goToSheet(0)" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">↺ SH-01</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="shrink-0 text-center font-mono-tech text-[10px] text-[#F4E7D1]/75 tracking-wider pointer-events-none select-none">
+        ◀ / ▶ ARROW KEYS TO FLIP SHEETS • ESC OR CLICK OUTSIDE TO SET BACK ON DESK
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL 2: KETTERING ENGINEERING LAB NOTEBOOK (EDUCATION, COURSEWORK & SKILLS)
+  ======================================================================= -->
+  <div id="modal-notebook" class="desk-modal fixed inset-0 z-50 bg-[#140B05]/82 backdrop-blur-[4px] flex flex-col items-center justify-start lg:justify-center p-2 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Kettering University Engineering Lab Notebook">
+    <div class="modal-lift modal-backdrop-pass w-full max-w-[1220px] flex flex-col items-center gap-2.5 my-auto">
+
+      <!-- Hardcover Open Two-Page Spiral Lab Notebook -->
+      <div class="relative w-full notebook-cover border-2 border-[#081624] rounded-md shadow-[0_30px_65px_rgba(0,0,0,0.72)] p-2.5 sm:p-4">
+
+        <!-- Metallic Spiral Spine Down Center (Desktop) -->
+        <div class="hidden lg:flex flex-col justify-around items-center absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-8 z-20 pointer-events-none" aria-hidden="true">
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+          <div class="w-full h-2.5 rounded-full bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 border border-slate-900 shadow"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-5">
+
+          <!-- LEFT PAGE: KETTERING UNIVERSITY EDUCATION & COURSEWORK -->
+          <div class="lab-paper-grid border border-[#0F2942]/35 shadow-inner p-5 sm:p-7 lg:pr-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-2 mb-4 border-b-2 border-[#0F2942] font-mono-tech text-[10px]">
+                <span class="font-bold text-[#0284C7]">PAGE 01 // EDUCATION &amp; COURSEWORK</span>
+                <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">JUN 2025 – DEC 2029</span>
+              </div>
+
+              <div class="flex items-center gap-3.5 pb-3.5 mb-4 border-b border-dashed border-[#0F2942]/35">
+                <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" aria-label="Kettering University Bulldog">
+                  <use href="#kettering-bulldog-emblem" />
+                </svg>
+                <div>
+                  <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold">
+                    B.S. MECHANICAL ENGINEERING
+                  </div>
+                  <h2 class="font-display text-2xl font-bold text-[#0F2942] leading-tight">
+                    Kettering University
+                  </h2>
+                  <div class="font-mono-tech text-[10.5px] text-slate-600">
+                    Sophomore • B-Section • Flint, MI
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-white/90 border border-[#0F2942]/35 mb-4 flex items-center justify-between gap-3 font-mono-tech text-[10.5px]">
+                <div>
+                  <div class="font-bold text-[#0F2942] uppercase">Co-op Availability</div>
+                  <div class="pl-3 mt-1 space-y-0.5 text-[#0284C7] font-semibold">
+                    <div>↳ Winter: Jan – Mar</div>
+                    <div>↳ Summer: Jun – Sep</div>
+                  </div>
+                </div>
+                <div class="h-10 w-px bg-slate-300" aria-hidden="true"></div>
+                <div>
+                  <div class="font-bold text-[#0F2942] uppercase">Location</div>
+                  <div class="text-slate-700 font-bold mt-1">Royal Oak, MI</div>
+                  <div class="text-[10px] text-slate-500">Seeking ME / Robotics Co-op</div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="font-mono-tech text-[10px] font-bold uppercase text-[#0F2942] mb-2">
+                  ✓ Completed Coursework
+                </div>
+                <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10.5px]">
+                  <span class="px-2.5 py-1 border border-[#0F2942] bg-white">Materials Engineering</span>
