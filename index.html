@@ -163,49 +163,6 @@
       animation: flipPrevIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Interactive Bottom-Right Corner Page Curl Effect */
-    .page-curl-btn {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, transparent 48%, #CBD5E1 50%, #F8FAFC 62%, #0284C7 100%);
-      border-top: 1.5px solid #0F2942;
-      border-left: 1.5px solid #0F2942;
-      box-shadow: -4px -4px 12px rgba(15, 41, 66, 0.14);
-      transition: all 0.22s ease;
-      cursor: pointer;
-      z-index: 30;
-    }
-
-    .page-curl-btn:hover {
-      width: 60px;
-      height: 60px;
-      box-shadow: -7px -7px 18px rgba(2, 132, 199, 0.28);
-    }
-
-    /* Interactive Top-Right Corner Prev Curl */
-    .page-curl-prev-btn {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(225deg, transparent 48%, #CBD5E1 50%, #F8FAFC 64%, #0F2942 100%);
-      border-bottom: 1.5px solid #0F2942;
-      border-left: 1.5px solid #0F2942;
-      box-shadow: -3px 3px 10px rgba(15, 41, 66, 0.12);
-      transition: all 0.22s ease;
-      cursor: pointer;
-      z-index: 30;
-    }
-
-    .page-curl-prev-btn:hover {
-      width: 50px;
-      height: 50px;
-    }
-
     /* Hide inactive sheets */
     .sheet-hidden {
       display: none !important;
@@ -466,7 +423,7 @@
               <span class="hidden md:inline text-slate-400">|</span>
               <span class="hidden md:inline text-[#0284C7] font-semibold">KETTERING UNIVERSITY • B-SECTION</span>
             </div>
-            <div class="flex items-center gap-3 pr-2 sm:pr-8">
+            <div class="flex items-center gap-3">
               <span class="hidden lg:inline text-slate-500">|&lt;--- 1440.00 mm ENVELOPE ---&gt;|</span>
               <div class="inline-flex items-center border border-[#0F2942] bg-white text-[9px]">
                 <span class="px-1.5 py-0.5 border-r border-[#0F2942] font-bold text-[#0284C7]">⌖</span>
@@ -510,7 +467,7 @@
               <div class="border border-[#0F2942] bg-white/90 p-2.5 font-mono-tech text-[11px] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="font-bold text-[#0F2942]">DRAWING PACKET INDEX:</span>
-                  <span class="text-slate-600 ml-1">Use arrow keys, corner curls, or buttons to flip sheets</span>
+                  <span class="text-slate-600 ml-1">Use arrow keys or buttons to flip sheets</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button onclick="goToSheet(1)" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] font-bold cursor-pointer transition-colors">
@@ -624,19 +581,16 @@
               <div class="font-bold text-[#0F2942] text-[11px] truncate">COVER &amp; GENERAL ARRANGEMENT — MULTI-DISCIPLINE OVERVIEW</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH01 • SCALE: 1:1</div>
             </div>
-            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
+            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
               <div>
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 01 OF 05</div>
               </div>
-              <button onclick="nextSheet()" class="px-2.5 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[10px] font-bold cursor-pointer transition-colors">
+              <button onclick="nextSheet()" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">
                 SH-02 ▶
               </button>
             </div>
           </div>
-
-          <!-- Interactive Bottom-Right Corner Page Curl -->
-          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 02: Mechanical &amp; CAD Schematics" aria-label="Flip to Sheet 02: Mechanical and CAD Schematics"></button>
         </div>
       </article>
 
@@ -656,7 +610,6 @@
         </div>
 
         <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
-          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 01" aria-label="Flip back to Sheet 01"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -665,7 +618,7 @@
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px] pr-8">
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-B-</span>
               <span class="font-bold text-[#0284C7]">SHEET 02 // REVERSE ENGINEERING, ONSHAPE CAD &amp; AUTOMOTIVE FABRICATION</span>
@@ -741,10 +694,10 @@
                 </div>
 
                 <!-- Prev / Next Controls -->
-                <button type="button" id="auto-prev-btn" aria-label="Previous automotive photo" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                <button type="button" id="auto-prev-btn" aria-label="Previous automotive photo" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center border border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow-sm transition-colors cursor-pointer">
                   ◀
                 </button>
-                <button type="button" id="auto-next-btn" aria-label="Next automotive photo" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                <button type="button" id="auto-next-btn" aria-label="Next automotive photo" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center border border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow-sm transition-colors cursor-pointer">
                   ▶
                 </button>
 
@@ -803,19 +756,17 @@
               <div class="font-bold text-[#0F2942] text-[11px] truncate">MECHANICAL &amp; CAD SCHEMATICS — RC1 &amp; AUTO RESTORATION</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH02</div>
             </div>
-            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
+            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
               <div>
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 02 OF 05</div>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-03 ▶</button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">SH-03 ▶</button>
               </div>
             </div>
           </div>
-
-          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 03: Robotics &amp; Automation" aria-label="Flip to Sheet 03: Robotics and Automation"></button>
         </div>
       </article>
 
@@ -835,7 +786,6 @@
         </div>
 
         <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
-          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 02" aria-label="Flip back to Sheet 02"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -844,7 +794,7 @@
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px] pr-8">
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-C-</span>
               <span class="font-bold text-[#0284C7]">SHEET 03 // AUTOMOTIVE ROBOTICS, AUTOMATION &amp; DIGITAL TWIN DEVELOPMENT</span>
@@ -984,19 +934,17 @@
               <div class="font-bold text-[#0F2942] text-[11px] truncate">ROBOTICS &amp; AUTOMATION — FANUC ROBOTS &amp; DIGITAL TWINS</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH03</div>
             </div>
-            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
+            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
               <div>
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 03 OF 05</div>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-04 ▶</button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">SH-04 ▶</button>
               </div>
             </div>
           </div>
-
-          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 04: Graphic Design &amp; Production" aria-label="Flip to Sheet 04: Graphic Design and Production"></button>
         </div>
       </article>
 
@@ -1016,7 +964,6 @@
         </div>
 
         <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
-          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 03" aria-label="Flip back to Sheet 03"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -1025,7 +972,7 @@
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px] pr-8">
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-D-</span>
               <span class="font-bold text-[#0284C7]">SHEET 04 // GRAPHIC DESIGN PORTFOLIO, 500+ APPAREL PRODUCTION &amp; BRANDING</span>
@@ -1125,10 +1072,10 @@
                 </div>
 
                 <!-- Prev / Next Controls -->
-                <button type="button" id="design-prev-btn" aria-label="Previous graphic design piece" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                <button type="button" id="design-prev-btn" aria-label="Previous graphic design piece" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center border border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow-sm transition-colors cursor-pointer">
                   ◀
                 </button>
-                <button type="button" id="design-next-btn" aria-label="Next graphic design piece" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 flex items-center justify-center border border-[#0F2942] bg-white/90 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                <button type="button" id="design-next-btn" aria-label="Next graphic design piece" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center border border-[#0F2942] bg-white/95 text-[#0F2942] hover:bg-[#0F2942] hover:text-white font-mono-tech text-sm font-bold shadow-sm transition-colors cursor-pointer">
                   ▶
                 </button>
               </div>
@@ -1154,28 +1101,28 @@
                   <button type="button" data-design="0" class="design-thumb relative h-10 sm:h-11 border-2 border-[#0284C7] bg-white overflow-hidden cursor-pointer ring-1 ring-[#0284C7]" title="01: Late Night Breakfast Fall 2026">
                     <img src="design1.jpg" class="w-full h-full object-cover" alt="Thumbnail 1" />
                   </button>
-                  <button type="button" data-design="1" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="02: LOST Contour Graphic">
+                  <button type="button" data-design="1" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer hover:border-[#0284C7]" title="02: LOST Contour Graphic">
                     <img src="design2.jpg" class="w-full h-full object-cover" alt="Thumbnail 2" />
                   </button>
-                  <button type="button" data-design="2" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="03: Lambda Chi Alpha Rush 2026">
+                  <button type="button" data-design="2" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-black overflow-hidden cursor-pointer hover:border-[#0284C7]" title="03: Lambda Chi Alpha Rush 2026">
                     <img src="design3.jpg" class="w-full h-full object-cover" alt="Thumbnail 3" />
                   </button>
-                  <button type="button" data-design="3" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="04: Late Night Breakfast Spring 2026">
+                  <button type="button" data-design="3" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer hover:border-[#0284C7]" title="04: Late Night Breakfast Spring 2026">
                     <img src="design4.jpg" class="w-full h-full object-cover" alt="Thumbnail 4" />
                   </button>
-                  <button type="button" data-design="4" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="05: Unit 32 Illustration">
+                  <button type="button" data-design="4" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer hover:border-[#0284C7]" title="05: Unit 32 Illustration">
                     <img src="design5.jpg" class="w-full h-full object-cover" alt="Thumbnail 5" />
                   </button>
-                  <button type="button" data-design="5" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="06: Detroit SAE Mobility Poster">
+                  <button type="button" data-design="5" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer hover:border-[#0284C7]" title="06: Detroit SAE Mobility Poster">
                     <img src="design6.jpg" class="w-full h-full object-cover" alt="Thumbnail 6" />
                   </button>
-                  <button type="button" data-design="6" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-[#2E1A6B] overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="07: ROHS Prom 2025 La La Land Banner">
+                  <button type="button" data-design="6" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-[#2E1A6B] overflow-hidden cursor-pointer hover:border-[#0284C7]" title="07: ROHS Prom 2025 La La Land Banner">
                     <img src="design7.jpg" class="w-full h-full object-cover" alt="Thumbnail 7" />
                   </button>
-                  <button type="button" data-design="7" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="08: Global Gibbon Guardians Logo">
+                  <button type="button" data-design="7" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer hover:border-[#0284C7]" title="08: Global Gibbon Guardians Logo">
                     <img src="design8.jpg" class="w-full h-full object-contain p-0.5" alt="Thumbnail 8" />
                   </button>
-                  <button type="button" data-design="8" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer opacity-75 hover:opacity-100" title="09: The Block Logo Redesign">
+                  <button type="button" data-design="8" class="design-thumb relative h-10 sm:h-11 border border-[#0F2942]/40 bg-white overflow-hidden cursor-pointer hover:border-[#0284C7]" title="09: The Block Logo Redesign">
                     <img src="design9.jpg" class="w-full h-full object-contain p-0.5" alt="Thumbnail 9" />
                   </button>
                 </div>
@@ -1197,19 +1144,17 @@
               <div class="font-bold text-[#0F2942] text-[11px] truncate">GRAPHIC DESIGN PORTFOLIO — APPAREL, POSTERS &amp; BRANDING</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH04</div>
             </div>
-            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
+            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
               <div>
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 04 OF 05</div>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
-                <button onclick="nextSheet()" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">SH-05 ▶</button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="nextSheet()" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">SH-05 ▶</button>
               </div>
             </div>
           </div>
-
-          <button type="button" onclick="nextSheet()" class="page-curl-btn" title="Flip to Sheet 05: Specifications, Education &amp; Skills Matrix" aria-label="Flip to Sheet 05: Specifications, Education and Skills Matrix"></button>
         </div>
       </article>
 
@@ -1229,7 +1174,6 @@
         </div>
 
         <div class="sheet-body-viewport relative flex-1 min-h-0 flex flex-col justify-between pl-4 sm:pl-11 pr-4 sm:pr-8 py-3 sm:py-4">
-          <button type="button" onclick="prevSheet()" class="page-curl-prev-btn" title="Flip back to Sheet 04" aria-label="Flip back to Sheet 04"></button>
 
           <div class="hidden sm:flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-8 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/60 select-none">
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
@@ -1238,7 +1182,7 @@
             <div class="w-3.5 h-3.5 rounded-full bg-[#DCE5EF] border-2 border-[#0F2942]"></div>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px] pr-8">
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[10px]">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-E-</span>
               <span class="font-bold text-[#0284C7]">SHEET 05 // KETTERING UNIVERSITY EDUCATION, COURSEWORK &amp; FULL SKILLS MATRIX</span>
@@ -1383,19 +1327,17 @@
               <div class="font-bold text-[#0F2942] text-[11px] truncate">SPECIFICATIONS, EDUCATION &amp; COMPLETE TECHNICAL SKILLS MATRIX</div>
               <div class="text-[9px] text-slate-600">DWG NO: RC-ME-2026-SH05</div>
             </div>
-            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between pr-12">
+            <div class="md:col-span-3 px-3 py-2 bg-[#E6EEF6] flex items-center justify-between">
               <div>
                 <div class="text-[8px] text-slate-500">SHEET NUMBER</div>
                 <div class="font-display font-bold text-sm text-[#0F2942]">SHEET 05 OF 05</div>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="prevSheet()" class="px-2 py-1 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-[9px] font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
-                <button onclick="goToSheet(0)" class="px-2 py-1 bg-[#0F2942] text-white hover:bg-[#0284C7] text-[9px] font-bold cursor-pointer transition-colors">↺ SH-01</button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="prevSheet()" class="px-3 py-1.5 border border-[#0F2942] bg-white text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-xs font-bold cursor-pointer transition-colors" aria-label="Previous sheet">◀</button>
+                <button onclick="goToSheet(0)" class="px-3 py-1.5 bg-[#0F2942] text-white hover:bg-[#0284C7] text-xs font-bold cursor-pointer transition-colors">↺ SH-01</button>
               </div>
             </div>
           </div>
-
-          <button type="button" onclick="goToSheet(0)" class="page-curl-btn" title="Return to Sheet 01: Cover &amp; General Arrangement" aria-label="Return to Sheet 01: Cover and General Arrangement"></button>
         </div>
       </article>
 
@@ -1761,11 +1703,11 @@
 
       designThumbs.forEach((thumb, i) => {
         if (i === currentDesignSlide) {
-          thumb.classList.remove('border', 'border-[#0F2942]/40', 'opacity-75');
-          thumb.classList.add('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]', 'opacity-100');
+          thumb.classList.remove('border', 'border-[#0F2942]/40');
+          thumb.classList.add('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]');
         } else {
-          thumb.classList.remove('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]', 'opacity-100');
-          thumb.classList.add('border', 'border-[#0F2942]/40', 'opacity-75');
+          thumb.classList.remove('border-2', 'border-[#0284C7]', 'ring-1', 'ring-[#0284C7]');
+          thumb.classList.add('border', 'border-[#0F2942]/40');
         }
       });
 
