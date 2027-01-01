@@ -136,15 +136,21 @@
     }
 
     /* ======================================================================
-       INTERACTIVE DESK OBJECTS — TACTILE SHADOWS & HOVER HIGHLIGHT
+       INTERACTIVE DESK OBJECTS — TACTILE SHADOWS, HOVER & PICK-UP VANISH
     ======================================================================= */
     .desk-item {
       position: relative;
       cursor: pointer;
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, filter 320ms ease;
       transform: rotate(var(--rest-rot, 0deg));
-      will-change: transform, filter;
+      will-change: transform, opacity, filter;
       outline: none;
+    }
+
+    .desk-item.is-picked-up {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-28px) scale(1.06) rotate(0deg) !important;
     }
 
     .desk-item-surface {
@@ -301,7 +307,6 @@
 
     /* ======================================================================
        TRUE CENTERED SHORT-EDGE 3D FLIPPING (ZERO VERTICAL SHIFT)
-       Note: !important guards against Tailwind utility overrides
     ======================================================================= */
     .flip-scene {
       position: relative;
@@ -338,16 +343,6 @@
       border: 1px solid rgba(154, 124, 68, 0.42);
       box-shadow: 0 2px 4px rgba(15, 41, 66, 0.18);
     }
-    /* Lift & vanish desk item while picked up (zero layout shift) */
-.desk-item {
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, filter 320ms ease;
-}
-
-.desk-item.is-picked-up {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateY(-28px) scale(1.06) rotate(0deg) !important;
-}
   </style>
 </head>
 <body class="wood-desk relative min-h-screen w-full flex flex-col justify-between selection:bg-[#0284C7] selection:text-white">
@@ -411,15 +406,10 @@
           <stop offset="100%" stop-color="#94A3B8" />
         </linearGradient>
       </defs>
-      <!-- Depth rod extending right -->
       <rect x="284" y="42" width="32" height="5" fill="#94A3B8" stroke="#334155" stroke-width="0.9" />
-      <!-- Fixed Inside Jaw (Top) -->
       <path d="M 18 36 L 18 10 L 30 16 L 30 36 Z" fill="url(#steel-grad)" stroke="#334155" stroke-width="1.2" stroke-linejoin="round" />
-      <!-- Fixed Outside Jaw (Bottom) -->
       <path d="M 18 52 L 18 86 L 26 86 L 38 66 L 38 52 Z" fill="url(#steel-grad)" stroke="#334155" stroke-width="1.2" stroke-linejoin="round" />
-      <!-- Main Stainless Scale Beam -->
       <rect x="18" y="36" width="270" height="16" rx="1" fill="url(#steel-grad)" stroke="#334155" stroke-width="1.2" />
-      <!-- Metric Tick Marks along Beam -->
       <g stroke="#1E293B" stroke-width="0.9">
         <line x1="95" y1="36" x2="95" y2="43" /><line x1="103" y1="36" x2="103" y2="40" /><line x1="111" y1="36" x2="111" y2="43" /><line x1="119" y1="36" x2="119" y2="40" />
         <line x1="127" y1="36" x2="127" y2="43" /><line x1="135" y1="36" x2="135" y2="40" /><line x1="143" y1="36" x2="143" y2="43" /><line x1="151" y1="36" x2="151" y2="40" />
@@ -429,19 +419,13 @@
         <line x1="255" y1="36" x2="255" y2="43" /><line x1="263" y1="36" x2="263" y2="40" /><line x1="271" y1="36" x2="271" y2="43" />
       </g>
       <text x="155" y="49" fill="#334155" font-family="monospace" font-size="6" font-weight="bold">STAINLESS HARDENED • 0.01mm</text>
-
-      <!-- Sliding Jaw Assembly (offset slightly open) -->
       <path d="M 48 36 L 48 16 L 60 10 L 60 36 Z" fill="url(#steel-grad)" stroke="#334155" stroke-width="1.2" stroke-linejoin="round" />
       <path d="M 48 52 L 48 66 L 60 86 L 68 86 L 68 52 Z" fill="url(#steel-grad)" stroke="#334155" stroke-width="1.2" stroke-linejoin="round" />
-      <!-- Digital LCD Slider Housing -->
       <rect x="46" y="29" width="84" height="31" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="1.4" />
-      <!-- Locking Thumb Screw -->
       <rect x="82" y="23" width="12" height="6" rx="1.5" fill="#CBD5E1" stroke="#334155" stroke-width="1" />
-      <!-- Digital LCD Readout -->
       <rect x="53" y="34" width="60" height="17" rx="1.5" fill="#9BB39B" stroke="#0F172A" stroke-width="0.9" />
       <text x="108" y="46" text-anchor="end" fill="#0F172A" font-family="monospace" font-size="11" font-weight="bold">24.85</text>
       <text x="56" y="40" fill="#1E293B" font-family="monospace" font-size="4.5" font-weight="bold">mm</text>
-      <!-- Zero / On Buttons + Knurled Thumb Roller -->
       <circle cx="62" cy="55" r="2.2" fill="#EA580C" />
       <circle cx="74" cy="55" r="2.2" fill="#38BDF8" />
       <circle cx="122" cy="54" r="5" fill="#CBD5E1" stroke="#334155" stroke-width="1" />
@@ -451,15 +435,11 @@
   <!-- 2. Top-Center-Right: Clear Acrylic 180° Drafting Protractor -->
   <div class="hidden xl:block fixed top-2 left-[55%] z-[1] pointer-events-none select-none opacity-80 rotate-[12deg]" aria-hidden="true">
     <svg width="168" height="92" viewBox="0 0 170 92" class="drop-shadow-[0_8px_12px_rgba(10,5,1,0.42)]">
-      <!-- Outer semi-circle acrylic body -->
       <path d="M 8 84 A 77 77 0 0 1 162 84 Z" fill="rgba(224, 242, 254, 0.24)" stroke="rgba(226, 232, 240, 0.78)" stroke-width="1.8" />
-      <!-- Inner cutout arch -->
       <path d="M 42 74 A 43 43 0 0 1 128 74 Z" fill="rgba(62, 39, 24, 0.22)" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1.2" />
-      <!-- Center crosshair -->
       <circle cx="85" cy="80" r="3" fill="none" stroke="#E0F2FE" stroke-width="1" />
       <line x1="75" y1="80" x2="95" y2="80" stroke="#E0F2FE" stroke-width="0.9" />
       <line x1="85" y1="70" x2="85" y2="84" stroke="#E0F2FE" stroke-width="0.9" />
-      <!-- Radial degree ticks -->
       <g stroke="rgba(241, 245, 249, 0.75)" stroke-width="1">
         <line x1="85" y1="7" x2="85" y2="17" />
         <line x1="47" y1="17" x2="52" y2="25" />
@@ -482,7 +462,6 @@
     <svg width="150" height="115" viewBox="0 0 155 120" class="drop-shadow-[0_10px_14px_rgba(10,5,1,0.45)]">
       <polygon points="10,110 10,12 145,110" fill="rgba(186, 230, 253, 0.22)" stroke="rgba(226, 232, 240, 0.78)" stroke-width="1.8" stroke-linejoin="round" />
       <polygon points="32,92 32,48 96,92" fill="rgba(62, 39, 24, 0.22)" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1.2" stroke-linejoin="round" />
-      <!-- Bottom ruler ticks -->
       <g stroke="rgba(241, 245, 249, 0.75)" stroke-width="0.9">
         <line x1="25" y1="110" x2="25" y2="103" /><line x1="40" y1="110" x2="40" y2="105" />
         <line x1="55" y1="110" x2="55" y2="103" /><line x1="70" y1="110" x2="70" y2="105" />
@@ -494,7 +473,7 @@
     </svg>
   </div>
 
-  <!-- 4. Bottom-Center: Mechanical Drafting Pencil & 10mm Combination Wrench -->
+  <!-- 4. Bottom-Center: Mechanical Drafting Pencil -->
   <div class="hidden xl:block fixed bottom-6 left-[34%] z-[1] pointer-events-none select-none opacity-92 rotate-[3deg]" aria-hidden="true">
     <svg width="205" height="22" viewBox="0 0 210 22" class="drop-shadow-[0_8px_10px_rgba(0,0,0,0.5)]">
       <rect x="2" y="6" width="16" height="10" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1" />
@@ -522,11 +501,8 @@
           <stop offset="100%" stop-color="#64748B" />
         </linearGradient>
       </defs>
-      <!-- Open-end head (left) -->
       <path d="M 8 10 C 12 4, 28 4, 34 13 L 146 13 C 151 7, 166 7, 171 15 C 175 21, 171 31, 161 32 C 153 33, 148 28, 146 25 L 34 25 C 28 33, 12 34, 8 28 L 21 23 L 21 15 Z" fill="url(#chrome-wrench)" stroke="#334155" stroke-width="1.3" stroke-linejoin="round" />
-      <!-- Box-end 12-point ring cutout (right) -->
       <circle cx="159" cy="19" r="5.5" fill="#4B2D18" stroke="#334155" stroke-width="1.2" />
-      <!-- Recessed handle panel -->
       <rect x="46" y="16" width="88" height="6" rx="2" fill="#94A3B8" opacity="0.55" />
       <text x="90" y="21" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="5.5" font-weight="bold">10mm CHROME VANADIUM</text>
     </svg>
@@ -579,7 +555,7 @@
           </div>
         </button>
 
-        <!-- CONTACT BUSINESS CARD (MOVED TO LEFT SIDE) -->
+        <!-- CONTACT BUSINESS CARD -->
         <button type="button" onclick="openDeskItem('card')" style="--rest-rot: 2.5deg;" class="desk-item group text-left w-[250px] sm:w-[260px]" aria-label="Pick up Ravi Carden's Contact Card">
           <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
             INSPECT CONTACT CARD ↗
@@ -603,7 +579,7 @@
               <div class="font-bold text-[#0F2942]">ravicarden@gmail.com</div>
               <div class="text-[#0284C7] font-semibold">248.571.2155 • Royal Oak, MI</div>
               <div class="pt-1 text-[7.5px] flex items-center justify-between">
-                </span>
+                <span class="text-slate-500">CO-OP: JAN–MAR • JUN–SEP</span>
                 <span class="text-[#0F2942] font-bold">RESUME ↗</span>
               </div>
             </div>
@@ -621,14 +597,11 @@
             PICK UP ENGINEERING BLUEPRINTS (4 SHEETS) ↗
           </span>
 
-          <!-- Stacked 11x8.5 Landscape Paper Sheets Depth -->
           <div class="relative w-full h-full">
             <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-[#C5D5E6] border-2 border-[#0F2942] pointer-events-none"></div>
             <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#DCE7F3] border-2 border-[#0F2942] pointer-events-none"></div>
 
-            <!-- Top 11x8.5 Wide Landscape Blueprint Sheet -->
             <div class="desk-item-surface relative w-full h-full blueprint-grid border-2 border-[#0F2942] flex flex-col justify-between overflow-hidden">
-              <!-- Top Zone Ruler -->
               <div class="shrink-0 grid grid-cols-6 border-b border-[#0F2942] bg-[#E6EEF6] font-mono-tech text-[7.5px] text-center text-slate-600 select-none">
                 <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 6</div>
                 <div class="py-0.5 border-r border-[#0F2942]/30">ZONE 5</div>
@@ -638,16 +611,13 @@
                 <div class="py-0.5">ZONE 1</div>
               </div>
 
-              <!-- Landscape Sheet Body -->
               <div class="relative flex-1 min-h-0 flex flex-col justify-between pl-7 sm:pl-8 pr-4 py-3 sm:py-3.5">
-                <!-- Left Binder Punches -->
                 <div class="flex flex-col justify-around items-center absolute left-0 top-0 bottom-0 w-6 border-r border-dashed border-[#0F2942]/40 bg-[#E6EEF6]/70">
                   <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
                   <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
                   <div class="w-2.5 h-2.5 rounded-full bg-[#5C3A21] border border-[#0F2942]"></div>
                 </div>
 
-                <!-- Header Datum -->
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#0F2942]/40 font-mono-tech text-[8px]">
                   <div class="flex items-center gap-1.5">
                     <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-A-</span>
@@ -656,7 +626,6 @@
                   <span class="text-[#0284C7] font-bold">CLICK TO OPEN PACKET</span>
                 </div>
 
-                <!-- Clean Wide Cover Layout -->
                 <div class="grid grid-cols-12 gap-3 items-center my-auto py-1">
                   <div class="col-span-7">
                     <div class="font-mono-tech text-[8px] text-[#0284C7] font-bold mb-1">
@@ -676,7 +645,6 @@
                     </div>
                   </div>
 
-                  <!-- Clean Isometric Wireframe Diagram -->
                   <div class="col-span-5 border border-[#0F2942] bg-white/95 p-2">
                     <div class="font-mono-tech text-[7px] font-bold text-[#0284C7] pb-1 mb-1 border-b border-[#0F2942]/30 flex justify-between">
                       <span>FIG 1.0 // 6-AXIS</span>
@@ -695,7 +663,6 @@
                   </div>
                 </div>
 
-                <!-- Mini ASME Title Block -->
                 <div class="border-2 border-[#0F2942] bg-white grid grid-cols-12 font-mono-tech text-[8px]">
                   <div class="col-span-5 px-2 py-1.5 border-r border-[#0F2942] flex items-center justify-between gap-1">
                     <div>
@@ -720,26 +687,30 @@
       </div>
 
       <!-- ================================================================
-           RIGHT DESK ZONE: STICKY NOTE (TOP RIGHT) + BIGGER DESIGN FOLDER
+           RIGHT DESK ZONE: SQUARE STICKY NOTE (TOP) + BIGGER DESIGN FOLDER
       ================================================================= -->
       <div class="lg:col-span-4 flex flex-col items-center lg:items-end justify-center gap-6 order-3">
 
-        <!-- YELLOW STICKY NOTE (TOP RIGHT) -->
-        <button type="button" id="desk-sticky-note" onclick="openDeskItem('sticky')" style="--rest-rot: 4deg;" class="desk-item group text-left w-[196px] sm:w-[205px] lg:mr-2" aria-label="Pick up sticky note to-do list">
+        <!-- TRUE 3x3 SQUARE POST-IT STICKY NOTE (TOP RIGHT) -->
+        <button type="button" id="desk-sticky-note" onclick="openDeskItem('sticky')" style="--rest-rot: 3.5deg;" class="desk-item group text-left w-[208px] h-[208px] sm:w-[220px] sm:h-[220px] lg:mr-2" aria-label="Pick up sticky note to-do list">
           <span class="desk-tag absolute -top-9 left-1/2 whitespace-nowrap px-2.5 py-1 bg-[#0F2942] text-white font-mono-tech text-[9.5px] font-bold tracking-wider border border-[#38BDF8] shadow-lg">
             INSPECT TO-DO NOTE ↗
           </span>
 
-          <div class="desk-item-surface sticky-paper p-3 pt-2.5 border border-[#CA8A04]/45 relative overflow-hidden">
-            <div class="absolute top-0 inset-x-0 h-3 bg-[#EAB308]/25 pointer-events-none"></div>
+          <div class="desk-item-surface sticky-paper w-full h-full p-3.5 pt-3 border border-[#CA8A04]/45 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 inset-x-0 h-4 bg-[#EAB308]/25 pointer-events-none"></div>
             <div class="relative z-10">
-              <div class="flex items-center justify-between border-b border-[#854D0E]/30 pb-1 mb-1.5">
-                <span class="font-hand text-xl font-bold text-[#422006] leading-none">TO-DO:</span>
-                <span class="font-mono-tech text-[7px] font-bold text-[#854D0E]">URGENT</span>
+              <div class="flex items-center justify-between border-b border-[#854D0E]/30 pb-1 mb-2">
+                <span class="font-hand text-2xl font-bold text-[#422006] leading-none">TO-DO:</span>
+                <span class="font-mono-tech text-[7.5px] font-bold text-[#854D0E]">URGENT</span>
               </div>
-              <ul id="desk-sticky-preview" class="font-hand text-[14.5px] leading-[1.2] text-[#422006] space-y-1 font-semibold">
+              <ul id="desk-sticky-preview" class="font-hand text-[16px] leading-[1.25] text-[#422006] space-y-1.5 font-semibold">
                 <!-- Populated dynamically from todoItems -->
               </ul>
+            </div>
+            <div class="relative z-10 pt-1.5 border-t border-dashed border-[#854D0E]/25 flex items-center justify-between font-mono-tech text-[8px] text-[#713F12]">
+              <span>— RAVI C.</span>
+              <span id="desk-sticky-count" class="font-bold">1 / 5</span>
             </div>
           </div>
         </button>
@@ -751,31 +722,27 @@
           </span>
 
           <div class="relative pt-6">
-            <!-- Folder Top-Left File Tab -->
             <div class="absolute top-0 left-0 w-44 h-7 bg-[#D5B57B] border-t-2 border-x-2 border-[#8D6E3B] rounded-t-md px-3 flex items-center">
               <span class="font-mono-tech text-[9px] font-bold text-[#4A3514] tracking-wider truncate">GRAPHIC DESIGN</span>
             </div>
 
-            <!-- Back Folder Flap + Peeking Prints -->
             <div class="absolute top-3.5 left-1.5 right-1.5 bottom-1 bg-[#C9A86C] border border-[#8D6E3B] rounded-sm pointer-events-none"></div>
             <div class="absolute top-4 left-3.5 right-3 h-3.5 bg-[#FAF6EE] border border-[#B8A88A] -rotate-1 pointer-events-none"></div>
             <div class="absolute top-4.5 left-5 right-2.5 h-3.5 bg-[#F3E5F5] border border-[#B08DB8] rotate-1 pointer-events-none"></div>
 
-            <!-- Larger Front Tan Manila Cover -->
-            <div class="desk-item-surface relative manila-cardstock border-2 border-[#8D6E3B] rounded-b-sm rounded-tr-sm p-5 min-h-[300px] flex flex-col justify-between">
+            <div class="desk-item-surface relative manila-cardstock border-2 border-[#8D6E3B] rounded-b-sm rounded-tr-sm p-5 min-h-[290px] flex flex-col justify-between">
               <div class="space-y-1">
                 <div class="h-px bg-[#8D6E3B]/35"></div>
                 <div class="h-px bg-[#8D6E3B]/20"></div>
               </div>
 
-              <!-- Stamped Portfolio Label -->
               <div class="my-4 border-2 border-[#5C431C]/75 bg-[#F6ECD6]/85 p-4 text-center">
                 <div class="font-mono-tech text-[8.5px] text-[#7A5925] tracking-widest uppercase">ARCHIVE</div>
                 <div class="font-display text-2xl sm:text-[26px] font-bold text-[#3B280D] tracking-tight mt-1 leading-tight">
                   GRAPHIC DESIGN
                 </div>
                 <div class="font-mono-tech text-[10px] font-bold text-[#0F2942] mt-1 tracking-wider">
-                  PORTFOLIO FOLIO
+                  PORTFOLIO
                 </div>
                 <div class="mt-3 pt-2 border-t border-dashed border-[#7A5925]/40 font-mono-tech text-[8.5px] text-[#5C431C] flex items-center justify-center gap-2.5">
                   <span>DESIGNS</span>
@@ -793,13 +760,6 @@
       </div>
     </div>
   </main>
-
-  <!-- Minimal Whisper-Quiet Desk Hint (Zero Duplicate Nav Clutter) -->
-  <footer class="relative z-10 shrink-0 pb-2.5 px-4 flex justify-center pointer-events-none">
-    <div class="px-3.5 py-1 bg-[#1B1008]/65 backdrop-blur-sm border border-[#D4B483]/25 text-[#F4E7D1]/85 font-mono-tech text-[9.5px] tracking-wider">
-      CLICK ANY ITEM ON THE DESK TO INSPECT • ESC OR CLICK OUTSIDE TO SET BACK DOWN
-    </div>
-  </footer>
 
 
   <!-- ======================================================================
@@ -862,11 +822,6 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-A-</span>
                   <span class="text-slate-600">GENERAL ARRANGEMENT // PORTFOLIO COVER SHEET</span>
-                  <span class="hidden md:inline text-slate-400">|</span>
-                  <span class="inline-flex items-center gap-1 text-emerald-700 font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    LOOKING FOR WORK &amp; CO-OP
-                  </span>
                 </div>
                 <div class="inline-flex items-center border border-[#0F2942] bg-white text-[9px]">
                   <span class="px-1.5 py-0.5 border-r border-[#0F2942] font-bold text-[#0284C7]">⌖</span>
@@ -1202,9 +1157,8 @@
               <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
                 <div class="lg:col-span-6 border-2 border-[#0F2942] bg-white p-4 flex flex-col justify-between gap-3">
                   <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] mb-0.5">
-                      <span class="text-[#0284C7] font-bold">PREVIOUS WORK // AUTOMOTIVE ROBOTICS CO-OP</span>
-                      <span class="px-1.5 py-0.5 bg-emerald-50 border border-emerald-600 text-emerald-800 text-[9px] font-bold">LOOKING FOR NEXT ROLE</span>
+                    <div class="font-mono-tech text-[10px] mb-0.5 text-[#0284C7] font-bold">
+                      PREVIOUS WORK // AUTOMOTIVE ROBOTICS CO-OP
                     </div>
                     <h2 class="font-display text-2xl font-bold text-[#0F2942]">
                       Corporate Engineer Co-op
@@ -1371,7 +1325,7 @@
                   <span class="px-1.5 py-0.5 bg-[#0F2942] text-white font-bold">-D-</span>
                   <span class="font-bold text-[#0284C7]">SHEET 04 // KETTERING UNIVERSITY EDUCATION, COURSEWORK &amp; SKILLS MATRIX</span>
                 </div>
-                <span class="px-2 py-0.5 bg-[#0F2942] text-white">B.S. MECHANICAL ENGINEERING • OCT 2025 – DEC 2029</span>
+                <span class="px-2 py-0.5 bg-[#0F2942] text-white">B.S. MECHANICAL ENGINEERING • JUN 2025 – DEC 2029</span>
               </div>
 
               <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 my-3 lg:my-2">
@@ -1383,7 +1337,7 @@
                       </svg>
                       <div>
                         <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold">
-                          OCTOBER 2025 – DECEMBER 2029
+                          JUNE 2025 – DECEMBER 2029
                         </div>
                         <h2 class="font-display text-xl font-bold text-[#0F2942]">
                           Kettering University
@@ -1404,9 +1358,9 @@
                       </div>
                       <div class="h-8 w-px bg-slate-300" aria-hidden="true"></div>
                       <div>
-                        <div class="font-bold text-emerald-700 uppercase">Status</div>
-                        <div class="text-slate-700 font-bold mt-0.5">Looking for Work</div>
-                        <div class="text-[10px] text-slate-500">Royal Oak, MI</div>
+                        <div class="font-bold text-[#0F2942] uppercase">Location</div>
+                        <div class="text-slate-700 font-bold mt-0.5">Royal Oak, MI</div>
+                        <div class="text-[10px] text-slate-500">Seeking Co-op</div>
                       </div>
                     </div>
 
@@ -1554,7 +1508,7 @@
 
         <div id="folder-book-spread" class="relative flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 overflow-y-auto lg:overflow-hidden">
 
-          <!-- SPREAD 0: STUDIO BIO (LEFT) + 9-PIECE CONTACT SHEET (RIGHT) -->
+          <!-- SPREAD 0: STUDIO BIO (LEFT) + 9-PIECE CONTACT SHEET (RIGHT, ALL 3x3 ROWS FITTED) -->
           <div id="folder-index-left" class="bg-[#FCF9F2] border border-[#C6B492] shadow-inner p-4 sm:p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between pb-2 mb-3 border-b-2 border-[#0F2942] font-mono-tech text-[10px]">
@@ -1597,74 +1551,74 @@
             </div>
           </div>
 
-          <div id="folder-index-right" class="bg-[#FCF9F2] border border-[#C6B492] shadow-inner p-4 sm:p-5 flex flex-col justify-between">
-            <div class="shrink-0 flex items-center justify-between pb-2 mb-3 border-b-2 border-[#0F2942] font-mono-tech text-[10px]">
+          <div id="folder-index-right" class="bg-[#FCF9F2] border border-[#C6B492] shadow-inner p-4 sm:p-5 flex flex-col justify-between min-h-0 overflow-hidden">
+            <div class="shrink-0 flex items-center justify-between pb-2 mb-2.5 border-b-2 border-[#0F2942] font-mono-tech text-[10px]">
               <span class="font-bold text-[#0F2942]">CONTACT SHEET // CLICK ANY WORK</span>
               <span class="text-[#0284C7] font-bold">09 WORKS</span>
             </div>
 
-            <div class="flex-1 min-h-0 grid grid-cols-3 gap-2.5">
-              <button type="button" onclick="goToFolderSpread(1)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-slate-100">
+            <div class="flex-1 min-h-0 grid grid-cols-3 lg:grid-rows-3 gap-2">
+              <button type="button" onclick="goToFolderSpread(1)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-slate-100">
                   <img src="design1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Late Night Breakfast Fall 2026" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">01 // LNB Fall '26</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">01 // LNB Fall '26</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(2)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-black overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-black">
+              <button type="button" onclick="goToFolderSpread(2)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-black overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-black">
                   <img src="design2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="LOST Contour Graphic" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">02 // LOST Study</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">02 // LOST Study</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(3)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-black overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-black">
+              <button type="button" onclick="goToFolderSpread(3)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-black overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-black">
                   <img src="design3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Lambda Chi Alpha Rush 2026" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">03 // LCA Rush Tee</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">03 // LCA Rush Tee</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(4)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-[#1D3E7A]">
+              <button type="button" onclick="goToFolderSpread(4)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-[#1D3E7A]">
                   <img src="design4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Late Night Breakfast Spring 2026" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">04 // LNB Spring '26</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">04 // LNB Spring '26</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(5)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-slate-100">
+              <button type="button" onclick="goToFolderSpread(5)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-slate-100">
                   <img src="design5.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Unit 32 Banner" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">05 // Unit 32</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">05 // Unit 32</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(6)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-slate-100">
+              <button type="button" onclick="goToFolderSpread(6)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-slate-100">
                   <img src="design6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Detroit SAE Mobility Poster" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">06 // Detroit SAE</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">06 // Detroit SAE</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(7)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-[#2E1A6B] overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-[#2E1A6B]">
+              <button type="button" onclick="goToFolderSpread(7)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-[#2E1A6B] overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-[#2E1A6B]">
                   <img src="design7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="ROHS Prom La La Land Banner" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">07 // Prom Banner</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">07 // Prom Banner</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(8)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-white p-1">
+              <button type="button" onclick="goToFolderSpread(8)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-white p-1">
                   <img src="design8.jpg" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" alt="Global Gibbon Guardians Logo" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">08 // Gibbon Logo</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">08 // Gibbon Logo</div>
               </button>
 
-              <button type="button" onclick="goToFolderSpread(9)" class="group relative border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
-                <div class="flex-1 min-h-[82px] overflow-hidden bg-white p-1">
+              <button type="button" onclick="goToFolderSpread(9)" class="group relative min-h-0 border-2 border-[#0F2942]/30 hover:border-[#0284C7] bg-white overflow-hidden cursor-pointer flex flex-col transition-all">
+                <div class="flex-1 min-h-[70px] lg:min-h-0 w-full overflow-hidden bg-white p-1">
                   <img src="design9.jpg" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" alt="The Block Logo Redesign" />
                 </div>
-                <div class="px-1.5 py-1 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">09 // The Block</div>
+                <div class="shrink-0 w-full px-1.5 py-0.5 bg-white font-mono-tech text-[8.5px] font-bold text-[#0F2942] truncate border-t border-[#0F2942]/20">09 // The Block</div>
               </button>
             </div>
           </div>
@@ -1787,6 +1741,7 @@
                   <circle cx="40" cy="40" r="36" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 2" />
                   <circle cx="40" cy="30" r="13" fill="#E0F2FE" fill-opacity="0.2" stroke="#E0F2FE" stroke-width="1.5" />
                   <path d="M 18 66 C 18 50, 62 50, 62 66" fill="#E0F2FE" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="1.5" />
+                </svg>
               </div>
               <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none"></div>
             </div>
@@ -1811,9 +1766,9 @@
                 Mechanical Engineering student at Kettering University who builds robots by day, wrenches on cars in the garage, designs cameras in Onshape, and prints custom apparel.
               </p>
               <div class="pt-2 space-y-1.5 font-mono-tech text-[10.5px] text-slate-700">
-                <div class="text-emerald-700 font-bold">● STATUS: Looking for Work &amp; Co-op</div>
                 <div><strong class="text-[#0F2942]">ROTATIONS:</strong> Jan – Mar &amp; Jun – Sep</div>
                 <div><strong class="text-[#0F2942]">BASED IN:</strong> Royal Oak, MI</div>
+                <div><strong class="text-[#0F2942]">FOCUS:</strong> Robotics, CAD &amp; Fabrication</div>
               </div>
             </div>
 
@@ -1834,12 +1789,11 @@
 
 
   <!-- ======================================================================
-       MODAL 4: PICKED-UP CONTACT BUSINESS CARD (CENTERED SHORT-EDGE FLIP, CLEAN BAR)
+       MODAL 4: PICKED-UP CONTACT BUSINESS CARD (CENTERED SHORT-EDGE FLIP)
   ======================================================================= -->
   <div id="modal-card" class="desk-modal fixed inset-0 z-50 bg-[#140B05]/82 backdrop-blur-[4px] flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Ravi Carden Contact Business Card">
     <div class="modal-lift flex flex-col items-center justify-center gap-4">
 
-      <!-- True Centered Short-Edge Flip Scene (Zero `relative` on .flip-face -> Zero Shift!) -->
       <div id="bcard-scene" class="flip-scene w-[min(92vw,570px)] h-[325px] sm:h-[340px] cursor-pointer" onclick="handleCardClick(event)">
         <div id="bcard-flip-inner" class="flip-card-inner">
 
@@ -1850,12 +1804,8 @@
 
             <div class="flex items-start justify-between gap-4 pb-3 border-b-2 border-[#0F2942]">
               <div>
-                <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[10px]">
-                  <span class="text-[#0284C7] font-bold tracking-widest">KETTERING UNIVERSITY</span>
-                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-50 border border-emerald-600 text-emerald-800 text-[9px] font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    LOOKING FOR WORK
-                  </span>
+                <div class="font-mono-tech text-[10px] text-[#0284C7] font-bold tracking-widest">
+                  KETTERING UNIVERSITY
                 </div>
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0F2942] tracking-tight leading-none mt-1.5">
                   RAVI CARDEN
@@ -1909,9 +1859,7 @@
 
             <div class="relative z-10 flex items-center justify-between pb-2.5 border-b border-[#38BDF8]/40 font-mono-tech text-[10px]">
               <span class="text-[#38BDF8] font-bold">CO-OP AVAILABILITY &amp; CORE STACK</span>
-              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-[9px] font-bold">
-                ● OPEN TO WORK
-              </span>
+              <span class="text-slate-300 font-bold">RC-ME-2026</span>
             </div>
 
             <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto py-2 font-mono-tech">
@@ -1919,8 +1867,8 @@
                 <div class="text-[9px] text-[#38BDF8] font-bold uppercase mb-1">B-Section Co-op Terms</div>
                 <div class="text-sm font-bold">↳ Winter: Jan – Mar</div>
                 <div class="text-sm font-bold">↳ Summer: Jun – Sep</div>
-                <div class="text-[10.5px] text-emerald-300 font-semibold mt-2.5 leading-snug">
-                  Actively seeking Mechanical Engineering, Robotics &amp; Manufacturing roles.
+                <div class="text-[10.5px] text-slate-300 mt-2.5 leading-snug">
+                  Seeking Mechanical Engineering, Robotics &amp; Manufacturing roles.
                 </div>
               </div>
               <div class="sm:border-l sm:border-[#38BDF8]/30 sm:pl-4">
@@ -1944,16 +1892,14 @@
         </div>
       </div>
 
-      <!-- Clean Action Bar (No Duplicate Flip or Place On Desk Buttons!) -->
+      <!-- Clean Action Bar -->
       <div class="flex flex-wrap items-center justify-center gap-2 font-mono-tech text-xs">
         <button type="button" id="copy-email-btn" onclick="copyEmail()" class="px-3.5 py-1.5 bg-white text-[#0F2942] border border-[#0F2942] hover:bg-[#E0F2FE] font-bold cursor-pointer transition-colors">
           📋 COPY EMAIL
         </button>
-        <!-- TODO: Update href to your actual LinkedIn profile URL -->
         <a href="https://www.linkedin.com/in/ravi-carden-5727a4390/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-white text-[#0F2942] border border-[#0F2942] hover:bg-[#E0F2FE] font-bold transition-colors">
           LINKEDIN ↗
         </a>
-        <!-- TODO: Place your resume PDF in the same folder and match this filename -->
         <a href="Ravi_Carden_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#0284C7] text-white border border-[#38BDF8] hover:bg-[#0369A1] font-bold transition-colors">
           RESUME.PDF ⬇
         </a>
@@ -1989,7 +1935,7 @@
 
         <div class="relative z-10 mt-5 pt-2.5 border-t border-dashed border-[#854D0E]/35 flex items-center justify-between font-mono-tech text-[9.5px] text-[#713F12]">
           <span>— RAVI C.</span>
-          <span id="sticky-progress-label" class="font-bold">1 / 6 DONE</span>
+          <span id="sticky-progress-label" class="font-bold">1 / 5 DONE</span>
         </div>
       </div>
 
@@ -2045,7 +1991,7 @@
   ======================================================================= -->
   <script>
     // ======================================================================
-    // 1. DESK MODAL STATE MANAGEMENT (PICK UP & PLACE BACK ON TABLE)
+    // 1. DESK MODAL STATE MANAGEMENT (PICK UP, VANISH FROM DESK & SET DOWN)
     // ======================================================================
     const deskModals = {
       blueprint: document.getElementById('modal-blueprint'),
@@ -2055,7 +2001,24 @@
       sticky: document.getElementById('modal-sticky')
     };
 
+    const deskItemButtons = {
+      blueprint: document.querySelector(".desk-item[onclick*=\"'blueprint'\"]"),
+      folder:    document.querySelector(".desk-item[onclick*=\"'folder'\"]"),
+      polaroid:  document.querySelector(".desk-item[onclick*=\"'polaroid'\"]"),
+      card:      document.querySelector(".desk-item[onclick*=\"'card'\"]"),
+      sticky:    document.querySelector(".desk-item[onclick*=\"'sticky'\"]")
+    };
+
     let activeDeskItem = null;
+
+    function syncDeskItemVisibility(pickedKey) {
+      Object.entries(deskItemButtons).forEach(([key, btn]) => {
+        if (!btn) return;
+        const isPicked = key === pickedKey;
+        btn.classList.toggle('is-picked-up', isPicked);
+        if (isPicked) btn.blur();
+      });
+    }
 
     function openDeskItem(itemKey) {
       if (!deskModals[itemKey]) return;
@@ -2067,6 +2030,7 @@
       activeDeskItem = itemKey;
       deskModals[itemKey].classList.add('is-open');
       deskModals[itemKey].scrollTop = 0;
+      syncDeskItemVisibility(activeDeskItem);
 
       if (itemKey === 'blueprint' && currentSheet === 1) {
         startAutoSlideshow();
@@ -2083,6 +2047,7 @@
       if (!activeDeskItem) return;
       deskModals[activeDeskItem].classList.remove('is-open');
       activeDeskItem = null;
+      syncDeskItemVisibility(null);
       stopAutoSlideshow();
     }
 
@@ -2118,7 +2083,6 @@
     }
 
     function handleCardClick(e) {
-      // Allow direct email/phone links on the card to work without flipping
       if (e.target.closest('a')) return;
       flipCard(1);
     }
@@ -2136,24 +2100,24 @@
     }
 
     // ======================================================================
-    // 3. INTERACTIVE FUNNY ENGINEERING TO-DO STICKY NOTE
+    // 3. STICKY NOTE
     // ======================================================================
     const todoItems = [
       { text: 'Solve P = NP', done: false },
       { text: 'Derive closed-form Navier–Stokes', done: false },
       { text: 'Assume spherical cow (ignore friction)', done: true },
-      { text: 'Find where my 10mm socket went', done: false },
-      { text: 'Violate 2nd law of thermodynamics', done: false },
+      { text: 'Find 10mm socket', done: false },
       { text: 'Land awesome ME / Robotics co-op', done: false }
     ];
 
     const deskStickyPreview = document.getElementById('desk-sticky-preview');
+    const deskStickyCount = document.getElementById('desk-sticky-count');
     const modalStickyList = document.getElementById('modal-sticky-list');
     const stickyProgressLabel = document.getElementById('sticky-progress-label');
 
     function renderStickyNotes() {
       deskStickyPreview.innerHTML = todoItems.slice(0, 5).map((item) => `
-        <li class="flex items-start gap-1 ${item.done ? 'line-through opacity-55' : ''}">
+        <li class="flex items-start gap-1.5 ${item.done ? 'line-through opacity-55' : ''}">
           <span class="font-mono-tech text-[10px] mt-0.5 shrink-0">${item.done ? '☑' : '☐'}</span>
           <span class="truncate">${item.text}</span>
         </li>
@@ -2170,6 +2134,7 @@
 
       const doneCount = todoItems.filter((i) => i.done).length;
       stickyProgressLabel.textContent = `${doneCount} / ${todoItems.length} DONE`;
+      if (deskStickyCount) deskStickyCount.textContent = `${doneCount} / ${todoItems.length}`;
     }
 
     function toggleTodoItem(idx) {
@@ -2683,37 +2648,6 @@
     showAutoSlide(0);
     updateBlueprintUI();
     renderFolderSpread();
-    // ======================================================================
-// HIDE DESK ITEM WHILE PICKED UP & RETURN IT WHEN SET BACK DOWN
-// ======================================================================
-const deskItemButtons = {
-  blueprint: document.querySelector(".desk-item[onclick*=\"'blueprint'\"]"),
-  folder:    document.querySelector(".desk-item[onclick*=\"'folder'\"]"),
-  polaroid:  document.querySelector(".desk-item[onclick*=\"'polaroid'\"]"),
-  card:      document.querySelector(".desk-item[onclick*=\"'card'\"]"),
-  sticky:    document.querySelector(".desk-item[onclick*=\"'sticky'\"]")
-};
-
-function syncDeskItemVisibility(pickedKey) {
-  Object.entries(deskItemButtons).forEach(([key, btn]) => {
-    if (!btn) return;
-    const isPicked = key === pickedKey;
-    btn.classList.toggle('is-picked-up', isPicked);
-    if (isPicked) btn.blur();
-  });
-}
-
-const _origOpenDeskItem = openDeskItem;
-openDeskItem = function (itemKey) {
-  _origOpenDeskItem(itemKey);
-  syncDeskItemVisibility(activeDeskItem);
-};
-
-const _origCloseDeskItem = closeDeskItem;
-closeDeskItem = function () {
-  _origCloseDeskItem();
-  syncDeskItemVisibility(null);
-};
   </script>
 </body>
 </html>
