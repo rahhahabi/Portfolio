@@ -338,6 +338,16 @@
       border: 1px solid rgba(154, 124, 68, 0.42);
       box-shadow: 0 2px 4px rgba(15, 41, 66, 0.18);
     }
+    /* Lift & vanish desk item while picked up (zero layout shift) */
+.desk-item {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, filter 320ms ease;
+}
+
+.desk-item.is-picked-up {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-28px) scale(1.06) rotate(0deg) !important;
+}
   </style>
 </head>
 <body class="wood-desk relative min-h-screen w-full flex flex-col justify-between selection:bg-[#0284C7] selection:text-white">
@@ -2673,6 +2683,37 @@
     showAutoSlide(0);
     updateBlueprintUI();
     renderFolderSpread();
+    // ======================================================================
+// HIDE DESK ITEM WHILE PICKED UP & RETURN IT WHEN SET BACK DOWN
+// ======================================================================
+const deskItemButtons = {
+  blueprint: document.querySelector(".desk-item[onclick*=\"'blueprint'\"]"),
+  folder:    document.querySelector(".desk-item[onclick*=\"'folder'\"]"),
+  polaroid:  document.querySelector(".desk-item[onclick*=\"'polaroid'\"]"),
+  card:      document.querySelector(".desk-item[onclick*=\"'card'\"]"),
+  sticky:    document.querySelector(".desk-item[onclick*=\"'sticky'\"]")
+};
+
+function syncDeskItemVisibility(pickedKey) {
+  Object.entries(deskItemButtons).forEach(([key, btn]) => {
+    if (!btn) return;
+    const isPicked = key === pickedKey;
+    btn.classList.toggle('is-picked-up', isPicked);
+    if (isPicked) btn.blur();
+  });
+}
+
+const _origOpenDeskItem = openDeskItem;
+openDeskItem = function (itemKey) {
+  _origOpenDeskItem(itemKey);
+  syncDeskItemVisibility(activeDeskItem);
+};
+
+const _origCloseDeskItem = closeDeskItem;
+closeDeskItem = function () {
+  _origCloseDeskItem();
+  syncDeskItemVisibility(null);
+};
   </script>
 </body>
 </html>
